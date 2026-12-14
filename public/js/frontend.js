@@ -583,6 +583,24 @@
         });
     });
 
+    /* Teks lengkap Tentang: tombol di blok membuka/menutup isi lengkap di tempat (ringkasan disembunyikan saat terbuka). */
+    document.querySelectorAll('[data-about-expand]').forEach(function (box) {
+        var btn = box.querySelector('[data-about-toggle]');
+        var full = box.querySelector('[data-about-full]');
+        var short = box.querySelector('[data-about-short]');
+        if (!btn || !full) return;
+        var labelOpen = btn.textContent.trim();
+        var labelClose = btn.dataset.labelClose || 'Close';
+        btn.addEventListener('click', function () {
+            var open = btn.getAttribute('aria-expanded') !== 'true';
+            full.hidden = !open;
+            if (short) short.hidden = open;
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            btn.textContent = open ? labelClose : labelOpen;
+            if (!open) box.closest('section').scrollIntoView({ block: 'start', behavior: 'smooth' });
+        });
+    });
+
     /* Video latar: berhenti kalau pengguna memilih "kurangi gerakan". */
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.querySelectorAll('video[autoplay]').forEach(function (v) { v.pause(); });
