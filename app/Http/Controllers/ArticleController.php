@@ -85,10 +85,18 @@ class ArticleController extends Controller
         ]);
     }
 
-    public function show(?Article $article = null): View
+    public function show(?Article $article = null): View|RedirectResponse
     {
-        $article ??= Article::terbit()->denganTerjemahan()->terbaru()->firstOrFail();
+        $article ??= Article::terbit()->denganTerjemahan()->terbaru()->first();
+        if (! $article) {
+            return redirect()->route('articles');
+        }
         abort_unless((int) $article->status === 1, 404);
+
+        // Belum ada versi bahasa pengunjung (mis. English belum diisi) -> kembali ke halaman Artikel.
+        if (! $article->tersediaDiBahasaAktif()) {
+            return redirect()->route('articles');
+        }
         $article->loadMissing('category:id,name');
         $this->hitungDibaca($article);
         if (! Article::bahasaUtama() && Article::terjemahanSiap()) {

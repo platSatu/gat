@@ -9,6 +9,10 @@
             <h1 class="sr-only">{{ __('Artikel') }}</h1>
             @include('frontend.pages.artikel._search')
 
+            @if (! $unggulan && ! $terbaru && ! $terpopuler)
+                <p class="list-empty">{{ __('Belum ada artikel dalam bahasa ini.') }}</p>
+            @endif
+
             @if ($unggulan)
                 <div class="featured">
                     <div class="dots"><button class="is-active" aria-label="Slide 1"></button><button aria-label="Slide 2"></button><button aria-label="Slide 3"></button><button aria-label="Slide 4"></button></div>

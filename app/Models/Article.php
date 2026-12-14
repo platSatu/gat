@@ -50,10 +50,32 @@ class Article extends Model
         return self::urlPublik($this->image);
     }
 
-    /** Hanya artikel yang sudah terbit (status = 1; status 0 = draf). */
+    /**
+     * Hanya artikel yang sudah terbit (status = 1; status 0 = draf).
+     * Kalau pengunjung memilih bahasa selain Indonesia, hanya artikel yang sudah punya judul
+     * dalam bahasa itu yang tampil (yang belum diterjemahkan disembunyikan, bukan diganti versi Indonesia).
+     */
     public function scopeTerbit(Builder $query): Builder
     {
-        return $query->where('status', 1);
+        return $query->where('status', 1)->adaTerjemahan();
+    }
+
+    /** Bahasa Indonesia: tidak menyaring apa pun. Bahasa lain: hanya artikel yang judul terjemahannya sudah diisi. */
+    public function scopeAdaTerjemahan(Builder $query): Builder
+    {
+        if (static::bahasaUtama() || ! static::terjemahanSiap()) {
+            return $query;
+        }
+
+        return $query->whereHas('translations', fn ($q) => $q->where('locale', app()->getLocale())
+            ->whereNotNull('title')->where('title', '!=', ''));
+    }
+
+    /** Apakah artikel ini boleh tampil dalam bahasa pengunjung saat ini. */
+    public function tersediaDiBahasaAktif(): bool
+    {
+        return static::bahasaUtama() || ! static::terjemahanSiap()
+            || static::query()->whereKey($this->getKey())->adaTerjemahan()->exists();
     }
 
     public function scopeTerpopuler(Builder $query): Builder
