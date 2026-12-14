@@ -2,9 +2,10 @@
 
 @section('title', 'Community of Love (COOL)')
 @section('header_theme', 'dark')
+@section('body_class', 'page-fit')
 
 @section('content')
-    {{-- Figma "Desktop - 7" (revisi): COOL, satu layar penuh. Kiri: kotak teks + 2 tautan; kanan: foto. Foto sementara dari Figma. --}}
+    {{-- Figma "Desktop - 7" (revisi): COOL, pas satu layar penuh termasuk footer (tanpa scroll, kelas body page-fit). Kiri: kotak teks + 2 tautan; kanan: foto. Foto sementara dari Figma. --}}
     <section class="cool-page">
         <div class="cool-page__grid">
             <div class="cool-page__left">
