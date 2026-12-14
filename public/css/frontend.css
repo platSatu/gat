@@ -917,6 +917,45 @@ body.is-locked { overflow: hidden; }
 .gallery-grid a { aspect-ratio: 1 / .92; border-radius: 0.875rem; overflow: hidden; }
 .gallery-grid img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
 .gallery-grid a:hover img { transform: scale(1.05); }
+
+/* Galeri popup (lightbox): foto besar yang bisa digeser, berputar terus di ujung, plus deretan thumbnail.
+   Dibuat oleh frontend.js "Galeri popup" untuk setiap [data-lightbox]. */
+[data-lightbox] a { cursor: zoom-in; }
+.lb { position: fixed; inset: 0; z-index: 200; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: rgba(14, 20, 27, .97); color: var(--white); animation: fade-in .25s ease; }
+.lb[hidden] { display: none; }
+.lb__top { display: flex; align-items: center; justify-content: space-between; padding: 1rem clamp(1rem, 3vw, 2rem); font-size: 0.875rem; letter-spacing: .08em; }
+.lb__btn {
+    display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0;
+    border: 1px solid rgba(255, 255, 255, .28); border-radius: 50%; background: rgba(255, 255, 255, .08); color: var(--white); cursor: pointer;
+    transition: background .2s, border-color .2s;
+}
+.lb__btn:hover { background: rgba(255, 255, 255, .2); border-color: rgba(255, 255, 255, .5); }
+.lb__btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.lb__btn svg { width: 1.25rem; height: 1.25rem; }
+.lb__stage { position: relative; overflow: hidden; touch-action: pan-y; }
+.lb__track { display: flex; height: 100%; transition: transform .45s cubic-bezier(.2, .7, .2, 1); will-change: transform; }
+.lb__track.is-dragging { transition: none; }
+.lb__slide { flex: 0 0 100%; min-height: 0; display: grid; place-items: center; padding: 0.25rem clamp(3.75rem, 8vw, 6.5rem) 0.75rem; }
+.lb__slide img { min-height: 0; }
+.lb__slide img { max-width: 100%; max-height: 100%; border-radius: 0.75rem; object-fit: contain; box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, .45); -webkit-user-drag: none; user-select: none; }
+.lb__nav { position: absolute; top: 50%; z-index: 1; transform: translateY(-50%); }
+.lb__nav--prev { left: clamp(0.75rem, 2vw, 1.5rem); }
+.lb__nav--next { right: clamp(0.75rem, 2vw, 1.5rem); }
+.lb__thumbs { display: flex; gap: 0.5rem; justify-content: safe center; overflow-x: auto; padding: 1rem clamp(1rem, 3vw, 2rem) 1.25rem; scrollbar-width: none; }
+.lb__thumbs::-webkit-scrollbar { display: none; }
+.lb__thumbs button { flex: none; width: 4.5rem; height: 3.25rem; padding: 0; border: 2px solid transparent; border-radius: 0.5rem; overflow: hidden; background: none; opacity: .5; cursor: pointer; transition: opacity .2s, border-color .2s; }
+.lb__thumbs button img { width: 100%; height: 100%; object-fit: cover; }
+.lb__thumbs button:hover { opacity: .85; }
+.lb__thumbs button.is-active { opacity: 1; border-color: var(--cream); }
+@media (max-width: 767px) {
+    .lb__slide { padding: 0 0.75rem; }
+    .lb__nav { top: auto; bottom: 0.75rem; transform: none; }
+    .lb__stage { padding-bottom: 4rem; }
+    .lb__thumbs button { width: 3.5rem; height: 2.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .lb, .lb__track { animation: none; transition: none; }
+}
 .gallery-more { position: relative; margin-top: -7.5rem; padding-top: 5.625rem; text-align: center; background: linear-gradient(transparent, var(--cream) 60%); }
 
 .photo-view { display: grid; grid-template-columns: auto minmax(0, 46.25rem) auto; align-items: center; justify-content: center; gap: clamp(0.75rem, 2vw, 1.5rem); }

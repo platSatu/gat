@@ -31,9 +31,11 @@
             @if ($highlight->foto)
                 <div class="highlight-photos">
                     <h2>{{ __('Dokumentasi') }}</h2>
-                    <div class="gallery-grid">
+                    {{-- Klik foto -> popup slider (frontend.js "Galeri popup"). Tanpa JS link tetap membuka foto di tab baru. --}}
+                    <div class="gallery-grid" data-lightbox
+                        data-lb-close="{{ __('Tutup') }}" data-lb-prev="{{ __('Sebelumnya') }}" data-lb-next="{{ __('Berikutnya') }}">
                         @foreach ($highlight->foto as $foto)
-                            <a href="{{ $foto }}" target="_blank" rel="noopener"><img src="{{ $foto }}" alt="{{ $highlight->tr('title') }}" loading="lazy"></a>
+                            <a href="{{ $foto }}" target="_blank" rel="noopener" data-lightbox-item><img src="{{ $foto }}" alt="{{ $highlight->tr('title') }} ({{ $loop->iteration }})" loading="lazy"></a>
                         @endforeach
                     </div>
                 </div>

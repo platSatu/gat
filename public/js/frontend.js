@@ -470,6 +470,119 @@
         }
     }
 
+    /* Galeri popup: klik foto di [data-lightbox] -> popup slider. Panah/tombol/geser jari untuk pindah foto,
+       berputar terus (setelah foto terakhir kembali ke foto pertama). Esc atau tombol X untuk menutup. */
+    document.querySelectorAll('[data-lightbox]').forEach(function (gallery) {
+        var items = Array.prototype.slice.call(gallery.querySelectorAll('[data-lightbox-item]'));
+        if (!items.length) return;
+        var srcs = items.map(function (a) { return a.getAttribute('href'); });
+        var alts = items.map(function (a) { var im = a.querySelector('img'); return im ? im.alt : ''; });
+        var icon = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="' + d + '"/></svg>'; };
+
+        var lb = document.createElement('div');
+        lb.className = 'lb';
+        lb.hidden = true;
+        lb.setAttribute('role', 'dialog');
+        lb.setAttribute('aria-modal', 'true');
+        lb.innerHTML =
+            '<div class="lb__top"><span class="lb__count" aria-live="polite"></span>' +
+            '<button type="button" class="lb__btn" data-lb-x aria-label="' + (gallery.dataset.lbClose || 'Close') + '">' + icon('M6 6l12 12M18 6L6 18') + '</button></div>' +
+            '<div class="lb__stage">' +
+            '<button type="button" class="lb__btn lb__nav lb__nav--prev" data-lb-prev aria-label="' + (gallery.dataset.lbPrev || 'Previous') + '">' + icon('M19 12H5M11 6l-6 6 6 6') + '</button>' +
+            '<div class="lb__track">' + srcs.map(function (src, i) {
+                return '<div class="lb__slide"><img data-src="' + src + '" alt="' + alts[i].replace(/"/g, '&quot;') + '"></div>';
+            }).join('') + '</div>' +
+            '<button type="button" class="lb__btn lb__nav lb__nav--next" data-lb-next aria-label="' + (gallery.dataset.lbNext || 'Next') + '">' + icon('M5 12h14M13 6l6 6-6 6') + '</button>' +
+            '</div>' +
+            '<div class="lb__thumbs">' + srcs.map(function (src, i) {
+                return '<button type="button" data-lb-go="' + i + '" aria-label="' + (i + 1) + ' / ' + srcs.length + '"><img src="' + src + '" alt="" loading="lazy"></button>';
+            }).join('') + '</div>';
+        document.body.appendChild(lb);
+
+        var track = lb.querySelector('.lb__track');
+        var count = lb.querySelector('.lb__count');
+        var thumbs = Array.prototype.slice.call(lb.querySelectorAll('[data-lb-go]'));
+        var slides = track.children;
+        var index = 0, lastFocus = null;
+
+        function load(i) { // muat foto ini dan tetangganya saja
+            [i - 1, i, i + 1].forEach(function (k) {
+                var img = slides[(k + srcs.length) % srcs.length].querySelector('img');
+                if (img.dataset.src) { img.src = img.dataset.src; img.removeAttribute('data-src'); }
+            });
+        }
+        function show(i) {
+            index = (i + srcs.length) % srcs.length; // berputar
+            track.style.transform = 'translateX(' + (-index * 100) + '%)';
+            count.textContent = (index + 1) + ' / ' + srcs.length;
+            thumbs.forEach(function (t, k) { t.classList.toggle('is-active', k === index); t.setAttribute('aria-current', k === index ? 'true' : 'false'); });
+            thumbs[index].scrollIntoView({ block: 'nearest', inline: 'center' });
+            load(index);
+        }
+        function open(i) {
+            lastFocus = document.activeElement;
+            lb.hidden = false;
+            document.body.classList.add('is-locked');
+            track.style.transition = 'none';
+            show(i);
+            track.offsetWidth; // langsung ke foto yang diklik tanpa animasi geser
+            track.style.transition = '';
+            lb.querySelector('[data-lb-x]').focus();
+        }
+        function close() {
+            lb.hidden = true;
+            document.body.classList.remove('is-locked');
+            if (lastFocus) lastFocus.focus();
+        }
+
+        items.forEach(function (a, i) {
+            a.addEventListener('click', function (e) {
+                if (e.ctrlKey || e.metaKey || e.shiftKey) return; // tetap bisa buka di tab baru
+                e.preventDefault();
+                open(i);
+            });
+        });
+        lb.querySelector('[data-lb-x]').addEventListener('click', close);
+        lb.querySelector('[data-lb-prev]').addEventListener('click', function () { show(index - 1); });
+        lb.querySelector('[data-lb-next]').addEventListener('click', function () { show(index + 1); });
+        thumbs.forEach(function (t) { t.addEventListener('click', function () { show(+t.dataset.lbGo); }); });
+        var dragged = false;
+        lb.querySelector('.lb__stage').addEventListener('click', function (e) {
+            if (dragged) { dragged = false; return; } // selesai menggeser, bukan klik
+            if (e.target.classList.contains('lb__slide')) close(); // klik area kosong di samping foto = tutup
+        });
+        document.addEventListener('keydown', function (e) {
+            if (lb.hidden) return;
+            if (e.key === 'Escape') close();
+            else if (e.key === 'ArrowLeft') show(index - 1);
+            else if (e.key === 'ArrowRight') show(index + 1);
+            else if (e.key === 'Tab') { // fokus tetap di dalam popup
+                var f = lb.querySelectorAll('button');
+                if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+                else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+            }
+        });
+
+        // Geser dengan jari / mouse
+        var startX = null, dx = 0;
+        var stage = lb.querySelector('.lb__stage');
+        stage.addEventListener('pointerdown', function (e) {
+            if (e.target.closest('button')) return;
+            startX = e.clientX; dx = 0; track.classList.add('is-dragging');
+        });
+        window.addEventListener('pointermove', function (e) {
+            if (startX === null) return;
+            dx = e.clientX - startX;
+            track.style.transform = 'translateX(calc(' + (-index * 100) + '% + ' + dx + 'px))';
+        });
+        window.addEventListener('pointerup', function () {
+            if (startX === null) return;
+            startX = null; track.classList.remove('is-dragging');
+            dragged = Math.abs(dx) > 5;
+            if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1)); else show(index);
+        });
+    });
+
     /* Video latar: berhenti kalau pengguna memilih "kurangi gerakan". */
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.querySelectorAll('video[autoplay]').forEach(function (v) { v.pause(); });
