@@ -544,7 +544,7 @@ body.is-locked { overflow: hidden; }
 /* =========================================================================
    7. Halaman lain — komponen bersama
    ========================================================================= */
-.page { min-height: 100svh; padding: clamp(6.875rem, 12vw, 9.375rem) 0 clamp(3rem, 6vw, 5rem); }
+.page { min-height: 100svh; padding: clamp(5.25rem, 7vw, 6.5rem) 0 clamp(3rem, 6vw, 5rem); } /* teks pertama dekat di bawah header */
 .page--slate { background: var(--slate); color: var(--white); }
 .page--cream { background: var(--cream); }
 .page--white { background: var(--white); }
@@ -1125,8 +1125,6 @@ body.is-locked { overflow: hidden; }
 .share-bar__btn:hover { background: rgba(255, 255, 255, .12); }
 .share-bar__btn:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
 .share-bar__btn svg { width: 1.0625rem; height: 1.0625rem; }
-.share-bar__btn--wa { border-color: #25d366; background: #25d366; color: #fff; }
-.share-bar__btn--wa:hover { background: #1fb457; border-color: #1fb457; }
 .share-bar__btn.is-copied { border-color: var(--cream); color: var(--cream); }
 
 .featured { position: relative; margin-top: 0.875rem; padding: 2.875rem 1.125rem 0.875rem; border-radius: var(--radius); background: var(--cream); }
