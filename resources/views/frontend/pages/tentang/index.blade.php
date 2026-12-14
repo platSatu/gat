@@ -13,7 +13,10 @@
         $blocks = $sections?->map(fn ($s) => [
             'title' => $s->tr('name'), 'subtitle' => $s->tr('subtitle'), 'text' => $s->tr('excerpt'),
             'image_url' => $s->background_url, 'tinted' => ! $s->tint,
-            'button' => $s->tombol(), 'url' => $s->url,
+            'button' => $s->tombol(),
+            // Tombol membuka halaman detail berisi isi lengkap (/tentang/{slug}) kalau isi lengkapnya sudah diisi di admin;
+            // kalau belum, pakai kolom link seperti sebelumnya. Link di admin tetap tampil sebagai tombol di halaman detail.
+            'url' => filled(trim(strip_tags((string) $s->tr('description')))) ? route('about.show', $s) : $s->url,
         ])->all() ?? [
             [
                 'title' => __('Mengenal GBI Gatsu'), 'subtitle' => __('Berawal dari sebuah panggilan'), 'image' => 'images/about/mengenal-figma.jpg', 'tinted' => true,
