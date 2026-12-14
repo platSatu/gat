@@ -330,7 +330,7 @@ body.is-locked { overflow: hidden; }
     border-radius: clamp(2rem, 5vw, 4.375rem); /* Figma: 4.375rem */
     background: var(--cream);
 }
-/* Figma "Gereja Terdekat" (90rem): teks kiri, peta kanan (±33.625rem), tombol Cari di tengah bawah peta, tinggi 44.1875rem. */
+/* Figma "Gereja Terdekat" (90rem): teks kiri, peta kanan (±33.625rem), tinggi 44.1875rem. Tombol Cari di tengah bawah (baris sendiri). */
 .home-nearest__inner {
     display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center;
     gap: clamp(1.5rem, 3vw, 3rem);
@@ -342,7 +342,9 @@ body.is-locked { overflow: hidden; }
 .home-nearest .home-nearest__eyebrow { max-width: none; font-size: clamp(1.125rem, 2.1vw, 1.875rem); }
 .home-nearest__map { display: grid; justify-items: center; gap: clamp(1.25rem, 2.6vw, 2.375rem); }
 .home-nearest__map img { display: block; width: 100%; max-width: 33.75rem; height: auto; filter: brightness(0); }
-.home-nearest__map .btn-pill {
+/* Baris pencarian: melebar penuh di bawah teks & peta, isinya di tengah. */
+.home-nearest__search { grid-column: 1 / -1; display: grid; justify-items: center; width: 100%; }
+.home-nearest__search .btn-pill {
     min-width: clamp(10rem, 14.6vw, 13.1875rem); min-height: clamp(2.5rem, 3.4vw, 3.0625rem);
     font-size: clamp(0.9375rem, 1.25vw, 1.125rem); font-style: italic; font-weight: 400; color: var(--cream);
 }

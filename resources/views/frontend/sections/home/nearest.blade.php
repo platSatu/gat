@@ -19,6 +19,9 @@
         </div>
         <div class="home-nearest__map">
             <img src="{{ asset('images/home/world-map.png') }}" alt="" width="1080" height="650" loading="lazy">
+        </div>
+        {{-- Cari gereja di tengah, di bawah teks & peta (semua ukuran layar), supaya dropdown hasil juga di tengah. --}}
+        <div class="home-nearest__search">
             {{-- Cari gereja: tombol "Cari" berubah jadi kolom ketik, hasil muncul di dropdown (frontend.js, bagian "Cari gereja"). --}}
             <div class="church-search" data-church-search data-url="{{ route('gereja.cari') }}"
                 data-msg-hint="{{ __('Mau ibadah di mana? Ketik nama kota, provinsi, atau negara.') }}"
