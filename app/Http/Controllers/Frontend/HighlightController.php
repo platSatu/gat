@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Models\Article;
+use App\Models\Category;
 use App\Models\Event;
 use App\Models\Highlight;
 use Illuminate\Http\RedirectResponse;
@@ -24,19 +25,21 @@ class HighlightController extends Controller
 
     /**
      * Halaman Kegiatan: event terdekat (Kegiatan Mendatang, admin Events), highlight terbaru (Kegiatan Sebelumnya)
-     * + artikel terbaru untuk kotak Gatsu News.
-     * Kategori "Gatsu News" dipakai kalau ada; kalau belum ada, pakai artikel terbit terbaru yang bergambar.
+     * + kotak Gatsu News = artikel terbaru di kategori "Gatsu News" saja.
+     * Kategori belum ada / belum ada artikelnya -> kotak "Segera Hadir" (di view).
      */
     public function events(): View
     {
-        $artikel = fn () => Article::terbit()->denganTerjemahan()->whereNotNull('image')->where('image', '!=', '')->terbaru();
-        $kolom = ['id', 'category_id', 'slug', 'title', 'image', 'date_post'];
+        // Nama kategori dicocokkan tanpa beda huruf besar/kecil ("Gatsu News" = "gatsu news").
+        $kategoriNews = Category::query()->whereRaw('LOWER(TRIM(name)) = ?', ['gatsu news'])->first();
 
         return view('frontend.pages.kegiatan.index', [
             'mendatang' => Schema::hasTable('upcoming_events') ? Event::aktif()->mendatang()->denganTerjemahan()->first() : null,
             'highlight' => Highlight::tampil()->denganTerjemahan()->terbaru()->first(self::KOLOM_KARTU),
-            'gatsuNews' => $artikel()->whereHas('category', fn ($q) => $q->where('name', 'Gatsu News'))->first($kolom)
-                ?? $artikel()->first($kolom),
+            'kategoriNews' => $kategoriNews,
+            'gatsuNews' => $kategoriNews
+                ? $kategoriNews->articles()->terbit()->denganTerjemahan()->terbaru()->first(['id', 'category_id', 'slug', 'title', 'image', 'date_post'])
+                : null,
         ]);
     }
 

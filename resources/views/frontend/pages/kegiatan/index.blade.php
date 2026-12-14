@@ -8,7 +8,8 @@
     {{--
         Figma "Desktop - 3": Kegiatan Mendatang (besar) + Kegiatan Sebelumnya & Gatsu News.
         - Kegiatan Sebelumnya = highlight terbaru (tabel `highlights`), dari HighlightController@events.
-        - Gatsu News = artikel terbaru (kategori "Gatsu News" kalau ada); tombol putar -> artikel itu, tombol -> halaman Artikel.
+        - Gatsu News = artikel terbaru di kategori "Gatsu News"; tombol putar -> artikel itu, tombol -> daftar artikel kategori Gatsu News.
+          Kategori belum ada / belum ada artikelnya -> kotak "Segera Hadir" (tanpa tombol).
         - Kegiatan Mendatang: kalau tidak ada data, tampil kotak "Nantikan kegiatan berikutnya!".
     --}}
     @php
@@ -48,13 +49,21 @@
             'url' => route('highlights.show', $highlight),
         ] : null;
 
-        $news = [
+        $kategoriNews ??= null;
+        $news = $gatsuNews ? [
             'tag' => 'Gatsu News',
             'button' => __('Lihat Selengkapnya'),
-            'image_url' => $gatsuNews?->image_url,
+            'image_url' => $gatsuNews->image_url ?? $kategoriNews?->thumbnail_url,
             'image' => 'images/pages/kegiatan-1.jpg',
-            'url' => route('articles'),
-            'play' => $gatsuNews ? route('articles.show', $gatsuNews) : null,
+            'url' => route('articles.category', $kategoriNews),
+            'play' => route('articles.show', $gatsuNews),
+        ] : [
+            'tag' => 'Gatsu News',
+            'title' => __('Segera Hadir'),
+            'text' => __('Berita dan liputan kegiatan GBI Gatsu akan segera tampil di sini.'),
+            'image_url' => $kategoriNews?->thumbnail_url,
+            'play' => false,
+            'class' => $kategoriNews?->thumbnail_url ? 'event-tile--soon' : 'event-tile--empty event-tile--soon', // tanpa thumbnail = latar pola titik
         ];
     @endphp
 

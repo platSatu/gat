@@ -59,7 +59,7 @@ class Category extends Model
     /** Keterangan di halaman publik: versi bahasa aktif -> versi Indonesia (diterjemahkan lang/*.json kalau ada) -> bawaan Figma. */
     public function getDeskripsiAttribute(): ?string
     {
-        $asli = trim((string) $this->getAttribute('description')) ?: (self::DESKRIPSI[$this->name] ?? '');
+        $asli = trim((string) $this->getAttribute('description')) ?: (self::deskripsiBawaan($this->name) ?? '');
         $teks = trim((string) $this->tr('description'));
 
         if ($teks === '' || $teks === trim((string) $this->getAttribute('description'))) {
@@ -67,6 +67,20 @@ class Category extends Model
         }
 
         return $teks !== '' ? $teks : null;
+    }
+
+    /** Keterangan bawaan Figma untuk nama kategori ini (huruf besar/kecil tidak dibedakan, mis. "gatsu news"). */
+    public static function deskripsiBawaan(?string $nama): ?string
+    {
+        $kunci = mb_strtolower(trim((string) $nama));
+
+        foreach (self::DESKRIPSI as $n => $teks) {
+            if (mb_strtolower($n) === $kunci) {
+                return $teks;
+            }
+        }
+
+        return null;
     }
 
     /** URL thumbnail dari admin (null kalau belum diunggah). */
