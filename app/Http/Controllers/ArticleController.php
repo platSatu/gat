@@ -55,17 +55,21 @@ class ArticleController extends Controller
         ]);
     }
 
-    /** Semua kategori (kartu), gambar = artikel terbaru di kategori itu. */
+    /** Halaman "Semua Kategori" (Figma "Kategori"): kartu 2 kolom, dibuka dari tombol di bawah slider Kategori. */
     public function categories(): View
     {
         return view('frontend.pages.artikel.kategori', ['kategori' => $this->kategoriDenganSampul()]);
     }
 
-    /** Kategori yang punya artikel terbit + gambar sampul (artikel terbaru di kategori itu). */
+    /**
+     * Kategori yang punya artikel terbit + gambar kartu ($c->gambar):
+     * thumbnail dari admin, kalau belum ada -> gambar artikel terbaru di kategori itu, kalau tidak ada juga -> null (gambar cadangan di view).
+     */
     private function kategoriDenganSampul()
     {
         return Category::untukArtikel()->each(function (Category $c) {
-            $c->setRelation('sampul', $c->articles()->terbit()->whereNotNull('image')->terbaru()->first(['id', 'category_id', 'image']));
+            $c->gambar = $c->thumbnail_url
+                ?? $c->articles()->terbit()->whereNotNull('image')->terbaru()->first(['id', 'category_id', 'image'])?->image_url;
         });
     }
 

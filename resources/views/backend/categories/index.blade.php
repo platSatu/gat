@@ -21,6 +21,7 @@
                 <table class="table table-hover mb-0 admin-table">
                     <thead>
                         <tr>
+                            @if ($v2)<th style="width: 120px">Thumbnail</th>@endif
                             <th>Name</th>
                             @if ($adaSlug)<th>Slug</th>@endif
                             <th>Jumlah Artikel</th>
@@ -30,7 +31,19 @@
                     <tbody>
                         @forelse ($kategori as $item)
                             <tr>
-                                <td>{{ $item->name }}</td>
+                                @if ($v2)
+                                    <td>
+                                        @if ($item->thumbnail_url)
+                                            <img src="{{ $item->thumbnail_url }}" alt="" class="admin-cat-thumb">
+                                        @else
+                                            <span class="badge badge-light">Belum ada</span>
+                                        @endif
+                                    </td>
+                                @endif
+                                <td>
+                                    {{ $item->name }}
+                                    @if ($v2 && $item->description)<small class="d-block text-muted">{{ \Illuminate\Support\Str::limit($item->description, 80) }}</small>@endif
+                                </td>
                                 @if ($adaSlug)<td>{{ $item->slug }}</td>@endif
                                 <td>{{ $item->articles_count }}</td>
                                 <td class="text-nowrap">
@@ -44,7 +57,7 @@
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="4" class="text-center text-muted py-4">Belum ada kategori.</td></tr>
+                            <tr><td colspan="5" class="text-center text-muted py-4">Belum ada kategori.</td></tr>
                         @endforelse
                     </tbody>
                 </table>
@@ -54,5 +67,11 @@
         </div>
     </div>
 @endsection
+
+@push('styles')
+    <style>
+        .admin-cat-thumb { width: 100px; height: 44px; object-fit: cover; border-radius: 6px; filter: grayscale(1); }
+    </style>
+@endpush
 
 @include('backend.partials.crud-styles')

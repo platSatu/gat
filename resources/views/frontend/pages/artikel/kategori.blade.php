@@ -3,36 +3,34 @@
 @section('title', __('Kategori'))
 
 @section('content')
-    {{-- Figma "Kategori": kartu (strip gambar + deskripsi). Kategori dari database; gambar = artikel terbaru di kategori itu. --}}
-    @php
-        // Deskripsi untuk kategori yang namanya sama dengan desain Figma; kategori lain cukup jumlah artikelnya.
-        $deskripsi = [
-            'Mengenal Yesus' => 'Langkah awal untuk mengenal Yesus dan memahami iman Kristen',
-            'Gatsu News' => 'Berita dan liputan untuk mengikuti perkembangan kegiatan serta pelayanan gereja-gereja di bawah naungan GBI Gatsu',
-            'Renungan' => 'Bacaan harian untuk merenungkan firman Tuhan dan menemukan maknanya dalam keseharian',
-            'Pesan Gembala' => 'Pesan dan arahan gembala sidang untuk menuntun langkah iman kita',
-            'Teologi' => 'Kajian untuk mendalami Alkitab, teologi, dan doktrin Kristen',
-            'Kehidupan Kristen' => 'Panduan untuk menerapkan iman dalam keluarga, pekerjaan, relasi, dan pilihan sehari-hari',
-            'Kisah Inspiratif' => 'Kesaksian dan cerita kehidupan untuk menguatkan iman dan menumbuhkan pengharapan',
-            'Komunitas' => 'Bahan belajar dan diskusi untuk bertumbuh bersama dalam komunitas',
-        ];
-        $cadangan = ['images/about/berakar.jpg', 'images/pages/sejarah.jpg', 'images/about/mengenal.jpg', 'images/about/restorasi.jpg'];
-    @endphp
+    {{-- Figma "Kategori" (Pengajaran > Kategori): kartu 2 kolom (strip gambar + keterangan krem).
+         Kategori, keterangan & thumbnail dari admin Category Article; tanpa thumbnail = gambar artikel terbaru di kategori itu. --}}
+    @php $cadangan = ['images/about/berakar.jpg', 'images/pages/sejarah.jpg', 'images/about/mengenal.jpg', 'images/about/restorasi.jpg']; @endphp
 
-    <section class="page page--slate">
+    <section class="page page--slate cats-page">
         <div class="container">
-            <h1 class="page-title">{{ __('Kategori') }}</h1>
-            <div class="category-grid">
-                @foreach ($kategori as $item)
-                    <a href="{{ route('articles.category', $item) }}" class="strip-card">
-                        <div class="strip-card__img" style="background-image: url('{{ $item->sampul?->image_url ?? asset($cadangan[$loop->index % 4]) }}')"><span>{{ $item->name }}</span></div>
-                        <div class="strip-card__body">
-                            @isset($deskripsi[$item->name]){{ __($deskripsi[$item->name]) }}<br>@endisset
-                            <small>{{ $item->artikel_count }} {{ __('artikel') }}</small>
-                        </div>
-                    </a>
-                @endforeach
-            </div>
+            <nav class="crumbs" aria-label="{{ __('Navigasi') }}">
+                <a href="{{ route('teaching.articles') }}">{{ __('Pengajaran') }}</a>
+                <span aria-hidden="true">&gt;</span>
+                <span aria-current="page">{{ __('Kategori') }}</span>
+            </nav>
+            <h1 class="cats-page__title">{{ __('Kategori') }}</h1>
+
+            @if ($kategori->isNotEmpty())
+                <div class="cat-grid">
+                    @foreach ($kategori as $item)
+                        <a href="{{ route('articles.category', $item) }}" class="cat-card">
+                            <div class="cat-card__img">
+                                <img src="{{ $item->gambar ?? asset($cadangan[$loop->index % 4]) }}" alt="" loading="lazy">
+                                <h2>{{ $item->nama }}</h2>
+                            </div>
+                            <p class="cat-card__body">{{ $item->deskripsi ?? $item->artikel_count.' '.__('artikel') }}</p>
+                        </a>
+                    @endforeach
+                </div>
+            @else
+                <p class="list-empty">{{ __('Belum ada artikel dalam bahasa ini.') }}</p>
+            @endif
         </div>
     </section>
 @endsection
