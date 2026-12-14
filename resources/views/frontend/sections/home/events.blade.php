@@ -2,8 +2,13 @@
 @php $highlights = $highlights ?? collect(); @endphp
 
 @if ($highlights->isNotEmpty())
+{{-- Judul di atas kotak biru (Figma "Homepage" desktop). Di HP judul tampil di dalam kotak (lihat .home-events__title). --}}
+<div class="home-events-head">
+    <h2>{{ __('APA YANG TERJADI DI GATSU?') }}</h2>
+</div>
+
 <section class="home-events" data-scroller aria-label="{{ __('Highlights') }}">
-    {{-- Judul ini hanya tampil di HP (sesuai frame mobile Figma). --}}
+    {{-- Judul ini hanya tampil di HP (sesuai frame mobile Figma); di layar lebih besar judul ada di atas kotak. --}}
     <h2 class="home-events__title">{{ __('APA YANG TERJADI DI GATSU?') }}</h2>
 
     <div class="home-events__track" data-scroll-track>

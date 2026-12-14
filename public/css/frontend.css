@@ -451,8 +451,11 @@ body.is-locked { overflow: hidden; }
 }
 
 /* 6d. Kegiatan (slider kartu) */
+/* Judul "Apa yang terjadi di Gatsu?" di atas kotak biru (Figma: 54px tebal, rata kiri, sejajar teks Gereja Terdekat). */
+.home-events-head { padding: clamp(2.5rem, 4.5vw, 3.75rem) clamp(1.5rem, 4.5vw, 4.5rem) clamp(1.25rem, 2.5vw, 2.25rem); }
+.home-events-head h2 { font-size: clamp(1.75rem, 3.75vw, 3.375rem); font-weight: 800; line-height: 1.1; letter-spacing: -.01em; color: var(--ink); }
 .home-events {
-    margin-top: 1rem; padding: clamp(2rem, 4vw, 3.5rem) 0 clamp(1.5rem, 3vw, 2.5rem);
+    padding: clamp(2rem, 4vw, 3.5rem) 0 clamp(1.5rem, 3vw, 2.5rem);
     border-radius: var(--radius-lg);
     background: var(--slate);
 }
@@ -1183,6 +1186,8 @@ body.is-locked { overflow: hidden; }
 
     /* Beranda */
     .home-events__title { display: block; }
+    .home-events-head { display: none; }
+    .home-events { margin-top: 1rem; }
     .home-events__track { grid-auto-columns: 100%; }
     .event-card h3 { font-size: 1.625rem; }
     .home-partners__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem 1rem; }
