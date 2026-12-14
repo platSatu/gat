@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\HeroController as AdminHeroController;
 use App\Http\Controllers\Admin\EventController as AdminEventController;
 use App\Http\Controllers\Admin\HighlightController as AdminHighlightController;
 use App\Http\Controllers\Admin\MinistryController as AdminMinistryController;
+use App\Http\Controllers\Admin\TeachingCardController as AdminTeachingCardController;
 use App\Http\Controllers\Admin\PartnerController as AdminPartnerController;
 use App\Http\Controllers\Admin\Settings\BahasaController as AdminBahasaController;
 use App\Http\Controllers\Admin\Settings\MenuController as AdminMenuController;
@@ -22,6 +23,7 @@ use App\Http\Controllers\Frontend\AboutController;
 use App\Http\Controllers\Frontend\GerejaController;
 use App\Http\Controllers\Frontend\HighlightController;
 use App\Http\Controllers\Frontend\MinistryController;
+use App\Http\Controllers\Frontend\TeachingController;
 use Illuminate\Support\Facades\Route;
 
 // Website publik. Beranda: slider highlights diambil dari tabel `highlights`.
@@ -62,7 +64,9 @@ Route::prefix('kegiatan')->name('events')->group(function () {
     Route::view('penghapusan-foto', 'frontend.pages.kegiatan.penghapusan')->name('.photo-request');
 });
 
-Route::get('pengajaran', [ArticleController::class, 'teaching'])->name('teaching');
+// Pengajaran: kartu (ARTIKEL, KOM EVERYONE, ...) dari admin Pengajaran; halaman artikel di /pengajaran/artikel.
+Route::get('pengajaran', [TeachingController::class, 'index'])->name('teaching');
+Route::get('pengajaran/artikel', [ArticleController::class, 'teaching'])->name('teaching.articles');
 
 Route::prefix('artikel')->name('articles')->group(function () {
     Route::get('/', [ArticleController::class, 'index']);                // data dari database
@@ -117,6 +121,9 @@ Route::prefix('dashboard/admin')->name('admin.')->middleware(['auth', 'akses.men
     // Pelayanan: halaman /pelayanan & /pelayanan/{slug} (ID di URL admin), plus tombol naik/turun urutan.
     Route::post('ministries/{ministry:id}/move/{arah}', [AdminMinistryController::class, 'move'])->whereIn('arah', ['up', 'down'])->name('ministries.move');
     Route::resource('ministries', AdminMinistryController::class)->except('show')->scoped(['ministry' => 'id']);
+    // Pengajaran: kartu di halaman /pengajaran (ARTIKEL, KOM EVERYONE, ...), plus tombol naik/turun urutan.
+    Route::post('teaching/{teaching}/move/{arah}', [AdminTeachingCardController::class, 'move'])->whereIn('arah', ['up', 'down'])->name('teaching.move');
+    Route::resource('teaching', AdminTeachingCardController::class)->except('show')->parameters(['teaching' => 'teaching']);
     // Pelayanan & Mitra: logo di beranda (ID di URL admin).
     Route::resource('partners', AdminPartnerController::class)->except('show');
 

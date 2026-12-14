@@ -1305,6 +1305,43 @@ body.page-fit > .site-footer { flex: none; }
     .giving-page .give-card--detail { padding: calc(var(--u) * 1.125); font-size: calc(var(--u) * .6875); line-height: 1.5; }
 }
 
+/* Pengajaran (/pengajaran): kartu krem di latar slate, 2 per baris (Figma "Pengajaran"). Ukuran ikut --u (.fit-page). */
+.teach-cards-page { justify-content: center; background: var(--slate); }
+.teach-cards { --gap: calc(var(--u) * 2); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); width: 100%; flex: 1 1 auto; min-height: 0; max-height: calc(var(--u) * 41.25); align-content: stretch; }
+.teach-cards > .teach-card:last-child:nth-child(odd):not(:only-child) { grid-column: 1 / -1; justify-self: center; width: calc((100% - var(--gap)) / 2); } /* kartu ganjil terakhir di tengah */
+.teach-card {
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: calc(var(--u) * 4.25);
+    min-height: 0; padding: calc(var(--u) * 9.5) calc(var(--u) * 4) calc(var(--u) * 3); /* isi mulai dari tinggi yang sama di semua kartu (judul sejajar) */ border-radius: calc(var(--u) * 1.25);
+    background: var(--cream); color: var(--ink); text-align: center;
+}
+.teach-card h2 { font-size: calc(var(--u) * 2.875); font-weight: 700; line-height: 1.1; text-transform: uppercase; letter-spacing: .005em; }
+.teach-card__text { max-width: calc(var(--u) * 37); font-size: calc(var(--u) * 1.5); line-height: 1.2; }
+.teach-card__text > * + * { margin-top: .5em; }
+.teach-card__text, .teach-card__text p { width: 100%; max-width: calc(var(--u) * 37); margin-inline: auto; }
+.teach-card__text strong, .teach-card__text b { font-weight: 700; }
+.teach-card__text a { color: inherit; }
+.teach-card__btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .4em;
+    width: min(calc(var(--u) * 24.75), 100%); min-height: calc(var(--u) * 3.25); padding: calc(var(--u) * .375) calc(var(--u) * 1.5);
+    border-radius: 999px; background: var(--blue); color: var(--white);
+    font-size: calc(var(--u) * 1.5); font-weight: 600; text-decoration: none; transition: background .2s, transform .2s;
+}
+.teach-card__btn:hover { background: #5a8cc4; transform: translateY(-1px); }
+.teach-card__btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.teach-card__ext { font-size: .85em; }
+/* Lebih dari 2 kartu: halaman memanjang, tinggi kartu tetap seperti satu baris di desain */
+.teach-cards-page--scroll .teach-cards { flex: none; max-height: none; grid-auto-rows: calc(var(--u) * 41.25); }
+@media (max-width: 991px) and (orientation: portrait) {
+    .teach-cards { --gap: calc(var(--u) * .875); grid-template-columns: 1fr; max-height: none; grid-auto-rows: minmax(0, 1fr); }
+    .teach-cards > .teach-card:last-child:nth-child(odd):not(:only-child) { width: 100%; }
+    .teach-card { justify-content: center; gap: calc(var(--u) * 1.5); padding: calc(var(--u) * 1.75) calc(var(--u) * 1.5); }
+    .teach-card h2 { font-size: calc(var(--u) * 1.875); }
+    .teach-card__text { font-size: calc(var(--u) * 1); line-height: 1.35; }
+    .teach-card__btn { width: min(calc(var(--u) * 16), 100%); min-height: calc(var(--u) * 2.75); font-size: calc(var(--u) * 1); }
+    .teach-cards-page--scroll .teach-cards { grid-auto-rows: auto; }
+    .teach-cards-page--scroll .teach-card { min-height: calc(var(--u) * 18); }
+}
+
 .cool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; min-height: clamp(32.5rem, 52vw, 43.75rem); }
 .cool-grid__left { display: grid; grid-template-rows: 1fr auto; gap: 1rem; }
 .cool-intro { padding: clamp(1.375rem, 2.4vw, 2.125rem); }

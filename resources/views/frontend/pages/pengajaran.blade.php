@@ -3,7 +3,7 @@
 @section('title', __('Pengajaran'))
 
 @section('content')
-    {{-- Figma "Artikel" (Pengajaran): cari, KOM Everyone, kategori (geser ke samping), artikel terpopuler.
+    {{-- /pengajaran/artikel (dibuka dari kartu ARTIKEL di /pengajaran). Figma "Artikel" (Pengajaran): cari, KOM Everyone, kategori (geser ke samping), artikel terpopuler.
          Kategori & artikel dari database (ArticleController@teaching). Gambar KOM sementara dari Figma. --}}
     <section class="page page--slate teach-page">
         <div class="container">
@@ -17,7 +17,7 @@
                     <div class="teach-kom__text">
                         <h2>KOM EVERYONE</h2>
                         <p>{!! __('<strong>Kelas Online</strong> dengan materi firman Tuhan yang tersusun secara bertahap untuk membangun dasar iman dan mendukung pertumbuhan rohani Anda.') !!}</p>
-                        <a href="#" class="btn-pill btn-blue btn-sm">{{ __('Mulai Belajar') }}</a>
+                        <a href="https://komeveryone.gbigatsu.id" target="_blank" rel="noopener" class="btn-pill btn-blue btn-sm">{{ __('Mulai Belajar') }} ↗</a>
                     </div>
                 </div>
             </div>
