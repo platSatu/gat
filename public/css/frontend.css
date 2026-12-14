@@ -1171,6 +1171,63 @@ body.page-fit > .site-footer { flex: none; }
     .cool-page__link svg { right: calc(var(--u) * 0.875); bottom: calc(var(--u) * 0.875); width: calc(var(--u) * 1.5); height: calc(var(--u) * 1.5); }
 }
 
+/* Halaman satu layar lain (Kontak, Kegiatan): dipakai bersama body.page-fit.
+   --u = 16px di layar desain (desktop 1440x900, HP tegak 390x844), ikut sisi layar yang lebih sempit,
+   jadi semua ukuran (huruf, jarak, kotak) tetap sebanding di semua layar dan selalu muat satu layar. */
+.fit-page {
+    --u: min(calc(100vw / 90), calc(100svh / 56.25));
+    flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column;
+    padding: calc(var(--u) * 6.25) calc(var(--u) * 2) calc(var(--u) * 2);
+}
+@media (max-width: 991px) and (orientation: portrait) {
+    .fit-page { --u: min(calc(100vw / 24.375), calc(100svh / 52.75)); padding: calc(var(--u) * 5) calc(var(--u) * 1) calc(var(--u) * 1); }
+}
+
+/* Kontak */
+.contact-page { justify-content: center; background: var(--slate); color: var(--white); }
+.contact-page .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: calc(var(--u) * 5);
+    width: 100%; max-width: calc(var(--u) * 75); margin-inline: auto; min-height: 0;
+}
+.contact-page .contact-grid h1 { margin-bottom: calc(var(--u) * 1.25); font-size: calc(var(--u) * 3.75); font-weight: 700; line-height: 1.1; }
+.contact-page .contact-grid > div > p { font-size: calc(var(--u) * 1.375); line-height: 1.45; }
+.contact-page .contact-card { gap: calc(var(--u) * 1.75); padding: calc(var(--u) * 2.5); border-radius: calc(var(--u) * 1.5); font-size: calc(var(--u) * 1.25); line-height: 1.35; }
+.contact-page .contact-card a { grid-template-columns: calc(var(--u) * 1.75) 1fr; gap: calc(var(--u) * 1); }
+.contact-page .contact-card svg { width: calc(var(--u) * 1.5); height: calc(var(--u) * 1.5); }
+@media (max-width: 991px) and (orientation: portrait) {
+    .contact-page .contact-grid { grid-template-columns: 1fr; gap: calc(var(--u) * 2); }
+    .contact-page .contact-grid h1 { font-size: calc(var(--u) * 2.25); }
+    .contact-page .contact-grid > div > p { font-size: calc(var(--u) * 1); }
+    .contact-page .contact-card { gap: calc(var(--u) * 1.25); padding: calc(var(--u) * 1.5); border-radius: calc(var(--u) * 1.25); font-size: calc(var(--u) * 0.9375); }
+}
+
+/* Kegiatan: kartu besar kiri + 2 kartu kanan, mengisi sisa tinggi layar */
+.events-page { background: var(--cream); }
+.events-page .events-grid { flex: 1 1 auto; min-height: 0; height: auto; display: grid; grid-template-columns: 1.4fr 1fr; gap: calc(var(--u) * 1); }
+.events-page .events-grid__side { display: grid; grid-template-rows: repeat(auto-fit, minmax(0, 1fr)); gap: calc(var(--u) * 1); min-height: 0; }
+.events-page .event-tile, .events-page .events-grid > .event-tile, .events-page .events-grid__side .event-tile { min-height: 0; border-radius: calc(var(--u) * 1.25); }
+.events-page .event-tile__body { padding: calc(var(--u) * 1.375); }
+.events-page .event-tile__body h2 { font-size: calc(var(--u) * 1.375); line-height: 1.2; }
+.events-page .event-tile--empty .event-tile__body h2 { font-size: calc(var(--u) * 2.5); }
+.events-page .event-tile__body small { margin: calc(var(--u) * .125) 0 calc(var(--u) * .75); font-size: calc(var(--u) * 0.875); }
+.events-page .event-tile__text { max-width: calc(var(--u) * 30); margin: 0 0 calc(var(--u) * .75); font-size: calc(var(--u) * 1); }
+.events-page .event-tile__body .btn-pill { min-width: min(calc(var(--u) * 16.25), 100%); min-height: calc(var(--u) * 2.5); padding: calc(var(--u) * .5) calc(var(--u) * 1.75); font-size: calc(var(--u) * 0.875); }
+.events-page .tag-pill { top: calc(var(--u) * .875); left: calc(var(--u) * .875); padding: calc(var(--u) * .375) calc(var(--u) * 1.375); font-size: calc(var(--u) * 1); }
+.events-page .play-btn { width: calc(var(--u) * 5.5); border-width: calc(var(--u) * .25); }
+@media (max-width: 991px) and (orientation: portrait) {
+    .events-page .events-grid { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1.15fr) minmax(0, 2fr); gap: calc(var(--u) * .75); }
+    .events-page .events-grid__side { gap: calc(var(--u) * .75); }
+    .events-page .event-tile__body { padding: calc(var(--u) * 1); text-align: center; }
+    .events-page .event-tile__body h2 { font-size: calc(var(--u) * 1.125); }
+    .events-page .event-tile--empty .event-tile__body h2 { font-size: calc(var(--u) * 1.375); }
+    .events-page .event-tile__text { margin-inline: auto; font-size: calc(var(--u) * .75); }
+    .events-page .event-tile__body small { font-size: calc(var(--u) * .75); margin-bottom: calc(var(--u) * .5); }
+    .events-page .event-tile__body .btn-pill { min-width: 0; min-height: calc(var(--u) * 1.75); padding: calc(var(--u) * .25) calc(var(--u) * 1.125); font-size: calc(var(--u) * .75); }
+    .events-page .tag-pill { left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: calc(var(--u) * .8125); }
+    /* tombol putar kecil di pojok kanan atas supaya tidak menimpa judul di kartu yang pendek */
+    .events-page .play-btn { top: calc(var(--u) * .75); right: calc(var(--u) * .75); left: auto; transform: none; width: calc(var(--u) * 2.25); border-width: calc(var(--u) * .125); }
+}
+
 .cool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; min-height: clamp(32.5rem, 52vw, 43.75rem); }
 .cool-grid__left { display: grid; grid-template-rows: 1fr auto; gap: 1rem; }
 .cool-intro { padding: clamp(1.375rem, 2.4vw, 2.125rem); }

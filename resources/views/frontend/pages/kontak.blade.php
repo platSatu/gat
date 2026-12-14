@@ -1,6 +1,7 @@
 @extends('layouts.frontend')
 
 @section('title', __('Kontak'))
+@section('body_class', 'page-fit')
 
 @section('content')
     {{-- Figma "Contact". Data kontak sementara di sini; nanti dari pengaturan admin. --}}
@@ -10,8 +11,9 @@
         $address = 'Sentul City, Jl. Akses Convention Center No.1, Kab. Bogor, Jawa Barat, Indonesia';
     @endphp
 
-    <section class="page page--slate page--center">
-        <div class="container contact-grid">
+    {{-- Pas satu layar termasuk footer (body.page-fit), ukuran proporsional (.fit-page). --}}
+    <section class="fit-page contact-page">
+        <div class="contact-grid">
             <div>
                 <h1>{{ __('Mari Terhubung!') }}</h1>
                 <p>{{ __('Punya pertanyaan atau ingin terhubung dengan pelayanan kami? Klik ikon untuk langsung menghubungi kami, atau salin informasi kontak yang tersedia.') }}</p>

@@ -2,6 +2,7 @@
 
 @section('title', __('Kegiatan'))
 @section('header_theme', 'dark')
+@section('body_class', 'page-fit')
 
 @section('content')
     {{--
@@ -46,10 +47,10 @@
         ];
     @endphp
 
-    <section class="page page--cream">
-        <div class="container">
-            <h1 class="sr-only">{{ __('Kegiatan') }}</h1>
-            <div class="events-grid">
+    {{-- Pas satu layar termasuk footer (body.page-fit), ukuran proporsional (.fit-page). --}}
+    <section class="fit-page events-page">
+        <h1 class="sr-only">{{ __('Kegiatan') }}</h1>
+        <div class="events-grid">
                 @include('frontend.pages.kegiatan._tile', ['event' => $mendatang ?? $kosong])
                 <div class="events-grid__side">
                     @if ($sebelumnya)
@@ -57,7 +58,6 @@
                     @endif
                     @include('frontend.pages.kegiatan._tile', ['event' => $news])
                 </div>
-            </div>
         </div>
     </section>
 @endsection
