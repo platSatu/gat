@@ -958,10 +958,16 @@ body.is-locked { overflow: hidden; }
 .teach-more { min-width: min(19rem, 45vw); min-height: 2.875rem; font-size: clamp(0.9375rem, 1.5vw, 1.375rem); font-weight: 600; }
 
 .teach-cats {
-    display: grid; grid-auto-flow: column; grid-auto-columns: clamp(15rem, 27.5vw, 24.625rem); gap: clamp(0.75rem, 1.3vw, 1.125rem);
+    /* Baris kategori tetap di dalam kolom halaman (tepi kanan sejajar tepi kiri): 3 kartu pas terlihat di desktop,
+       2 di tablet, 1 kartu + sedikit kartu berikutnya di HP. Sisanya digeser. */
+    --teach-gap: clamp(0.75rem, 1.3vw, 1.125rem);
+    --teach-per-view: 3;
+    display: grid; grid-auto-flow: column; gap: var(--teach-gap);
+    grid-auto-columns: calc((100% - (var(--teach-per-view) - 1) * var(--teach-gap)) / var(--teach-per-view));
     overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
-    margin-right: calc(50% - 50vw); padding-right: calc(50vw - 50%); /* baris kategori menerus sampai tepi kanan layar, seperti di Figma */
 }
+@media (max-width: 991px) { .teach-cats { --teach-per-view: 2; } }
+@media (max-width: 575px) { .teach-cats { --teach-per-view: 1.15; } }
 .teach-cats::-webkit-scrollbar { display: none; }
 /* Bisa digeser dengan mouse (seret) – di HP cukup digeser dengan jari. Kelas dari frontend.js "Geser dengan mouse". */
 [data-drag-scroll] { cursor: grab; -webkit-user-select: none; user-select: none; }
