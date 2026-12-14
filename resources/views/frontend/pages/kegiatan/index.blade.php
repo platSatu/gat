@@ -12,10 +12,21 @@
         - Kegiatan Mendatang: kalau tidak ada data, tampil kotak "Nantikan kegiatan berikutnya!".
     --}}
     @php
-        // Kegiatan Mendatang: belum ada sumber data di database, jadi $mendatang dari controller masih null
-        // dan yang tampil adalah kotak "Tidak ada acara" (Figma node 1205-402).
-        // Gambarnya: public/images/pages/kegiatan-kosong.jpg (ekspor dari Figma); selama belum ada, pakai latar pola titik.
+        // Kegiatan Mendatang: event terdekat dari admin Events ($mendatang dari controller).
+        // Kalau tidak ada, tampil kotak "Nantikan kegiatan berikutnya!" (Figma node 1205-402).
+        // Gambar kotak kosong: public/images/pages/kegiatan-kosong.jpg (ekspor dari Figma); selama belum ada, pakai latar pola titik.
         $mendatang ??= null;
+        $acara = $mendatang ? [
+            'tag' => __('Kegiatan Mendatang'),
+            'title' => $mendatang->tr('title'),
+            'date' => $mendatang->event_date?->translatedFormat('l, j F Y'),
+            'text' => $mendatang->ringkasan(),
+            'image_url' => $mendatang->image_url,
+            'button' => $mendatang->url ? __('Lihat Selengkapnya') : null, // tanpa link = tanpa tombol
+            'url' => $mendatang->url,
+            'play' => false,
+            'class' => 'event-tile--upcoming',
+        ] : null;
         $kosong = [
             'tag' => __('Kegiatan Mendatang'),
             'title' => __('Nantikan kegiatan berikutnya!'),
@@ -51,7 +62,7 @@
     <section class="fit-page events-page">
         <h1 class="sr-only">{{ __('Kegiatan') }}</h1>
         <div class="events-grid">
-                @include('frontend.pages.kegiatan._tile', ['event' => $mendatang ?? $kosong])
+                @include('frontend.pages.kegiatan._tile', ['event' => $acara ?? $kosong])
                 <div class="events-grid__side">
                     @if ($sebelumnya)
                         @include('frontend.pages.kegiatan._tile', ['event' => $sebelumnya])

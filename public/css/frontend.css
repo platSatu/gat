@@ -1225,6 +1225,8 @@ body.page-fit > .site-footer { flex: none; }
 .events-page .event-tile__body { padding: calc(var(--u) * 1.375); }
 .events-page .event-tile__body h2 { font-size: calc(var(--u) * 1.375); line-height: 1.2; }
 .events-page .event-tile--empty .event-tile__body h2 { font-size: calc(var(--u) * 2.5); }
+.events-page .event-tile--upcoming .event-tile__body h2 { font-size: calc(var(--u) * 2.5); line-height: 1.15; } /* kartu besar Kegiatan Mendatang */
+.event-tile--upcoming::after { background: linear-gradient(transparent 35%, rgba(0, 0, 0, .78)); }
 .events-page .event-tile__body small { margin: calc(var(--u) * .125) 0 calc(var(--u) * .75); font-size: calc(var(--u) * 0.875); }
 .events-page .event-tile__text { max-width: calc(var(--u) * 30); margin: 0 0 calc(var(--u) * .75); font-size: calc(var(--u) * 1); }
 .events-page .event-tile__body .btn-pill { min-width: min(calc(var(--u) * 16.25), 100%); min-height: calc(var(--u) * 2.5); padding: calc(var(--u) * .5) calc(var(--u) * 1.75); font-size: calc(var(--u) * 0.875); }
@@ -1236,6 +1238,7 @@ body.page-fit > .site-footer { flex: none; }
     .events-page .event-tile__body { padding: calc(var(--u) * 1); text-align: center; }
     .events-page .event-tile__body h2 { font-size: calc(var(--u) * 1.125); }
     .events-page .event-tile--empty .event-tile__body h2 { font-size: calc(var(--u) * 1.375); }
+    .events-page .event-tile--upcoming .event-tile__body h2 { font-size: calc(var(--u) * 1.375); }
     .events-page .event-tile__text { margin-inline: auto; font-size: calc(var(--u) * .75); }
     .events-page .event-tile__body small { font-size: calc(var(--u) * .75); margin-bottom: calc(var(--u) * .5); }
     .events-page .event-tile__body .btn-pill { min-width: 0; min-height: calc(var(--u) * 1.75); padding: calc(var(--u) * .25) calc(var(--u) * 1.125); font-size: calc(var(--u) * .75); }

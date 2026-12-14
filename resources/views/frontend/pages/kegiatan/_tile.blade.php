@@ -1,6 +1,6 @@
 {{--
     Satu kartu kegiatan: gambar, label, tombol putar, judul, tanggal, teks, tombol.
-    $event: tag, button, (title), (date), (text), image_url (URL penuh) atau image (path di public, boleh null),
+    $event: tag, (button = kosong -> tanpa tombol), (title), (date), (text), image_url (URL penuh) atau image (path di public, boleh null),
             (url), (play = link tombol putar; false = tanpa tombol putar), (class = kelas tambahan).
 --}}
 @php
@@ -24,6 +24,8 @@
         @if (! empty($event['text']))
             <p class="event-tile__text">{{ $event['text'] }}</p>
         @endif
-        <a href="{{ $event['url'] ?? '#' }}" class="btn-pill btn-blue">{{ $event['button'] }}</a>
+        @if (! empty($event['button']))
+            <a href="{{ $event['url'] ?? '#' }}" class="btn-pill btn-blue" @if (preg_match('#^https?://#i', $event['url'] ?? '') && ! str_starts_with($event['url'], url('/'))) target="_blank" rel="noopener" @endif>{{ $event['button'] }}</a>
+        @endif
     </div>
 </article>

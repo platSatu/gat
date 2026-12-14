@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\AboutSectionController as AdminAboutSectionContro
 use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\HeroController as AdminHeroController;
+use App\Http\Controllers\Admin\EventController as AdminEventController;
 use App\Http\Controllers\Admin\HighlightController as AdminHighlightController;
 use App\Http\Controllers\Admin\PartnerController as AdminPartnerController;
 use App\Http\Controllers\Admin\Settings\BahasaController as AdminBahasaController;
@@ -99,6 +100,9 @@ Route::prefix('dashboard/admin')->name('admin.')->middleware(['auth', 'akses.men
     Route::resource('categories', AdminCategoryController::class)->except('show');
     // Highlights: memakai ID di URL admin (slug publik dibuat dari judul).
     Route::resource('highlights', AdminHighlightController::class)->except('show')->scoped(['highlight' => 'id']);
+    // Events (Kegiatan Mendatang di halaman /kegiatan), plus switch Active/Inactive dari daftar.
+    Route::post('events/{event}/toggle', [AdminEventController::class, 'toggle'])->name('events.toggle');
+    Route::resource('events', AdminEventController::class)->except('show');
     // Tentang Kami: blok halaman /tentang (ID di URL admin), plus tombol naik/turun urutan.
     Route::resource('about', AdminAboutSectionController::class)->except('show')->scoped(['about' => 'id']);
     Route::post('about/{about:id}/move/{arah}', [AdminAboutSectionController::class, 'move'])->whereIn('arah', ['up', 'down'])->name('about.move');
