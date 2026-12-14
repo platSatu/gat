@@ -7,16 +7,24 @@
     {{-- Detail highlight (/media/{id}): judul, video, isi, foto dokumentasi, Data dari HighlightController@show. --}}
     <section class="page page--slate">
         <div class="container">
-            <h1 class="page-title">{{ $highlight->tr('title') }}</h1>
-            @if ($highlight->date_post)
-                <p class="article-meta">{{ $highlight->date_post->translatedFormat('j F Y') }}</p>
-            @endif
+            {{-- Judul & tanggal di tengah --}}
+            <header class="highlight-head">
+                <h1 class="page-title">{{ $highlight->tr('title') }}</h1>
+                @if ($highlight->date_post)
+                    <p class="article-meta">{{ $highlight->date_post->translatedFormat('j F Y') }}</p>
+                @endif
+            </header>
 
             <article class="article-body">
                 @if ($highlight->video_url)
-                    <video class="highlight-video" controls playsinline preload="metadata" poster="{{ $highlight->banner_url }}">
-                        <source src="{{ $highlight->video_url }}" type="video/mp4">
-                    </video>
+                    {{-- Sebelum diputar: gambar hitam-putih + tombol putar bulat di tengah (sama dengan kartu Kegiatan).
+                         Klik -> video diputar berwarna dengan kontrol biasa (frontend.js "Video highlight"). Tanpa JS kontrol bawaan tetap ada. --}}
+                    <div class="highlight-player" data-highlight-player>
+                        <video class="highlight-video" controls playsinline preload="metadata" poster="{{ $highlight->banner_url }}">
+                            <source src="{{ $highlight->video_url }}" type="video/mp4">
+                        </video>
+                        <button type="button" class="play-btn highlight-player__play" data-highlight-play aria-label="{{ __('Putar video') }}" hidden>@include('frontend.partials.icon', ['name' => 'play'])</button>
+                    </div>
                 @elseif ($highlight->banner_url)
                     <img class="highlight-video" src="{{ $highlight->banner_url }}" alt="{{ $highlight->tr('title') }}">
                 @endif

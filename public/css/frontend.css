@@ -489,7 +489,16 @@ body.is-locked { overflow: hidden; }
 
 /* Detail highlight (/media/{id}) */
 .highlight-video { display: block; width: 100%; max-height: 70vh; border-radius: var(--radius); background: #000; object-fit: contain; }
-.highlight-video + .highlight-body { margin-top: 1.25rem; border-radius: var(--radius); }
+.highlight-video + .highlight-body, .highlight-player + .highlight-body { margin-top: 1.25rem; border-radius: var(--radius); }
+.highlight-head { text-align: center; }
+.highlight-head .page-title { margin-bottom: 1rem; }
+.highlight-head .article-meta { margin: 0 0 clamp(1.25rem, 2.4vw, 2rem); }
+/* Video highlight: hitam-putih + tombol putar putih di tengah sebelum diputar */
+.highlight-player { position: relative; overflow: hidden; border-radius: var(--radius); background: #000; }
+.highlight-player:not(.is-playing) .highlight-video { filter: grayscale(1) brightness(.8); cursor: pointer; }
+.highlight-player__play { z-index: 1; padding: 0; background: rgba(0, 0, 0, .25); cursor: pointer; transition: transform .2s, background .2s; }
+.highlight-player__play:hover, .highlight-player__play:focus-visible { background: rgba(0, 0, 0, .45); transform: translate(-50%, -50%) scale(1.06); }
+.highlight-player.is-playing .highlight-player__play { display: none; }
 .highlight-body { background: var(--cream); color: var(--ink); }
 .highlight-photos { max-width: 56.25rem; margin: 2.125rem auto 0; }
 .highlight-photos h2 { font-size: 1.125rem; margin-bottom: 0.875rem; }

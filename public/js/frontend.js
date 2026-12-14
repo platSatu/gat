@@ -601,6 +601,23 @@
         });
     });
 
+    /* Video highlight: sembunyikan kontrol bawaan sampai tombol putar diklik (gambar hitam-putih + tombol di tengah). */
+    document.querySelectorAll('[data-highlight-player]').forEach(function (player) {
+        var video = player.querySelector('video'), btn = player.querySelector('[data-highlight-play]');
+        if (!video || !btn) return;
+        video.controls = false;
+        btn.hidden = false;
+        function mulai() {
+            player.classList.add('is-playing');
+            video.controls = true;
+            var p = video.play(); if (p && p.catch) p.catch(function () {});
+            video.focus();
+        }
+        btn.addEventListener('click', mulai);
+        video.addEventListener('click', function () { if (!player.classList.contains('is-playing')) mulai(); });
+        video.addEventListener('play', function () { player.classList.add('is-playing'); video.controls = true; });
+    });
+
     /* Pelayanan detail: putar video di dalam kotak, tombol bagikan, dan daftar pelayanan lain (panah di samping judul). */
     document.querySelectorAll('[data-ministry-player]').forEach(function (player) {
         var play = player.querySelector('[data-ministry-play]');
