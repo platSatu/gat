@@ -18,27 +18,9 @@
     {{--
         Daftar pelayanan (Figma: 2 kartu Graha Bina Asuh & Menara Doa SICC), tampilan etalase ala nivisgear.com:
         judul besar kiri, foto tengah, keterangan kanan, gambar kecil di atas untuk berpindah pelayanan.
-        Interaksi di frontend.js "Etalase pelayanan". Gambar sementara dari Figma (public/images/pelayanan).
-        TODO: teks Menara Doa SICC masih sementara, ganti dengan teks resmi / ambil dari admin.
+        Interaksi di frontend.js "Etalase pelayanan". Isi & gambar diatur di admin Pelayanan.
     --}}
-    @php
-        $pelayanan = [
-            [
-                'nama' => 'Panti Werda - Graha Bina Asuh',
-                'slogan' => __('Rumah kedua yang penuh kasih.'),
-                'teks' => __('Ketika seseorang yang Anda kasihi membutuhkan tempat untuk merasa dicintai, pulih, dan hidup dengan tenang, Graha Bina Asuh hadir mendampingi orang tua dan anak-anak dengan lingkungan yang hangat dan pendampingan yang tulus.'),
-                'gambar' => 'images/pelayanan/graha-bina-asuh.jpg',
-                'url' => route('ministry.show'),
-            ],
-            [
-                'nama' => 'Menara Doa SICC',
-                'slogan' => __('Doa, pujian, dan penyembahan siang dan malam.'),
-                'teks' => __('Menara Doa menjadi tempat jemaat berkumpul untuk berdoa, memuji, dan menyembah Tuhan dalam kesatuan, sebagai bagian dari panggilan Merestorasi Pondok Daud.'),
-                'gambar' => 'images/pelayanan/menara-doa-sicc.jpg',
-                'url' => null,
-            ],
-        ];
-    @endphp
+    {{-- $pelayanan dari Frontend\MinistryController (admin Pelayanan): nama, slogan, teks, gambar (URL penuh), url. --}}
 
     {{-- Saat digulir, etalase menempel di layar dan berganti ke pelayanan berikutnya (frontend.js "Etalase pelayanan"). --}}
     <section class="ministry-list" id="daftar-pelayanan" data-showcase-scroll style="--slides: {{ count($pelayanan) }}">
@@ -48,7 +30,7 @@
                 @foreach ($pelayanan as $item)
                     <button type="button" role="tab" data-showcase-tab="{{ $loop->index }}" aria-selected="{{ $loop->first ? 'true' : 'false' }}"
                         aria-controls="pelayanan-{{ $loop->iteration }}" @class(['is-active' => $loop->first]) title="{{ $item['nama'] }}">
-                        <img src="{{ asset($item['gambar']) }}" alt="{{ $item['nama'] }}" loading="lazy">
+                        <img src="{{ $item['gambar'] }}" alt="{{ $item['nama'] }}" loading="lazy">
                     </button>
                 @endforeach
             </div>
@@ -62,7 +44,7 @@
                     </div>
 
                     <figure class="ministry-showcase__media">
-                        <img src="{{ asset($item['gambar']) }}" alt="{{ $item['nama'] }}" @unless ($loop->first) loading="lazy" @endunless>
+                        <img src="{{ $item['gambar'] }}" alt="{{ $item['nama'] }}" @unless ($loop->first) loading="lazy" @endunless>
                     </figure>
 
                     <div class="ministry-showcase__info">

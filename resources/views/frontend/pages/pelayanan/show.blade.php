@@ -1,41 +1,59 @@
 @extends('layouts.frontend')
 
-@section('title', 'Panti Werda - Graha Bina Asuh')
+@section('title', $ministry->tr('name'))
+@section('meta_description', \App\Models\Article::teksPolos($ministry->tr('excerpt') ?: $ministry->tr('description'), 155))
 
 @section('content')
-    {{-- Figma "Pelayanan & Ministry" (detail): kartu krem bertumpuk di atas foto. --}}
-    <section class="ministry-stack">
-        <img src="{{ asset('images/about/berakar.jpg') }}" alt="">
-        <article class="ministry-card">
-            <div class="ministry-card__head">
-                <h1>PANTI WERDA - GRAHA BINA ASUH</h1>
-                <span>@include('frontend.partials.icon', ['name' => 'chevron-down'])</span>
-            </div>
+    {{--
+        Detail pelayanan (Figma "Pelayanan & Ministry"): kartu krem di atas foto latar. Kiri video (poster + tombol putar),
+        kanan isi lengkap + tombol. Panah di samping judul membuka daftar pelayanan lain.
+        Semua isi dari admin Pelayanan (tabel ministry_pages). Video: file yang diunggah, atau link YouTube/Vimeo/.mp4.
+        Interaksi (putar, bagikan, daftar pelayanan) di frontend.js bagian "Pelayanan detail".
+    --}}
+    @php $video = $ministry->videoPutar(); @endphp
 
-            <div class="ministry-card__grid">
-                <div class="ministry-card__video">
-                    <img src="{{ asset('images/pages/kegiatan-1.jpg') }}" alt="">
-                    <a href="#" class="play-btn" aria-label="{{ __('Putar video') }}">@include('frontend.partials.icon', ['name' => 'play'])</a>
-                    <div class="ministry-card__tools">
-                        <a href="#" aria-label="{{ __('Bagikan') }}">@include('frontend.partials.icon', ['name' => 'share'])</a>
-                        <a href="#" aria-label="{{ __('Unduh') }}">@include('frontend.partials.icon', ['name' => 'download'])</a>
+    <section class="ministry-page">
+        @if ($ministry->background_url)
+            <img class="ministry-page__bg" src="{{ $ministry->background_url }}" alt="">
+        @endif
+
+        <article class="ministry-sheet">
+            <header class="ministry-sheet__head">
+                <h1>{{ $ministry->tr('name') }}</h1>
+                @if ($lainnya->isNotEmpty())
+                    <div class="ministry-switch" data-ministry-switch>
+                        <button type="button" class="ministry-switch__btn" aria-expanded="false" aria-controls="pelayanan-lain"
+                            aria-label="{{ __('Pelayanan lainnya') }}">@include('frontend.partials.icon', ['name' => 'chevron-down'])</button>
+                        <ul class="ministry-switch__list" id="pelayanan-lain" hidden>
+                            @foreach ($lainnya as $lain)
+                                <li><a href="{{ route('ministry.show', $lain) }}">{{ $lain->tr('name') }}</a></li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+            </header>
+
+            <div class="ministry-sheet__grid">
+                <div class="ministry-player" data-ministry-player
+                    @if ($video) data-type="{{ $video['type'] }}" data-src="{{ $video['src'] }}" @endif>
+                    @if ($ministry->image_url)
+                        <img src="{{ $ministry->image_url }}" alt="{{ $ministry->tr('name') }}">
+                    @endif
+                    @if ($video)
+                        <button type="button" class="play-btn" data-ministry-play aria-label="{{ __('Putar video') }}">@include('frontend.partials.icon', ['name' => 'play'])</button>
+                    @endif
+                    <div class="ministry-player__tools">
+                        <button type="button" data-ministry-share data-title="{{ $ministry->tr('name') }}" data-copied="{{ __('Link disalin') }}"
+                            aria-label="{{ __('Bagikan') }}" title="{{ __('Bagikan') }}">@include('frontend.partials.icon', ['name' => 'share'])</button>
+                        @if ($ministry->video_file_url)
+                            <a href="{{ $ministry->video_file_url }}" download aria-label="{{ __('Unduh video') }}" title="{{ __('Unduh video') }}">@include('frontend.partials.icon', ['name' => 'download'])</a>
+                        @endif
                     </div>
                 </div>
 
-                <div class="ministry-card__text">
-                    <p>Rumah Kedua yang Penuh Kasih. Ketika seseorang yang Anda kasihi membutuhkan tempat untuk merasa dicintai, tempat untuk pulih dan hidup dengan tenang, kami rindu Anda teringat satu nama: Graha Bina Asuh. Kami percaya bahwa kasih Tuhan nyata saat kita peduli pada sesama. Di Graha Bina Asuh, kami melayani:</p>
-                    <ul>
-                        <li>Orang tua yang membutuhkan pendampingan dan perhatian khusus</li>
-                        <li>Anak-anak yang kehilangan orang tua dan butuh kasih sayang untuk bertumbuh</li>
-                    </ul>
-                    <p>Kami menghadirkan:</p>
-                    <ul>
-                        <li>Lingkungan yang hangat dan penuh pengertian</li>
-                        <li>Pendampingan yang tulus dan menyeluruh</li>
-                        <li>Suasana yang menumbuhkan damai dan harapan akan masa depan</li>
-                    </ul>
-                    <p>Mari bersama, kita hadirkan harapan baru, langkah baru, dan semangat baru bagi mereka yang membutuhkan.</p>
-                    <a href="#" class="btn-pill btn-blue btn-sm">{{ __('Jelajahi Pelayanan Kami') }}</a>
+                <div class="ministry-sheet__text">
+                    {!! $ministry->isi !!}
+                    <a href="{{ $ministry->url }}" class="btn-pill btn-blue btn-sm">{{ $ministry->tombol() }}</a>
                 </div>
             </div>
         </article>

@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\HeroController as AdminHeroController;
 use App\Http\Controllers\Admin\EventController as AdminEventController;
 use App\Http\Controllers\Admin\HighlightController as AdminHighlightController;
+use App\Http\Controllers\Admin\MinistryController as AdminMinistryController;
 use App\Http\Controllers\Admin\PartnerController as AdminPartnerController;
 use App\Http\Controllers\Admin\Settings\BahasaController as AdminBahasaController;
 use App\Http\Controllers\Admin\Settings\MenuController as AdminMenuController;
@@ -20,6 +21,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Frontend\AboutController;
 use App\Http\Controllers\Frontend\GerejaController;
 use App\Http\Controllers\Frontend\HighlightController;
+use App\Http\Controllers\Frontend\MinistryController;
 use Illuminate\Support\Facades\Route;
 
 // Website publik. Beranda: slider highlights diambil dari tabel `highlights`.
@@ -49,8 +51,9 @@ Route::prefix('tentang')->name('about')->group(function () {
     Route::get('{slug}', [AboutController::class, 'show'])->where('slug', '[a-z0-9-]+')->name('.show');
 });
 
-Route::view('pelayanan', 'frontend.pages.pelayanan.index')->name('ministry');
-Route::view('pelayanan/graha-bina-asuh', 'frontend.pages.pelayanan.show')->name('ministry.show');
+// Pelayanan: isi dari admin Pelayanan (tabel ministry_pages).
+Route::get('pelayanan', [MinistryController::class, 'index'])->name('ministry');
+Route::get('pelayanan/{slug}', [MinistryController::class, 'show'])->where('slug', '[A-Za-z0-9\-]+')->name('ministry.show');
 
 Route::prefix('kegiatan')->name('events')->group(function () {
     Route::get('/', [HighlightController::class, 'events']);   // highlight terbaru + Gatsu News dari database
@@ -111,6 +114,9 @@ Route::prefix('dashboard/admin')->name('admin.')->middleware(['auth', 'akses.men
     Route::post('hero/pembuka', [AdminHeroController::class, 'pembuka'])->name('hero.pembuka');
     Route::post('hero/{hero}/move/{arah}', [AdminHeroController::class, 'move'])->whereIn('arah', ['up', 'down'])->name('hero.move');
     Route::resource('hero', AdminHeroController::class)->except('show')->parameters(['hero' => 'hero']);
+    // Pelayanan: halaman /pelayanan & /pelayanan/{slug} (ID di URL admin), plus tombol naik/turun urutan.
+    Route::post('ministries/{ministry:id}/move/{arah}', [AdminMinistryController::class, 'move'])->whereIn('arah', ['up', 'down'])->name('ministries.move');
+    Route::resource('ministries', AdminMinistryController::class)->except('show')->scoped(['ministry' => 'id']);
     // Pelayanan & Mitra: logo di beranda (ID di URL admin).
     Route::resource('partners', AdminPartnerController::class)->except('show');
 

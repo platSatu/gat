@@ -601,6 +601,52 @@
         });
     });
 
+    /* Pelayanan detail: putar video di dalam kotak, tombol bagikan, dan daftar pelayanan lain (panah di samping judul). */
+    document.querySelectorAll('[data-ministry-player]').forEach(function (player) {
+        var play = player.querySelector('[data-ministry-play]');
+        if (play) {
+            play.addEventListener('click', function () {
+                var type = player.dataset.type, src = player.dataset.src, el;
+                if (!src) return;
+                if (type === 'file') {
+                    el = document.createElement('video');
+                    el.src = src; el.controls = true; el.autoplay = true; el.playsInline = true;
+                    var poster = player.querySelector('img'); if (poster) el.poster = poster.src;
+                } else {
+                    el = document.createElement('iframe');
+                    el.src = src; el.title = play.getAttribute('aria-label') || 'Video';
+                    el.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+                    el.allowFullscreen = true;
+                }
+                player.insertBefore(el, player.firstChild);
+                player.classList.add('is-playing');
+                if (el.play) { var p = el.play(); if (p && p.catch) p.catch(function () {}); }
+                el.focus && el.focus();
+            });
+        }
+        var share = player.querySelector('[data-ministry-share]');
+        if (share) {
+            share.addEventListener('click', function () {
+                var data = { title: share.dataset.title || document.title, url: location.href };
+                if (navigator.share) { navigator.share(data).catch(function () {}); return; }
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(data.url).then(function () {
+                        var old = share.title; share.title = share.dataset.copied || 'Copied';
+                        share.classList.add('is-copied');
+                        setTimeout(function () { share.title = old; share.classList.remove('is-copied'); }, 1800);
+                    });
+                }
+            });
+        }
+    });
+    document.querySelectorAll('[data-ministry-switch]').forEach(function (box) {
+        var btn = box.querySelector('button'), list = box.querySelector('ul');
+        function set(open) { list.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+        btn.addEventListener('click', function (e) { e.stopPropagation(); set(list.hidden); });
+        document.addEventListener('click', function (e) { if (!box.contains(e.target)) set(false); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !list.hidden) { set(false); btn.focus(); } });
+    });
+
     /* Video latar: berhenti kalau pengguna memilih "kurangi gerakan". */
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.querySelectorAll('video[autoplay]').forEach(function (v) { v.pause(); });
