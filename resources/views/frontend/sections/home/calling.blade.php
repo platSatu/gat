@@ -1,7 +1,8 @@
-{{-- Panggilan Kami (Figma "Homepage"). --}}
+{{-- Panggilan Kami (Figma "Homepage"). Teks & tombol diatur di admin GBI Gatsu → Panggilan Kami (App\Support\Situs::panggilan()). --}}
+@php $panggilan = \App\Support\Situs::panggilan(); @endphp
 <section class="home-calling">
-    <h2>{{ __('PANGGILAN KAMI') }}</h2>
-    <p class="home-calling__lead">{{ __('GBI Jl. Jend. Gatot Subroto memiliki panggilan khusus untuk Merestorasi Pondok Daud, yaitu:') }}</p>
-    <p class="home-calling__text">{{ __('Prajurit-prajurit Tuhan yang gagah perkasa yang gaya hidupnya doa, pujian, penyembahan dalam unity siang dan malam serta melakukan kehendak Bapa pada zaman ini.') }}</p>
-    <a href="{{ route('about') }}" class="btn-pill btn-sm">{{ __('Kenali Panggilan Kami') }}</a>
+    <h2>{{ $panggilan['judul'] }}</h2>
+    <p class="home-calling__lead">{{ $panggilan['pembuka'] }}</p>
+    <p class="home-calling__text">{!! nl2br(e($panggilan['isi'])) !!}</p>
+    <a href="{{ $panggilan['url'] }}" class="btn-pill btn-sm" @if (preg_match('#^https?://#i', $panggilan['url']) && ! str_starts_with($panggilan['url'], url('/'))) target="_blank" rel="noopener" @endif>{{ $panggilan['tombol'] }}</a>
 </section>

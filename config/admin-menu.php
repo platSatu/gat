@@ -24,6 +24,7 @@ return [
         ['label' => 'Article', 'icon' => 'mdi-file-document', 'route' => 'admin.articles.index', 'active' => 'admin.articles.*', 'menu' => 'Page-Article'],
         ['label' => 'Category Article', 'icon' => 'mdi-tag-multiple', 'route' => 'admin.categories.index', 'active' => 'admin.categories.*', 'menu' => 'Page-Article'],
         ['label' => 'Hero Beranda', 'icon' => 'mdi-view-carousel', 'route' => 'admin.hero.index', 'active' => 'admin.hero.*', 'menu' => 'Page-Hero'],
+        ['label' => 'Panggilan Kami', 'icon' => 'mdi-bullhorn', 'route' => 'admin.calling.index', 'active' => 'admin.calling.*', 'menu' => 'Page-Hero'],
         ['label' => 'Highlights', 'icon' => 'mdi-star-circle', 'route' => 'admin.highlights.index', 'active' => 'admin.highlights.*', 'menu' => 'Page-Highlights'],
         ['label' => 'Events', 'icon' => 'mdi-calendar-clock', 'route' => 'admin.events.index', 'active' => 'admin.events.*', 'menu' => 'Page-Events'],
         ['label' => 'Tentang Kami', 'icon' => 'mdi-information-outline', 'route' => 'admin.about.index', 'active' => 'admin.about.*', 'menu' => 'Page-Tentang-Kami'],

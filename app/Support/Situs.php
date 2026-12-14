@@ -132,6 +132,42 @@ class Situs
         ];
     }
 
+    /** Teks bawaan bagian "Panggilan Kami" di beranda (Bahasa Indonesia; bahasa lain lewat lang/*.json). */
+    public const PANGGILAN_BAWAAN = [
+        'judul' => 'PANGGILAN KAMI',
+        'pembuka' => 'GBI Jl. Jend. Gatot Subroto memiliki panggilan khusus untuk Merestorasi Pondok Daud, yaitu:',
+        'isi' => 'Prajurit-prajurit Tuhan yang gagah perkasa yang gaya hidupnya doa, pujian, penyembahan dalam unity siang dan malam serta melakukan kehendak Bapa pada zaman ini.',
+        'tombol' => 'Kenali Panggilan Kami',
+    ];
+
+    /** Teks bawaan satu bagian Panggilan Kami untuk satu bahasa (mis. versi Inggris dari lang/en.json). */
+    public static function panggilanBawaan(string $bagian, string $kode): string
+    {
+        return __(self::PANGGILAN_BAWAAN[$bagian], [], $kode);
+    }
+
+    /**
+     * Bagian "Panggilan Kami" di beranda (diatur di admin GBI Gatsu → Panggilan Kami, tabel `pengaturan`, kunci panggilan_{bagian}_{kode}).
+     * Tiap teks: isian bahasa aktif, kalau kosong -> teks bawaan bahasa itu (form admin sudah terisi teks bawaan, jadi tinggal diubah).
+     * Link tombol kosong -> halaman Tentang.
+     *
+     * @return array{judul: string, pembuka: string, isi: string, tombol: string, url: string}
+     */
+    public static function panggilan(): array
+    {
+        $kode = app()->getLocale();
+        $hasil = [];
+        foreach (array_keys(self::PANGGILAN_BAWAAN) as $bagian) {
+            $hasil[$bagian] = Pengaturan::ambil('panggilan_'.$bagian.'_'.$kode) ?: self::panggilanBawaan($bagian, $kode);
+        }
+
+        $link = trim((string) Pengaturan::ambil('panggilan_link'));
+        $hasil['url'] = $link === '' ? route('about')
+            : (preg_match('#^(https?:)?//|^(mailto|tel):#i', $link) ? $link : url(ltrim($link, '/')));
+
+        return $hasil;
+    }
+
     public static function ambil(string $kunci): ?string
     {
         return Pengaturan::ambil($kunci);

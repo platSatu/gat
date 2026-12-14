@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\ArticleController as AdminArticleController;
 use App\Http\Controllers\Admin\AboutSectionController as AdminAboutSectionController;
 use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\CallingController as AdminCallingController;
 use App\Http\Controllers\Admin\HeroController as AdminHeroController;
 use App\Http\Controllers\Admin\EventController as AdminEventController;
 use App\Http\Controllers\Admin\HighlightController as AdminHighlightController;
@@ -118,6 +119,9 @@ Route::prefix('dashboard/admin')->name('admin.')->middleware(['auth', 'akses.men
     Route::post('hero/pembuka', [AdminHeroController::class, 'pembuka'])->name('hero.pembuka');
     Route::post('hero/{hero}/move/{arah}', [AdminHeroController::class, 'move'])->whereIn('arah', ['up', 'down'])->name('hero.move');
     Route::resource('hero', AdminHeroController::class)->except('show')->parameters(['hero' => 'hero']);
+    // Panggilan Kami: teks bagian Panggilan Kami di beranda (per bahasa), disimpan di tabel pengaturan.
+    Route::get('calling', [AdminCallingController::class, 'index'])->name('calling.index');
+    Route::post('calling', [AdminCallingController::class, 'update'])->name('calling.update');
     // Pelayanan: halaman /pelayanan & /pelayanan/{slug} (ID di URL admin), plus tombol naik/turun urutan.
     Route::post('ministries/{ministry:id}/move/{arah}', [AdminMinistryController::class, 'move'])->whereIn('arah', ['up', 'down'])->name('ministries.move');
     Route::resource('ministries', AdminMinistryController::class)->except('show')->scoped(['ministry' => 'id']);
