@@ -647,6 +647,21 @@
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !list.hidden) { set(false); btn.focus(); } });
     });
 
+    /* Tombol "Bagikan" (detail artikel): menu bagikan bawaan HP; di komputer menyalin link. */
+    document.querySelectorAll('[data-share-native]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var data = { title: btn.dataset.title || document.title, text: btn.dataset.text || '', url: btn.dataset.url || location.href };
+            if (navigator.share) { navigator.share(data).catch(function () {}); return; }
+            if (!navigator.clipboard) { window.prompt('', data.url); return; }
+            navigator.clipboard.writeText(data.url).then(function () {
+                var label = btn.querySelector('span'), old = label ? label.textContent : '';
+                if (label) label.textContent = btn.dataset.copied || 'Copied';
+                btn.classList.add('is-copied');
+                setTimeout(function () { if (label) label.textContent = old; btn.classList.remove('is-copied'); }, 1800);
+            });
+        });
+    });
+
     /* Video latar: berhenti kalau pengguna memilih "kurangi gerakan". */
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.querySelectorAll('video[autoplay]').forEach(function (v) { v.pause(); });
