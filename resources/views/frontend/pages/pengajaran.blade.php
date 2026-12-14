@@ -22,10 +22,11 @@
                 </div>
             </div>
 
-            {{-- Kategori: kartu bisa digeser ke samping; tombol "Lihat Semua Kategori" di bawahnya membuka halaman semua kategori --}}
+            {{-- Kategori: kartu bisa digeser ke samping; tombol "Lihat Semua" di sebelah judul membuka halaman semua kategori --}}
             @if ($kategori->isNotEmpty())
                 <div class="teach-section-head">
                     <h2><a href="{{ route('articles.categories') }}">{{ __('Kategori') }}</a></h2>
+                    <a href="{{ route('articles.categories') }}" class="btn-pill btn-blue teach-more">{{ __('Lihat Semua') }}</a>
                 </div>
                 <div class="teach-cats" data-drag-scroll aria-label="{{ __('Kategori') }}">
                     @foreach ($kategori as $item)
@@ -37,9 +38,6 @@
                             <p class="teach-cat__body">{{ $item->deskripsi ?? $item->artikel_count.' '.__('artikel') }}</p>
                         </a>
                     @endforeach
-                </div>
-                <div class="teach-cats-more">
-                    <a href="{{ route('articles.categories') }}" class="btn-pill btn-blue teach-more">{{ __('Lihat Semua Kategori') }}</a>
                 </div>
             @endif
 
