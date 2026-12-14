@@ -7,9 +7,9 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Events / Kegiatan Mendatang (tabel `events`, admin: menu Events).
+ * Events / Kegiatan Mendatang (tabel `upcoming_events`, admin: menu Events).
  * Tampil di halaman /kegiatan (kotak "Kegiatan Mendatang"): event aktif dengan tanggal hari ini atau nanti, yang paling dekat.
- * title/description = Bahasa Indonesia; bahasa lain di `event_translations` ($event->tr('title')).
+ * title/description = Bahasa Indonesia; bahasa lain di `upcoming_event_translations` ($event->tr('title')).
  */
 class Event extends Model
 {
@@ -17,7 +17,7 @@ class Event extends Model
 
     public const TERJEMAHAN = EventTranslation::class;
 
-    protected $table = 'events';
+    protected $table = 'upcoming_events'; // `events` sudah dipakai tabel website lama
 
     protected $fillable = ['title', 'description', 'image', 'event_date', 'link', 'status'];
 

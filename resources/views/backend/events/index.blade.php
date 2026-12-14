@@ -15,8 +15,8 @@
 
             @if (! $siap)
                 <div class="alert alert-warning mb-0">
-                    Tabel events belum ada di database. Jalankan:
-                    <code>php artisan migrate --path=database/migrations/2026_12_14_100000_create_events_table.php</code>
+                    Tabel upcoming_events belum ada di database. Jalankan:
+                    <code>php artisan migrate --path=database/migrations/2026_12_14_110000_create_upcoming_events_table.php</code>
                 </div>
             @else
                 <a href="{{ route('admin.events.create') }}" class="btn btn-primary mb-3">Create New Event</a>

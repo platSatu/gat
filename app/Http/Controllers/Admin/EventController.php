@@ -21,7 +21,7 @@ class EventController extends Controller
 
     public function index(Request $request): View
     {
-        $siap = Schema::hasTable('events');
+        $siap = Schema::hasTable('upcoming_events');
 
         $events = $siap
             ? Event::query()
@@ -129,7 +129,7 @@ class EventController extends Controller
 
     private function pastikanTabel(): void
     {
-        abort_unless(Schema::hasTable('events'), 503, 'Tabel events belum dibuat. Jalankan migration-nya dulu.');
+        abort_unless(Schema::hasTable('upcoming_events'), 503, 'Tabel upcoming_events belum dibuat. Jalankan migration-nya dulu.');
     }
 
     /** Hapus file hanya kalau ada di public/uploads/events. */

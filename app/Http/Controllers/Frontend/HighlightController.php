@@ -33,7 +33,7 @@ class HighlightController extends Controller
         $kolom = ['id', 'category_id', 'slug', 'title', 'image', 'date_post'];
 
         return view('frontend.pages.kegiatan.index', [
-            'mendatang' => Schema::hasTable('events') ? Event::aktif()->mendatang()->denganTerjemahan()->first() : null,
+            'mendatang' => Schema::hasTable('upcoming_events') ? Event::aktif()->mendatang()->denganTerjemahan()->first() : null,
             'highlight' => Highlight::tampil()->denganTerjemahan()->terbaru()->first(self::KOLOM_KARTU),
             'gatsuNews' => $artikel()->whereHas('category', fn ($q) => $q->where('name', 'Gatsu News'))->first($kolom)
                 ?? $artikel()->first($kolom),
