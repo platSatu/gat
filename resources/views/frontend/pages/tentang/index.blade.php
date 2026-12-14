@@ -4,7 +4,7 @@
 
 @section('content')
     {{--
-        Figma "Desktop - 2" (revisi): bagian foto lebar (16:9) bernuansa biru, teks rata kiri di bawah.
+        Isi tiap blok: judul, subjudul, teks, gambar, tombol (warna & gambar seperti Figma "Desktop - 2").
         Isi dari tabel `about_sections` (admin: Tentang Kami), dikirim AboutController@index sebagai $sections.
         Kalau tabel belum dibuat ($sections null), dipakai isi lama di bawah ini.
         'tinted' = gambar sudah bernuansa biru (tidak diwarnai lagi oleh website).
@@ -46,17 +46,94 @@
         unset($item);
     @endphp
 
-    @foreach ($blocks as $block)
-        <section @class(['about-block', 'about-block--tinted' => $block['tinted'] ?? false])>
-            @if ($gambar = $block['image_url'] ?? (isset($block['image']) ? asset($block['image']) : null))
-                <img class="about-block__img" src="{{ $gambar }}" alt="" @if (! $loop->first) loading="lazy" @endif>
+    @php
+        // Judul dipecah jadi dua baris (baris kedua menjorok), seperti referensi desain. Judul pendek tetap satu baris.
+        $duaBaris = function (?string $judul): array {
+            $kata = preg_split('/\s+/u', trim((string) $judul), -1, PREG_SPLIT_NO_EMPTY);
+            if (count($kata) < 3) {
+                return [implode(' ', $kata), null];
+            }
+            // Pilih titik potong yang membuat panjang kedua baris paling seimbang.
+            $terbaik = 1;
+            $selisihTerkecil = PHP_INT_MAX;
+            for ($i = 1; $i < count($kata); $i++) {
+                $selisih = abs(mb_strlen(implode(' ', array_slice($kata, 0, $i))) - mb_strlen(implode(' ', array_slice($kata, $i))));
+                if ($selisih < $selisihTerkecil) {
+                    [$terbaik, $selisihTerkecil] = [$i, $selisih];
+                }
+            }
+
+            return [implode(' ', array_slice($kata, 0, $terbaik)), implode(' ', array_slice($kata, $terbaik))];
+        };
+        $jumlah = count($blocks);
+        $gambarDari = fn ($b) => $b['image_url'] ?? (isset($b['image']) ? asset($b['image']) : null);
+    @endphp
+
+    {{--
+        Layout (terinspirasi template "Brume"): blok pertama = hero layar penuh dengan judul besar & baris navigasi bawah,
+        blok berikutnya = baris teks + foto bergantian kiri/kanan, label vertikal di sisi kiri, muncul halus saat digulir.
+        Warna, gambar, dan isi tetap sama (dari admin Tentang Kami). Gerakan di frontend.js bagian "Tentang".
+    --}}
+    <div class="about-v2">
+        @foreach ($blocks as $block)
+            @php
+                $gambar = $gambarDari($block);
+                $nomor = str_pad($loop->iteration, 2, '0', STR_PAD_LEFT);
+                $total = str_pad($jumlah, 2, '0', STR_PAD_LEFT);
+            @endphp
+
+            @if ($loop->first)
+                <section @class(['about-hero', 'about-hero--tinted' => $block['tinted'] ?? false]) id="tentang-1">
+                    @if ($gambar)
+                        <img class="about-hero__img" src="{{ $gambar }}" alt="" data-about-parallax>
+                    @endif
+                    <div class="about-hero__inner">
+                        <p class="about-label">{{ $block['title'] }}</p>
+                        <h1 class="about-hero__title">{{ filled($block['subtitle'] ?? null) ? $block['subtitle'] : $block['title'] }}</h1>
+                        @if (filled($block['text'] ?? null))<p class="about-hero__text">{{ $block['text'] }}</p>@endif
+                        <div class="about-hero__actions">
+                            <a href="{{ $block['url'] }}" class="about-btn">{{ $block['button'] }}</a>
+                            @if ($jumlah > 1)
+                                <a href="#tentang-2" class="about-link"><span class="about-link__line" aria-hidden="true"></span>{{ __('Gulir') }}</a>
+                            @endif
+                        </div>
+                    </div>
+                    @if ($jumlah > 1)
+                        <nav class="about-hero__bar" aria-label="{{ __('Tentang Gatsu') }}">
+                            <span class="about-hero__count">{{ $nomor }} / {{ $total }}</span>
+                            <ul>
+                                @foreach (array_slice($blocks, 1) as $lain)
+                                    <li><a href="#tentang-{{ $loop->iteration + 1 }}">{{ $lain['title'] }}</a></li>
+                                @endforeach
+                            </ul>
+                        </nav>
+                    @endif
+                </section>
+            @else
+                @php [$baris1, $baris2] = $duaBaris($block['title']); @endphp
+                <section @class(['about-row', 'about-row--flip' => $loop->iteration % 2 === 1, 'about-row--tinted' => $block['tinted'] ?? false]) id="tentang-{{ $loop->iteration }}">
+                    <div class="about-row__inner">
+                        <p class="about-rail" aria-hidden="true">{{ $block['title'] }}</p>
+
+                        <div class="about-row__text" data-about-reveal>
+                            <span class="about-row__num">{{ $nomor }} <span>/ {{ $total }}</span></span>
+                            <h2 class="about-row__title">
+                                <span>{{ $baris1 }}</span>
+                                @if ($baris2)<span class="about-row__indent">{{ $baris2 }}</span>@endif
+                            </h2>
+                            @if (filled($block['subtitle'] ?? null))<p class="about-row__sub">{{ $block['subtitle'] }}</p>@endif
+                            @if (filled($block['text'] ?? null))<p class="about-row__body">{{ $block['text'] }}</p>@endif
+                            <a href="{{ $block['url'] }}" class="about-link"><span class="about-link__line" aria-hidden="true"></span>{{ $block['button'] }}</a>
+                        </div>
+
+                        @if ($gambar)
+                            <figure class="about-row__media" data-about-reveal>
+                                <img src="{{ $gambar }}" alt="" loading="lazy" data-about-parallax>
+                            </figure>
+                        @endif
+                    </div>
+                </section>
             @endif
-            <div class="about-block__content">
-                <h2>{{ $block['title'] }}</h2>
-                @if (filled($block['subtitle'] ?? null))<h3>{{ $block['subtitle'] }}</h3>@endif
-                @if (filled($block['text'] ?? null))<p>{{ $block['text'] }}</p>@endif
-                <a href="{{ $block['url'] }}" class="btn-pill about-block__btn">{{ $block['button'] }}</a>
-            </div>
-        </section>
-    @endforeach
+        @endforeach
+    </div>
 @endsection

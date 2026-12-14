@@ -435,6 +435,41 @@
         track.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
     });
 
+    /* Tentang: teks & foto muncul halus saat digulir, foto bergeser pelan (parallax). Tanpa library. */
+    var aboutPage = document.querySelector('.about-v2');
+    if (aboutPage) {
+        var aboutReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var revealEls = aboutPage.querySelectorAll('[data-about-reveal]');
+
+        if (!aboutReduce && 'IntersectionObserver' in window) {
+            document.documentElement.classList.add('has-about-reveal');
+            var revealObs = new IntersectionObserver(function (entries) {
+                entries.forEach(function (en) {
+                    if (en.isIntersecting) { en.target.classList.add('is-visible'); revealObs.unobserve(en.target); }
+                });
+            }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
+            revealEls.forEach(function (el) { revealObs.observe(el); });
+
+            var parallaxEls = aboutPage.querySelectorAll('[data-about-parallax]');
+            var pFrame = 0;
+            var runParallax = function () {
+                pFrame = 0;
+                var vh = window.innerHeight;
+                parallaxEls.forEach(function (img) {
+                    var box = img.parentElement.getBoundingClientRect();
+                    if (box.bottom < 0 || box.top > vh) return;
+                    // -1 (di bawah layar) .. 1 (di atas layar) -> geser maks ±6% tinggi kotak
+                    var t = ((box.top + box.height / 2) - vh / 2) / (vh / 2 + box.height / 2);
+                    img.style.transform = 'translate3d(0,' + (t * -box.height * 0.06).toFixed(1) + 'px,0)';
+                });
+            };
+            var onAboutScroll = function () { if (!pFrame) pFrame = requestAnimationFrame(runParallax); };
+            window.addEventListener('scroll', onAboutScroll, { passive: true });
+            window.addEventListener('resize', onAboutScroll);
+            runParallax();
+        }
+    }
+
     /* Video latar: berhenti kalau pengguna memilih "kurangi gerakan". */
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.querySelectorAll('video[autoplay]').forEach(function (v) { v.pause(); });
