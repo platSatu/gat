@@ -1247,6 +1247,26 @@ body.page-fit > .site-footer { flex: none; }
     .events-page .play-btn { top: calc(var(--u) * .75); right: calc(var(--u) * .75); left: auto; transform: none; width: calc(var(--u) * 2.25); border-width: calc(var(--u) * .125); }
 }
 
+/* Memberi / Give: satu layar, ukuran ikut --u (lihat .fit-page) */
+.giving-page .verse { margin-top: calc(var(--u) * 1.25); font-size: calc(var(--u) * 1.375); line-height: 1.35; }
+.giving-page .verse + .verse { margin-top: calc(var(--u) * 1.75); }
+.giving-page .give-cards { gap: calc(var(--u) * 1); }
+.giving-page .give-card { gap: calc(var(--u) * .25); padding: calc(var(--u) * 2.25); border-radius: calc(var(--u) * 1.5); font-size: calc(var(--u) * 1.25); }
+.giving-page .bank-name { margin-bottom: calc(var(--u) * .75); font-size: calc(var(--u) * 5.25); line-height: 1; }
+.giving-page .bank-pill { margin-bottom: calc(var(--u) * 1); padding: calc(var(--u) * .375) calc(var(--u) * 2.125); font-size: calc(var(--u) * 1.875); }
+.giving-page .give-card--detail { min-height: 0; padding: calc(var(--u) * 1.75) calc(var(--u) * 2); font-size: calc(var(--u) * .875); line-height: 1.75; }
+@media (max-width: 991px) and (orientation: portrait) {
+    .giving-page .contact-grid { gap: calc(var(--u) * 1.25); }
+    .giving-page .contact-grid h1 { text-align: center; text-transform: uppercase; }
+    .giving-page .verse { margin-top: calc(var(--u) * .75); font-size: calc(var(--u) * .9375); }
+    .giving-page .verse + .verse { margin-top: calc(var(--u) * 1); }
+    .giving-page .give-cards { gap: calc(var(--u) * .75); }
+    .giving-page .give-card { padding: calc(var(--u) * 1.125); border-radius: calc(var(--u) * 1.25); font-size: calc(var(--u) * .875); }
+    .giving-page .bank-name { margin-bottom: calc(var(--u) * .375); font-size: calc(var(--u) * 3); }
+    .giving-page .bank-pill { margin-bottom: calc(var(--u) * .5); padding: calc(var(--u) * .25) calc(var(--u) * 1.5); font-size: calc(var(--u) * 1.25); }
+    .giving-page .give-card--detail { padding: calc(var(--u) * 1.125); font-size: calc(var(--u) * .6875); line-height: 1.5; }
+}
+
 .cool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; min-height: clamp(32.5rem, 52vw, 43.75rem); }
 .cool-grid__left { display: grid; grid-template-rows: 1fr auto; gap: 1rem; }
 .cool-intro { padding: clamp(1.375rem, 2.4vw, 2.125rem); }

@@ -1,11 +1,13 @@
 @extends('layouts.frontend')
 
 @section('title', 'Give')
+@section('body_class', 'page-giving page-fit')
 
 @section('content')
     {{-- Figma "Giving 2" (English). --}}
-    <section class="page page--slate page--center">
-        <div class="container contact-grid">
+    {{-- Pas satu layar termasuk footer (body.page-fit), ukuran proporsional (.fit-page). --}}
+    <section class="fit-page contact-page giving-page">
+        <div class="contact-grid">
             <div>
                 <h1>GIVE</h1>
                 <p class="verse">Each of you <strong>should give what you have decided in your heart to give</strong>, not reluctantly or under compulsion, for God loves a cheerful giver.<br>2 Corinthians 9:7 NIV</p>

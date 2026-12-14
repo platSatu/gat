@@ -1,12 +1,13 @@
 @extends('layouts.frontend')
 
 @section('title', __('Memberi'))
-@section('body_class', 'page-giving')
+@section('body_class', 'page-giving page-fit')
 
 @section('content')
     {{-- Figma "Giving" (Indonesia). Versi Inggris: route('giving.en'). --}}
-    <section class="page page--slate page--center">
-        <div class="container contact-grid">
+    {{-- Pas satu layar termasuk footer (body.page-fit), ukuran proporsional (.fit-page). --}}
+    <section class="fit-page contact-page giving-page">
+        <div class="contact-grid">
             <div>
                 <h1>{{ __('Memberi') }}</h1>
                 <p class="verse">Hendaklah masing-masing memberikan menurut kerelaan hatinya, jangan dengan sedih hati atau karena paksaan, sebab Allah mengasihi orang yang memberi dengan sukacita.<br>2 Kor 9:7</p>
