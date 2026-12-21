@@ -52,102 +52,46 @@
     @endphp
 
     @php
-        // Judul dipecah jadi dua baris (baris kedua menjorok), seperti referensi desain. Judul pendek tetap satu baris.
-        $duaBaris = function (?string $judul): array {
-            $kata = preg_split('/\s+/u', trim((string) $judul), -1, PREG_SPLIT_NO_EMPTY);
-            if (count($kata) < 3) {
-                return [implode(' ', $kata), null];
-            }
-            // Pilih titik potong yang membuat panjang kedua baris paling seimbang.
-            $terbaik = 1;
-            $selisihTerkecil = PHP_INT_MAX;
-            for ($i = 1; $i < count($kata); $i++) {
-                $selisih = abs(mb_strlen(implode(' ', array_slice($kata, 0, $i))) - mb_strlen(implode(' ', array_slice($kata, $i))));
-                if ($selisih < $selisihTerkecil) {
-                    [$terbaik, $selisihTerkecil] = [$i, $selisih];
-                }
-            }
-
-            return [implode(' ', array_slice($kata, 0, $terbaik)), implode(' ', array_slice($kata, $terbaik))];
-        };
         $jumlah = count($blocks);
         $gambarDari = fn ($b) => $b['image_url'] ?? (isset($b['image']) ? asset($b['image']) : null);
     @endphp
 
     {{--
-        Layout (terinspirasi template "Brume"): blok pertama = hero layar penuh dengan judul besar & baris navigasi bawah,
-        blok berikutnya = baris teks + foto bergantian kiri/kanan, label vertikal di sisi kiri, muncul halus saat digulir.
-        Warna, gambar, dan isi tetap sama (dari admin Tentang Kami). Gerakan di frontend.js bagian "Tentang":
-        hero tertahan & meredup lalu tertutup baris berikutnya, warna latar berganti pelan, foto terbuka seperti tirai mengikuti scroll.
+        Layout Figma "Desktop - 2": tiap blok = panel layar penuh dengan foto sebagai latar, judul kapital, sub-judul, teks, tombol di kiri bawah.
+        Efek seamless (ala Brume): panel tertahan di layar, panel berikutnya naik menutupinya; panel lama mengecil, sudutnya membulat,
+        dan menggelap ke latar hitam. Isi panel yang baru masuk muncul pelan. Gerakan di frontend.js bagian "Tentang panel".
+        Tanpa JS / "kurangi animasi": panel tersusun biasa tanpa efek.
     --}}
-    <div class="about-v2">
+    <div class="about-stack" data-about-stack>
         @foreach ($blocks as $block)
-            @php
-                $gambar = $gambarDari($block);
-                $nomor = str_pad($loop->iteration, 2, '0', STR_PAD_LEFT);
-                $total = str_pad($jumlah, 2, '0', STR_PAD_LEFT);
-            @endphp
-
-            @if ($loop->first)
-                <section @class(['about-hero', 'about-hero--tinted' => $block['tinted'] ?? false]) id="tentang-1" data-vt-url="{{ $block['url'] }}" data-about-hero>
-                    <span class="about-hero__dim" aria-hidden="true"></span>
+            @php $gambar = $gambarDari($block); @endphp
+            <section @class(['about-panel', 'about-panel--tinted' => $block['tinted'] ?? false]) id="tentang-{{ $loop->iteration }}"
+                data-about-panel data-vt-url="{{ $block['url'] }}">
+                <div class="about-panel__frame">
                     @if ($gambar)
-                        <img class="about-hero__img" src="{{ $gambar }}" alt="" data-about-parallax data-vt="img">
+                        <img class="about-panel__bg" src="{{ $gambar }}" alt="" @unless ($loop->first) loading="lazy" @endunless data-vt="img">
                     @endif
-                    <div class="about-hero__inner">
-                        <p class="about-label">{{ $block['title'] }}</p>
-                        <h1 class="about-hero__title" data-vt="title">{{ filled($block['subtitle'] ?? null) ? $block['subtitle'] : $block['title'] }}</h1>
-                        @if (filled($block['text'] ?? null))<p class="about-hero__text">{{ $block['text'] }}</p>@endif
-                        <div class="about-hero__actions">
-                            <a href="{{ $block['url'] }}" class="about-btn">{{ $block['button'] }}</a>
-                            @if ($jumlah > 1)
-                                <a href="#tentang-2" class="about-link"><span class="about-link__line" aria-hidden="true"></span>{{ __('Gulir') }}</a>
-                            @endif
-                        </div>
-                    </div>
-                    @if ($jumlah > 1)
-                        <nav class="about-hero__bar" aria-label="{{ __('Tentang Gatsu') }}">
-                            <span class="about-hero__count">{{ $nomor }} / {{ $total }}</span>
-                            <ul>
-                                @foreach (array_slice($blocks, 1) as $lain)
-                                    <li><a href="#tentang-{{ $loop->iteration + 1 }}">{{ $lain['title'] }}</a></li>
-                                @endforeach
-                            </ul>
-                        </nav>
-                    @endif
-                </section>
-                @if ($jumlah > 1)
-                    {{-- Semua baris dibungkus satu lapisan: naik menutupi hero (seperti tirai), warna latarnya berganti pelan mengikuti scroll. --}}
-                    <div class="about-rows" data-about-rows>
-                @endif
-            @else
-                @php [$baris1, $baris2] = $duaBaris($block['title']); @endphp
-                <section @class(['about-row', 'about-row--flip' => $loop->iteration % 2 === 1, 'about-row--tinted' => $block['tinted'] ?? false]) id="tentang-{{ $loop->iteration }}" data-vt-url="{{ $block['url'] }}" data-about-bg="{{ $loop->iteration % 2 === 1 ? '#34506a' : '#3a566d' }}">
-                    <div class="about-row__inner">
-                        <p class="about-rail" aria-hidden="true">{{ $block['title'] }}</p>
+                    <span class="about-panel__shade" aria-hidden="true"></span>
+                    <span class="about-panel__dim" aria-hidden="true"></span>
 
-                        <div class="about-row__text" data-about-reveal>
-                            <span class="about-row__num">{{ $nomor }} <span>/ {{ $total }}</span></span>
-                            <h2 class="about-row__title" data-vt="title">
-                                <span>{{ $baris1 }}</span>
-                                @if ($baris2)<span class="about-row__indent">{{ $baris2 }}</span>@endif
-                            </h2>
-                            @if (filled($block['subtitle'] ?? null))<p class="about-row__sub">{{ $block['subtitle'] }}</p>@endif
-                            @if (filled($block['text'] ?? null))<p class="about-row__body">{{ $block['text'] }}</p>@endif
-                            <a href="{{ $block['url'] }}" class="about-link"><span class="about-link__line" aria-hidden="true"></span>{{ $block['button'] }}</a>
-                        </div>
-
-                        @if ($gambar)
-                            <figure class="about-row__media" data-about-wipe>
-                                <img src="{{ $gambar }}" alt="" loading="lazy" data-about-parallax data-vt="img">
-                            </figure>
+                    <div class="about-panel__content">
+                        @if ($loop->first)
+                            <h1 class="about-panel__title" data-vt="title">{{ $block['title'] }}</h1>
+                        @else
+                            <h2 class="about-panel__title" data-vt="title">{{ $block['title'] }}</h2>
+                        @endif
+                        @if (filled($block['subtitle'] ?? null))<p class="about-panel__sub">{{ $block['subtitle'] }}</p>@endif
+                        @if (filled($block['text'] ?? null))<p class="about-panel__text">{{ $block['text'] }}</p>@endif
+                        @if (filled($block['button'] ?? null))
+                            <a href="{{ $block['url'] }}" class="btn-pill btn-sm about-panel__btn">{{ $block['button'] }}</a>
                         @endif
                     </div>
-                </section>
-            @endif
-            @if ($loop->last && $jumlah > 1)
-                    </div>
-            @endif
+
+                    @if ($jumlah > 1)
+                        <span class="about-panel__count" aria-hidden="true">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }} / {{ str_pad($jumlah, 2, '0', STR_PAD_LEFT) }}</span>
+                    @endif
+                </div>
+            </section>
         @endforeach
     </div>
 @endsection

@@ -435,6 +435,37 @@
         track.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
     });
 
+    /* Tentang panel (Figma "Desktop - 2" + efek seamless): panel tertahan, panel berikutnya naik menutupinya.
+       --out = panel ditutup (mengecil, membulat, menggelap ke hitam); --in = panel masuk (isi muncul, foto mengecil ke normal). */
+    var aboutStack = document.querySelector('[data-about-stack]');
+    if (aboutStack && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var panels = Array.prototype.slice.call(aboutStack.querySelectorAll('[data-about-panel]'));
+        var clampP = function (v) { return v < 0 ? 0 : (v > 1 ? 1 : v); };
+        document.documentElement.classList.add('has-about-stack');
+        var setPanelTop = function () {
+            // Panel lebih tinggi dari layar (HP, teks panjang) -> tertahan setelah bagian bawahnya terlihat, isinya tidak terpotong.
+            panels.forEach(function (p) { p.style.setProperty('--panel-top', Math.min(0, window.innerHeight - p.offsetHeight) + 'px'); });
+        };
+        var stackFrame = 0;
+        var runStack = function () {
+            stackFrame = 0;
+            var vh = window.innerHeight;
+            panels.forEach(function (p, i) {
+                var next = panels[i + 1];
+                var out = next ? clampP(1 - next.getBoundingClientRect().top / vh) : 0;
+                var inn = i === 0 ? 1 : clampP((vh - p.getBoundingClientRect().top) / (vh * 0.7));
+                p.style.setProperty('--out', out.toFixed(3));
+                p.style.setProperty('--in', inn.toFixed(3));
+            });
+        };
+        var onStack = function () { if (!stackFrame) stackFrame = requestAnimationFrame(runStack); };
+        setPanelTop();
+        runStack();
+        window.addEventListener('scroll', onStack, { passive: true });
+        window.addEventListener('resize', function () { setPanelTop(); onStack(); });
+        window.addEventListener('load', function () { setPanelTop(); onStack(); });
+    }
+
     /* Tentang: teks & foto muncul halus saat digulir, foto bergeser pelan (parallax). Tanpa library. */
     var aboutPage = document.querySelector('.about-v2');
     if (aboutPage) {
