@@ -24,7 +24,7 @@
         <button type="button" class="round-btn" data-scroll-prev aria-label="{{ __('Sebelumnya') }}">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
         </button>
-        <a href="{{ route('events') }}" class="btn-pill btn-sm">{{ __('Temukan Kisah Kami') }}</a>
+        <a href="{{ route('events') }}" class="btn-pill btn-sm">{{ __('Lihat Semua Kegiatan') }}</a>
         <button type="button" class="round-btn" data-scroll-next aria-label="{{ __('Berikutnya') }}">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </button>
