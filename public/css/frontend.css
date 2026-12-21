@@ -302,7 +302,10 @@ body.is-locked { overflow: hidden; }
 }
 .home-hero__card .dots { position: absolute; top: 0.875rem; right: 1.625rem; }
 /* Semua slide menempati sel yang sama, jadi lebar & tinggi kartu mengikuti slide terbesar dan tidak "melompat" saat berganti. */
-.home-hero__slide { grid-area: 1 / 1; display: flex; align-items: flex-end; justify-content: space-between; gap: clamp(1.25rem, 3vw, 3rem); visibility: hidden; opacity: 0; }
+/* Semua slide setinggi slide terpanjang: teks selalu mulai dari atas (posisi baris sama di tiap slide), tombol di kanan bawah. */
+.home-hero__slide { grid-area: 1 / 1; display: flex; align-items: stretch; justify-content: space-between; gap: clamp(1.25rem, 3vw, 3rem); visibility: hidden; opacity: 0; }
+.home-hero__slide > div { align-self: flex-start; }
+.home-hero__slide > .btn-pill { align-self: flex-end; }
 .home-hero__slide.is-active { visibility: visible; opacity: 1; animation: fade-in .4s ease; }
 .home-hero__slide .btn-pill { flex: none; white-space: nowrap; }
 .home-hero__label { font-size: 1rem; font-weight: 300; opacity: .9; }
@@ -548,6 +551,7 @@ body.is-locked { overflow: hidden; }
     .home-hero { min-height: 100svh; border-radius: 0 0 2rem 2rem; padding-inline: 0; padding-bottom: 0; }
     .home-hero__card { width: 100%; min-width: 0; border-radius: 2rem 2rem 0 0; padding: 1.75rem 1.625rem 1.875rem; }
     .home-hero__slide { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+    .home-hero__slide > .btn-pill { align-self: flex-start; } /* HP: tombol di bawah teks, rata kiri, tetap di posisi bawah yang sama */
     .home-hero__arrow { display: none; }
 
     .home-nearest, .home-events { border-radius: 2rem; }
