@@ -1507,7 +1507,10 @@ body.page-fit > .site-footer { flex: none; }
 .contact-page .contact-grid h1 { margin-bottom: calc(var(--u) * 1.25); font-size: calc(var(--u) * 3.75); font-weight: 700; line-height: 1.1; }
 .contact-page .contact-grid > div > p { font-size: calc(var(--u) * 1.375); line-height: 1.45; }
 .contact-page .contact-card { gap: calc(var(--u) * 1.75); padding: calc(var(--u) * 2.5); border-radius: calc(var(--u) * 1.5); font-size: calc(var(--u) * 1.25); line-height: 1.35; }
-.contact-page .contact-card a { grid-template-columns: calc(var(--u) * 1.75) 1fr; gap: calc(var(--u) * 1); }
+.contact-page .contact-card a, .contact-page .contact-card .contact-card__row { grid-template-columns: calc(var(--u) * 1.75) 1fr; gap: calc(var(--u) * 1); }
+/* Link di dalam kalimat (mis. "klik disini"): hanya teks itu yang bisa diklik */
+.contact-card .contact-card__link { display: inline; color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: .15em; }
+.contact-card .contact-card__link:hover { text-decoration-thickness: 2px; }
 .contact-page .contact-card svg { width: calc(var(--u) * 1.5); height: calc(var(--u) * 1.5); }
 @media (max-width: 991px) and (orientation: portrait) {
     .contact-page .contact-grid { grid-template-columns: 1fr; gap: calc(var(--u) * 2); }

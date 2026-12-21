@@ -33,7 +33,7 @@ class ContactController extends Controller
         'judul' => ['Judul', 'text', 80, 'Mis. "Mari Terhubung!".'],
         'intro' => ['Paragraf Pembuka', 'textarea', 500, 'Teks di bawah judul.'],
         'jam' => ['Keterangan Jam Telepon', 'text', 80, 'Tampil di belakang nomor telepon, mis. "(09.00 - 16.00) No Call". Boleh dikosongkan.'],
-        'memberi' => ['Kalimat Ajakan Memberi', 'text', 200, 'Baris terakhir kartu kontak, menuju halaman Memberi.'],
+        'memberi' => ['Kalimat Ajakan Memberi', 'text', 200, 'Baris terakhir kartu kontak, menuju halaman Memberi. Hanya bagian yang ditulis dalam [kurung siku] yang bisa diklik, mis. "Ambil bagian dalam mendukung pelayanan kami ([klik disini])". Tanpa kurung siku: frasa "klik disini" otomatis jadi link; kalau tidak ada juga, seluruh baris bisa diklik.'],
     ];
 
     public function index(): View

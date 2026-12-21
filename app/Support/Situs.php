@@ -266,6 +266,7 @@ class Situs
             'judul' => $teks('judul'),
             'intro' => $teks('intro'),
             'memberi' => $teks('memberi'),
+            'memberi_bagian' => self::pecahTautan($teks('memberi')),
             'telepon' => $telepon === '' ? null : [
                 // Keterangan jam boleh sengaja dikosongkan admin (sebelum pernah disimpan: teks bawaan).
                 'teks' => trim($telepon.' '.($tersimpan ? (string) Pengaturan::ambil('kontak_jam_'.$kode) : self::kontakBawaan('jam', $kode))),
@@ -281,6 +282,22 @@ class Situs
                 'url' => $maps !== '' ? $maps : 'https://maps.google.com/?q='.urlencode($alamat),
             ],
         ];
+    }
+
+    /**
+     * Bagian teks yang dijadikan link: teks di dalam [kurung siku], atau kalau tidak ada, frasa "klik disini"/"klik di sini".
+     * Hasil: [sebelum, teks link, sesudah], atau null = seluruh baris jadi link.
+     */
+    public static function pecahTautan(string $teks): ?array
+    {
+        if (preg_match('/^(.*?)\[(.+?)\](.*)$/su', $teks, $m)) {
+            return [$m[1], $m[2], $m[3]];
+        }
+        if (preg_match('/^(.*?)(klik\s*di\s*sini|click\s+here)(.*)$/isu', $teks, $m)) {
+            return [$m[1], $m[2], $m[3]];
+        }
+
+        return null;
     }
 
     public static function ambil(string $kunci): ?string

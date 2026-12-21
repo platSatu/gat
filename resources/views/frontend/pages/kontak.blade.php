@@ -29,7 +29,12 @@
                 @if ($kontak['alamat'])
                     <a href="{{ $kontak['alamat']['url'] }}" target="_blank" rel="noopener">@include('frontend.partials.icon', ['name' => 'pin']) <span>{{ $kontak['alamat']['teks'] }}</span></a>
                 @endif
-                <a href="{{ route('giving') }}">@include('frontend.partials.icon', ['name' => 'give']) <span>{{ $kontak['memberi'] }}</span></a>
+                @if ($bagian = $kontak['memberi_bagian'])
+                    {{-- Hanya teks link (mis. "klik disini") yang bisa diklik; diatur di admin Kontak dengan [kurung siku]. --}}
+                    <div class="contact-card__row">@include('frontend.partials.icon', ['name' => 'give']) <span>{{ $bagian[0] }}<a href="{{ route('giving') }}" class="contact-card__link">{{ $bagian[1] }}</a>{{ $bagian[2] }}</span></div>
+                @else
+                    <a href="{{ route('giving') }}">@include('frontend.partials.icon', ['name' => 'give']) <span>{{ $kontak['memberi'] }}</span></a>
+                @endif
             </div>
         </div>
     </section>
