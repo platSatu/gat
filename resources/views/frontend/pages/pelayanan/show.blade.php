@@ -51,8 +51,11 @@
                     </div>
                 </div>
 
+                {{-- Tinggi kolom teks mengikuti foto/video di kiri; isi yang panjang bisa digulir di dalam kotaknya, tombol tetap terlihat di bawah. --}}
                 <div class="ministry-sheet__text">
-                    {!! $ministry->isi !!}
+                    <div class="ministry-sheet__body" data-ministry-scroll tabindex="0" aria-label="{{ $ministry->tr('name') }}">
+                        {!! $ministry->isi !!}
+                    </div>
                     <a href="{{ $ministry->url }}" class="btn-pill btn-blue btn-sm">{{ $ministry->tombol() }}</a>
                 </div>
             </div>

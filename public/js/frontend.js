@@ -695,6 +695,15 @@
         video.addEventListener('play', function () { player.classList.add('is-playing'); video.controls = true; });
     });
 
+    /* Pelayanan detail: teks panjang digulir di dalam kotaknya; bawahnya memudar selama masih ada lanjutan. */
+    document.querySelectorAll('[data-ministry-scroll]').forEach(function (box) {
+        var cek = function () { box.classList.toggle('is-more', box.scrollHeight - box.clientHeight - box.scrollTop > 8); };
+        box.addEventListener('scroll', cek, { passive: true });
+        window.addEventListener('resize', cek);
+        window.addEventListener('load', cek);
+        cek();
+    });
+
     /* Pelayanan detail: putar video di dalam kotak, tombol bagikan, dan daftar pelayanan lain (panah di samping judul). */
     document.querySelectorAll('[data-ministry-player]').forEach(function (player) {
         var play = player.querySelector('[data-ministry-play]');

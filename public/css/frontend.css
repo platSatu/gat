@@ -1039,15 +1039,26 @@ body.is-locked { overflow: hidden; }
 .ministry-player__tools button, .ministry-player__tools a { display: grid; place-items: center; padding: 0.25rem; border: 0; background: none; color: var(--white); cursor: pointer; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .5)); }
 .ministry-player__tools svg { width: clamp(1.125rem, 1.4vw, 1.375rem); height: clamp(1.125rem, 1.4vw, 1.375rem); }
 .ministry-player.is-playing .play-btn, .ministry-player.is-playing > img { display: none; }
-.ministry-sheet__text { font-size: clamp(0.875rem, 1.1vw, 1.0625rem); line-height: 1.65; text-align: justify; }
-.ministry-sheet__text > * + * { margin-top: 0.75em; }
-.ministry-sheet__text ul, .ministry-sheet__text ol { padding-left: 1.375rem; text-align: left; }
-.ministry-sheet__text li + li { margin-top: 0.125em; }
-.ministry-sheet__text .btn-pill { display: inline-flex; margin-top: 1.25rem; }
+/* Kolom teks setinggi foto/video (height 0 + min-height 100% = ikut tinggi baris grid dari foto).
+   Isi panjang digulir di dalam .ministry-sheet__body; tombol tetap di bawah. */
+.ministry-sheet__grid { align-items: stretch; }
+.ministry-sheet__text { display: flex; flex-direction: column; height: 0; min-height: 100%; font-size: clamp(0.875rem, 1.1vw, 1.0625rem); line-height: 1.65; text-align: justify; }
+.ministry-sheet__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-right: 0.75rem; scrollbar-width: thin; scrollbar-color: rgba(70, 104, 131, .55) transparent; }
+.ministry-sheet__body::-webkit-scrollbar { width: 6px; }
+.ministry-sheet__body::-webkit-scrollbar-thumb { border-radius: 3px; background: rgba(70, 104, 131, .55); }
+.ministry-sheet__body:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-radius: 4px; }
+/* Teks memudar di bawah selama masih ada lanjutan (kelas dari frontend.js) */
+.ministry-sheet__body.is-more { -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 3rem), transparent); mask-image: linear-gradient(180deg, #000 calc(100% - 3rem), transparent); }
+.ministry-sheet__body > * + * { margin-top: 0.75em; }
+.ministry-sheet__body ul, .ministry-sheet__body ol { padding-left: 1.375rem; text-align: left; }
+.ministry-sheet__body li + li { margin-top: 0.125em; }
+.ministry-sheet__text .btn-pill { display: inline-flex; align-self: flex-start; margin-top: 1.25rem; flex: none; }
 @media (max-width: 991px) {
     .ministry-sheet__grid { grid-template-columns: 1fr; }
     .ministry-player { aspect-ratio: 16 / 10; max-height: none; }
-    .ministry-sheet__text { text-align: left; }
+    .ministry-sheet__text { height: auto; min-height: 0; text-align: left; }
+    .ministry-sheet__body { overflow: visible; padding-right: 0; } /* HP: foto di atas, teks di bawahnya tampil penuh */
+    .ministry-sheet__body.is-more { -webkit-mask-image: none; mask-image: none; }
 }
 @media (max-width: 575px) {
     .ministry-sheet__head { justify-content: space-between; text-align: left; }
