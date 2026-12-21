@@ -844,16 +844,24 @@ body.is-locked { overflow: hidden; }
 }
 
 /* Transisi seamless halaman Tentang (aktif hanya di halaman Tentang, lihat tentang/_seamless.blade.php).
-   Header tetap diam, isi lama memudar, isi baru naik pelan; gambar & judul blok yang diklik meluncur ke posisi barunya. */
+   Halaman lama tetap terlihat, halaman baru memudar masuk di atasnya (tanpa jeda abu-abu); header diam;
+   gambar blok yang diklik meluncur & berubah ukuran dengan kurva halus (besar <-> kecil). */
 .site-header { view-transition-name: site-header; }
-::view-transition-group(*) { animation-duration: .6s; animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
-::view-transition-old(root) { animation: vt-keluar .35s ease both; }
-::view-transition-new(root) { animation: vt-masuk .55s cubic-bezier(.22, 1, .36, 1) .1s both; }
-::view-transition-image-pair(about-img) { overflow: hidden; border-radius: 2.5rem; }
-::view-transition-old(about-img), ::view-transition-new(about-img) { width: 100%; height: 100%; object-fit: cover; animation-duration: .6s; }
-::view-transition-old(about-title), ::view-transition-new(about-title) { width: auto; height: 100%; animation-duration: .6s; }
-@keyframes vt-keluar { to { opacity: 0; } }
-@keyframes vt-masuk { from { opacity: 0; transform: translateY(1.25rem); } }
+::view-transition-group(root) { animation-duration: .6s; }
+::view-transition-old(root) { animation: none; opacity: 1; }
+::view-transition-new(root) { animation: vt-masuk .55s cubic-bezier(.4, 0, .2, 1) both; }
+::view-transition-group(about-img) { z-index: 2; animation-duration: .75s; animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
+::view-transition-image-pair(about-img) { isolation: isolate; overflow: hidden; border-radius: 2.5rem; }
+::view-transition-old(about-img), ::view-transition-new(about-img) {
+    width: 100%; height: 100%; object-fit: cover;
+    animation-duration: .75s; animation-timing-function: cubic-bezier(.65, 0, .35, 1); mix-blend-mode: normal;
+}
+::view-transition-old(about-img) { animation-name: vt-pudar; }
+::view-transition-new(about-img) { animation-name: vt-muncul; }
+::view-transition-group(site-header) { z-index: 3; }
+@keyframes vt-masuk { from { opacity: 0; } }
+@keyframes vt-pudar { to { opacity: 0; } }
+@keyframes vt-muncul { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
 
 /* Detail blok Tentang Kami (/tentang/{slug}) */

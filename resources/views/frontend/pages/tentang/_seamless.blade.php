@@ -2,7 +2,7 @@
     Transisi seamless antar halaman Tentang Kami (/tentang <-> /tentang/{slug} <-> /tentang/{slug lain}).
     Memakai View Transitions bawaan browser (Chrome/Edge/Safari terbaru), tanpa library:
       - halaman tidak terasa reload: isi lama memudar, isi baru naik pelan, header tetap diam;
-      - gambar & judul blok yang diklik "meluncur" ke posisinya di halaman tujuan (dan balik lagi saat kembali).
+      - gambar blok yang diklik "meluncur" & berubah ukuran ke posisinya di halaman tujuan (dan balik lagi saat kembali).
     Cara kerja: elemen grup ditandai data-vt-url (alamat detail blok itu), di dalamnya data-vt="img" dan data-vt="title".
     Browser yang belum mendukung, atau pengunjung yang memilih "kurangi animasi", membuka halaman biasa.
     Dipasang di tentang/index & tentang/show (keduanya harus ikut supaya transisinya jalan).
@@ -23,7 +23,8 @@
                 var grup = null;
                 document.querySelectorAll('[data-vt-url]').forEach(function (g) { if (!grup && cocok(bersih(g.dataset.vtUrl))) grup = g; });
                 if (!grup) return;
-                var el = [[grup.querySelector('[data-vt="img"]'), 'about-img'], [grup.querySelector('[data-vt="title"]'), 'about-title']];
+                // Hanya gambar yang meluncur; judul ikut memudar bersama halaman (ukuran & posisinya terlalu beda -> tampak dobel).
+                var el = [[grup.querySelector('[data-vt="img"]'), 'about-img']];
                 el.forEach(function (p) { if (p[0]) p[0].style.viewTransitionName = p[1]; });
                 vt.finished.finally(function () { el.forEach(function (p) { if (p[0]) p[0].style.viewTransitionName = ''; }); });
             };
