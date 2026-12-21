@@ -13,7 +13,7 @@
     <div class="card">
         <div class="card-body">
             <h1 class="admin-heading">Panggilan Kami</h1>
-            <p class="text-muted">Bagian <strong>PANGGILAN KAMI</strong> di beranda. Ubah teks tiap bahasa lewat tab di bawah, lalu klik Simpan.</p>
+            <p class="text-muted">Bagian <strong>PANGGILAN KAMI</strong> dan running text di bawahnya di beranda. Ubah teks tiap bahasa lewat tab di bawah, lalu klik Simpan.</p>
 
             @unless ($siap)
                 <div class="alert alert-warning">Tabel <code>pengaturan</code> belum ada. Jalankan migration Hero Beranda dulu.</div>

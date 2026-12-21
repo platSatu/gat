@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
 
 /**
- * Admin "Panggilan Kami": teks bagian Panggilan Kami di beranda (judul, teks pembuka, isi, tulisan tombol) per bahasa + link tombol.
+ * Admin "Panggilan Kami": teks bagian Panggilan Kami di beranda (judul, teks pembuka, isi, tulisan tombol, running text) per bahasa + link tombol.
  * Disimpan di tabel `pengaturan` (kunci panggilan_{bagian}_{kode}, panggilan_link); dibaca beranda lewat Situs::panggilan().
  */
 class CallingController extends Controller
@@ -23,6 +23,7 @@ class CallingController extends Controller
         'pembuka' => ['Teks Pembuka', 'textarea', 300, 'Kalimat besar di bawah judul.'],
         'isi' => ['Isi', 'textarea', 600, 'Teks kecil di bawah teks pembuka.'],
         'tombol' => ['Tulisan Tombol', 'text', 60, 'mis. "Kenali Panggilan Kami".'],
+        'running' => ['Running Text', 'text', 150, 'Teks berjalan di bawah bagian ini, mis. "DOA – PUJIAN – PENYEMBAHAN". Otomatis diulang tanpa putus.'],
     ];
 
     public function index(): View

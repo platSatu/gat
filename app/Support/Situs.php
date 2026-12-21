@@ -138,6 +138,7 @@ class Situs
         'pembuka' => 'GBI Jl. Jend. Gatot Subroto memiliki panggilan khusus untuk Merestorasi Pondok Daud, yaitu:',
         'isi' => 'Prajurit-prajurit Tuhan yang gagah perkasa yang gaya hidupnya doa, pujian, penyembahan dalam unity siang dan malam serta melakukan kehendak Bapa pada zaman ini.',
         'tombol' => 'Kenali Panggilan Kami',
+        'running' => 'DOA – PUJIAN – PENYEMBAHAN',   // teks berjalan di bawah bagian Panggilan Kami
     ];
 
     /** Teks bawaan satu bagian Panggilan Kami untuk satu bahasa (mis. versi Inggris dari lang/en.json). */
@@ -151,7 +152,7 @@ class Situs
      * Tiap teks: isian bahasa aktif, kalau kosong -> teks bawaan bahasa itu (form admin sudah terisi teks bawaan, jadi tinggal diubah).
      * Link tombol kosong -> halaman Tentang.
      *
-     * @return array{judul: string, pembuka: string, isi: string, tombol: string, url: string}
+     * @return array{judul: string, pembuka: string, isi: string, tombol: string, running: string, url: string}
      */
     public static function panggilan(): array
     {

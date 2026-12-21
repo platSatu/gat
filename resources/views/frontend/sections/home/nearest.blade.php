@@ -1,5 +1,5 @@
-{{-- Teks berjalan "DOA – PUJIAN – PENYEMBAHAN" + Gereja Terdekat (peta). --}}
-@php $words = __('DOA – PUJIAN – PENYEMBAHAN') . ' – '; @endphp
+{{-- Teks berjalan (diatur di admin GBI Gatsu → Panggilan Kami, kolom Running Text) + Gereja Terdekat (peta). --}}
+@php $words = preg_replace('/[\s–—\-]+$/u', '', trim(\App\Support\Situs::panggilan()['running'])) . ' – '; /* pemisah antar-ulangan */ @endphp
 
 <div class="home-marquee" aria-hidden="true">
     <div class="home-marquee__track">
