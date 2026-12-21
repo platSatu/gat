@@ -278,12 +278,11 @@ body.is-locked { overflow: hidden; }
 }
 .home-hero__media {
     position: absolute; inset: 0; z-index: -2;
-    width: 100%; height: 100%; object-fit: cover;
-    filter: grayscale(1) brightness(1.15) contrast(.7);
+    width: 100%; height: 100%; object-fit: cover; /* video/foto tampil berwarna asli (tanpa filter abu-abu & lapisan putih) */
 }
-.home-hero::after { /* lapisan putih tipis seperti di Figma */
-    content: ''; position: absolute; inset: 0; z-index: -1;
-    background: rgba(255, 255, 255, .5);
+.home-hero::after { /* bayangan tipis di atas saja, supaya logo & tombol header tetap terbaca di video berwarna */
+    content: ''; position: absolute; inset: 0 0 auto; height: 12rem; z-index: -1;
+    background: linear-gradient(180deg, rgba(0, 0, 0, .35), transparent);
 }
 /* Efek scroll (seperti contoh soul-kabarza): saat halaman digulir, kartu turun & sedikit menyempit
    sehingga "masuk" ke dalam hero, dan latar sedikit menggelap. --p (0..1) diisi oleh frontend.js. */
