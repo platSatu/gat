@@ -77,7 +77,8 @@
     {{--
         Layout (terinspirasi template "Brume"): blok pertama = hero layar penuh dengan judul besar & baris navigasi bawah,
         blok berikutnya = baris teks + foto bergantian kiri/kanan, label vertikal di sisi kiri, muncul halus saat digulir.
-        Warna, gambar, dan isi tetap sama (dari admin Tentang Kami). Gerakan di frontend.js bagian "Tentang".
+        Warna, gambar, dan isi tetap sama (dari admin Tentang Kami). Gerakan di frontend.js bagian "Tentang":
+        hero tertahan & meredup lalu tertutup baris berikutnya, warna latar berganti pelan, foto terbuka seperti tirai mengikuti scroll.
     --}}
     <div class="about-v2">
         @foreach ($blocks as $block)
@@ -88,7 +89,8 @@
             @endphp
 
             @if ($loop->first)
-                <section @class(['about-hero', 'about-hero--tinted' => $block['tinted'] ?? false]) id="tentang-1" data-vt-url="{{ $block['url'] }}">
+                <section @class(['about-hero', 'about-hero--tinted' => $block['tinted'] ?? false]) id="tentang-1" data-vt-url="{{ $block['url'] }}" data-about-hero>
+                    <span class="about-hero__dim" aria-hidden="true"></span>
                     @if ($gambar)
                         <img class="about-hero__img" src="{{ $gambar }}" alt="" data-about-parallax data-vt="img">
                     @endif
@@ -114,9 +116,13 @@
                         </nav>
                     @endif
                 </section>
+                @if ($jumlah > 1)
+                    {{-- Semua baris dibungkus satu lapisan: naik menutupi hero (seperti tirai), warna latarnya berganti pelan mengikuti scroll. --}}
+                    <div class="about-rows" data-about-rows>
+                @endif
             @else
                 @php [$baris1, $baris2] = $duaBaris($block['title']); @endphp
-                <section @class(['about-row', 'about-row--flip' => $loop->iteration % 2 === 1, 'about-row--tinted' => $block['tinted'] ?? false]) id="tentang-{{ $loop->iteration }}" data-vt-url="{{ $block['url'] }}">
+                <section @class(['about-row', 'about-row--flip' => $loop->iteration % 2 === 1, 'about-row--tinted' => $block['tinted'] ?? false]) id="tentang-{{ $loop->iteration }}" data-vt-url="{{ $block['url'] }}" data-about-bg="{{ $loop->iteration % 2 === 1 ? '#34506a' : '#3a566d' }}">
                     <div class="about-row__inner">
                         <p class="about-rail" aria-hidden="true">{{ $block['title'] }}</p>
 
@@ -132,12 +138,15 @@
                         </div>
 
                         @if ($gambar)
-                            <figure class="about-row__media" data-about-reveal>
+                            <figure class="about-row__media" data-about-wipe>
                                 <img src="{{ $gambar }}" alt="" loading="lazy" data-about-parallax data-vt="img">
                             </figure>
                         @endif
                     </div>
                 </section>
+            @endif
+            @if ($loop->last && $jumlah > 1)
+                    </div>
             @endif
         @endforeach
     </div>

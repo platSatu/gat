@@ -681,7 +681,15 @@ body.is-locked { overflow: hidden; }
 }
 .about-hero--tinted .about-hero__img { filter: none; }
 .about-hero--tinted::before { display: none; }
-.about-hero__inner { max-width: 46rem; padding-bottom: clamp(2.5rem, 6vh, 4.5rem); animation: about-rise 1.1s cubic-bezier(.2, .7, .2, 1) both; }
+/* Perpindahan section ala Brume: hero tertahan (sticky) sambil meredup, lalu .about-rows naik menutupinya.
+   --p = 0..1 (seberapa jauh baris berikutnya sudah naik), diisi frontend.js. Top sticky diisi JS kalau hero lebih tinggi dari layar. */
+.has-about-motion .about-hero { position: sticky; top: var(--hero-top, 0px); }
+.about-hero__dim { position: absolute; inset: 0; z-index: 0; background: #1d2b3a; opacity: calc(var(--p, 0) * .75); pointer-events: none; }
+.about-hero__inner, .about-hero__bar { position: relative; z-index: 1; }
+.has-about-motion .about-hero__inner { opacity: calc(1 - var(--p, 0) * 1.3); translate: 0 calc(var(--p, 0) * -4rem); }
+.has-about-motion .about-hero__img { scale: calc(1 + var(--p, 0) * .08); }
+.about-rows { position: relative; z-index: 2; background: var(--rows-bg, var(--slate-dark)); box-shadow: 0 -2.5rem 4rem rgba(15, 25, 35, .35); }
+.about-hero__inner { max-width: 46rem; padding-bottom: clamp(2.5rem, 6vh, 4.5rem); animation: about-rise 1.1s cubic-bezier(.2, .7, .2, 1) backwards; }
 .about-hero__title { margin: 1.125rem 0 1.5rem; font-size: clamp(2.5rem, 6.4vw, 6rem); font-weight: 300; line-height: 1.02; letter-spacing: -.02em; color: var(--white); }
 .about-hero__text { max-width: 32rem; font-size: clamp(0.9375rem, 1.15vw, 1.125rem); line-height: 1.6; color: rgba(236, 227, 212, .9); }
 .about-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2rem; margin-top: 2rem; }
@@ -689,7 +697,7 @@ body.is-locked { overflow: hidden; }
     display: flex; align-items: center; gap: 2.5rem; min-height: 4.25rem; margin-top: auto; /* baris navigasi tetap di bawah layar */
     border-top: 1px solid rgba(236, 227, 212, .22);
     font-size: 0.6875rem; letter-spacing: .22em; text-transform: uppercase;
-    animation: about-rise 1.1s .25s cubic-bezier(.2, .7, .2, 1) both;
+    animation: about-rise 1.1s .25s cubic-bezier(.2, .7, .2, 1) backwards;
 }
 .about-hero__count { color: var(--sand); white-space: nowrap; }
 .about-hero__bar ul { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin: 0; padding: 0; list-style: none; }
@@ -700,6 +708,14 @@ body.is-locked { overflow: hidden; }
 /* Baris: label vertikal | teks | foto (foto pindah ke kiri pada --flip) */
 .about-row { position: relative; padding: clamp(4.5rem, 10vw, 9rem) clamp(1.25rem, 4.5vw, 4rem); border-top: 1px solid rgba(236, 227, 212, .12); }
 .about-row:nth-of-type(odd) { background: #34506a; }
+.has-about-motion .about-row, .has-about-motion .about-row:nth-of-type(odd) { background: transparent; border-top-color: transparent; } /* warna dari .about-rows (berganti pelan) */
+/* Garis tipis yang tergambar di atas nomor saat teks muncul */
+.about-row__num::before { content: ''; display: block; width: 3.5rem; height: 1px; margin-bottom: 1.25rem; background: var(--sand); transform-origin: left; }
+.has-about-reveal .about-row__text .about-row__num::before { transform: scaleX(0); transition: transform 1.2s .35s cubic-bezier(.2, .7, .2, 1); }
+.has-about-reveal .about-row__text.is-visible .about-row__num::before { transform: scaleX(1); }
+/* Foto terbuka seperti tirai mengikuti scroll (clip-path & skala diisi frontend.js) */
+.has-about-motion .about-row__media { clip-path: inset(var(--wipe, 0%) 0 0 0); }
+.has-about-motion .about-row__media img { scale: calc(1 + var(--wipe-s, 0)); }
 .about-row__inner {
     display: grid; grid-template-columns: 2.5rem minmax(0, 1.1fr) minmax(0, 1fr); align-items: center;
     gap: clamp(2rem, 5vw, 5.5rem); max-width: 80rem; margin-inline: auto;
@@ -746,6 +762,7 @@ body.is-locked { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
     .about-hero__inner, .about-hero__bar { animation: none; }
     .has-about-reveal [data-about-reveal] { opacity: 1; transform: none; clip-path: none; transition: none; }
+    .has-about-reveal .about-row__text .about-row__num::before { transform: none; }
 }
 
 /* Transisi seamless halaman Tentang (aktif hanya di halaman Tentang, lihat tentang/_seamless.blade.php).

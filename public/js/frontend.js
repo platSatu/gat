@@ -451,10 +451,48 @@
             revealEls.forEach(function (el) { revealObs.observe(el); });
 
             var parallaxEls = aboutPage.querySelectorAll('[data-about-parallax]');
+            // Perpindahan section ala Brume (lihat CSS "has-about-motion").
+            var aboutHero = aboutPage.querySelector('[data-about-hero]');
+            var aboutRows = aboutPage.querySelector('[data-about-rows]');
+            var rowEls = Array.prototype.slice.call(aboutPage.querySelectorAll('[data-about-bg]'));
+            var wipeEls = aboutPage.querySelectorAll('[data-about-wipe]');
+            document.documentElement.classList.add('has-about-motion');
+            var hexRgb = function (h) { h = h.replace('#', ''); return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); };
+            var rowRgb = rowEls.map(function (r) { return hexRgb(r.dataset.aboutBg); });
+            var clamp01 = function (v) { return v < 0 ? 0 : (v > 1 ? 1 : v); };
+            var setHeroTop = function () {
+                // Hero lebih tinggi dari layar (HP) -> tertahan saat bagian bawahnya sudah terlihat, bukan memotong isinya.
+                if (aboutHero) aboutHero.style.setProperty('--hero-top', Math.min(0, window.innerHeight - aboutHero.offsetHeight) + 'px');
+            };
+            setHeroTop();
+            var runMotion = function (vh) {
+                if (aboutHero && aboutRows) {
+                    var rTop = aboutRows.getBoundingClientRect().top;
+                    aboutHero.style.setProperty('--p', clamp01(1 - rTop / vh).toFixed(3));
+                }
+                // Warna latar: campuran warna baris sebelumnya -> baris yang sedang masuk layar.
+                if (aboutRows && rowEls.length) {
+                    var c = rowRgb[0];
+                    for (var i = 1; i < rowEls.length; i++) {
+                        var t = clamp01((vh * 0.85 - rowEls[i].getBoundingClientRect().top) / (vh * 0.6));
+                        if (t <= 0) break;
+                        c = c.map(function (v, k) { return Math.round(v + (rowRgb[i][k] - v) * t); });
+                    }
+                    aboutRows.style.setProperty('--rows-bg', 'rgb(' + c.join(',') + ')');
+                }
+                // Foto terbuka dari bawah ke atas + mengecil pelan ke ukuran normal saat masuk layar.
+                wipeEls.forEach(function (fig) {
+                    var b = fig.getBoundingClientRect();
+                    var e = clamp01((vh - b.top) / (vh * 0.75));
+                    fig.style.setProperty('--wipe', ((1 - e) * 40).toFixed(1) + '%');
+                    fig.style.setProperty('--wipe-s', ((1 - e) * 0.15).toFixed(3));
+                });
+            };
             var pFrame = 0;
             var runParallax = function () {
                 pFrame = 0;
                 var vh = window.innerHeight;
+                runMotion(vh);
                 parallaxEls.forEach(function (img) {
                     var box = img.parentElement.getBoundingClientRect();
                     if (box.bottom < 0 || box.top > vh) return;
@@ -465,7 +503,7 @@
             };
             var onAboutScroll = function () { if (!pFrame) pFrame = requestAnimationFrame(runParallax); };
             window.addEventListener('scroll', onAboutScroll, { passive: true });
-            window.addEventListener('resize', onAboutScroll);
+            window.addEventListener('resize', function () { setHeroTop(); onAboutScroll(); });
             runParallax();
         }
     }
