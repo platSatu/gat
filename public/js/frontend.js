@@ -754,8 +754,8 @@
         video.addEventListener('play', function () { player.classList.add('is-playing'); video.controls = true; });
     });
 
-    /* Pelayanan detail: teks panjang digulir di dalam kotaknya; bawahnya memudar selama masih ada lanjutan. */
-    document.querySelectorAll('[data-ministry-scroll]').forEach(function (box) {
+    /* Pelayanan detail & kartu DNA: teks panjang digulir di dalam kotaknya; bawahnya memudar selama masih ada lanjutan. */
+    document.querySelectorAll('[data-ministry-scroll], [data-dna-scroll]').forEach(function (box) {
         var cek = function () { box.classList.toggle('is-more', box.scrollHeight - box.clientHeight - box.scrollTop > 8); };
         box.addEventListener('scroll', cek, { passive: true });
         window.addEventListener('resize', cek);

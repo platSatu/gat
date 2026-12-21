@@ -33,14 +33,14 @@
         ];
     @endphp
 
-    <section class="page page--white page--center">
+    <section class="page page--white page--center page--dna">
         <h1 class="sr-only">{{ __('DNA Kami') }}</h1>
         <div class="dna-grid">
             @foreach ($cards as $card)
                 <button type="button" class="dna-card" data-flip aria-pressed="false" aria-label="{{ $card['title'] }}">
                     <span class="dna-card__inner">
                         <span class="dna-card__face dna-card__front"><span>{!! $card['front'] !!}</span></span>
-                        <span class="dna-card__face dna-card__back">
+                        <span class="dna-card__face dna-card__back" data-dna-scroll data-native-scroll>
                             <span class="dna-card__title">{{ $card['title'] }}</span>
                             @foreach ($card['body'] as $paragraph)
                                 <span class="dna-card__text">{!! $paragraph !!}</span>

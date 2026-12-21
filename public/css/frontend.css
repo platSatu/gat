@@ -971,6 +971,17 @@ html.vt-in .about-detail .history-foot, html.vt-in .about-detail__others, html.v
 }
 .dna-card__title { justify-self: center; font-size: clamp(1.25rem, 2.2vw, 2rem); font-weight: 700; margin-bottom: 0.5rem; }
 .dna-card__text { display: block; width: 100%; }
+/* DNA Kami: halaman pas satu layar penuh, kartu mengisi tinggi layar; keterangan panjang digulir di dalam kartu. */
+.dna-card__back { align-content: safe center; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .35) transparent; }
+.dna-card__back.is-more { -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 3.5rem), transparent); mask-image: linear-gradient(180deg, #000 calc(100% - 3.5rem), transparent); }
+@media (min-width: 768px) and (min-height: 480px) {
+    .page--dna { height: 100vh; height: 100svh; min-height: 0; display: flex; flex-direction: column; padding-bottom: clamp(1.5rem, 3vw, 2.75rem); }
+    .page--dna .dna-grid { flex: 1; min-height: 0; width: 100%; align-items: stretch; }
+    .page--dna .dna-card { aspect-ratio: auto; max-width: none; height: 100%; }
+}
+@media (max-width: 767px) {
+    .page--dna .dna-card { aspect-ratio: auto; max-width: none; height: calc(100svh - 9rem); min-height: 22rem; }
+}
 .dna-card:focus-visible { outline: 0.1875rem solid var(--blue); outline-offset: 0.25rem; border-radius: var(--radius); }
 
 /* =========================================================================
