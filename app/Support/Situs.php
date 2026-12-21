@@ -212,6 +212,77 @@ class Situs
         return $hasil;
     }
 
+    /** Data kontak bawaan (sama untuk semua bahasa) — dipakai selama isian admin kosong. */
+    public const KONTAK_UMUM_BAWAAN = [
+        'telepon' => '(021) 87950639',
+        'email' => 'otp@hmministry.com',
+        'alamat' => 'Sentul City, Jl. Akses Convention Center No.1, Kab. Bogor, Jawa Barat, Indonesia',
+    ];
+
+    /** Teks bawaan halaman Kontak per bahasa. */
+    public const KONTAK_BAWAAN = [
+        'id' => [
+            'judul' => 'Mari Terhubung!',
+            'intro' => 'Punya pertanyaan atau ingin terhubung dengan pelayanan kami? Klik ikon untuk langsung menghubungi kami, atau salin informasi kontak yang tersedia.',
+            'jam' => '(09.00 - 16.00) No Call',
+            'memberi' => 'Ambil bagian dalam mendukung pelayanan kami. Lihat Cara Memberi',
+        ],
+        'en' => [
+            'judul' => "Let's Connect!",
+            'intro' => 'Have a question or want to connect with our ministry? Click an icon to contact us directly, or copy the contact details provided.',
+            'jam' => '(09.00 - 16.00) No Call',
+            'memberi' => 'Take part in supporting our ministry. See Ways to Give',
+        ],
+    ];
+
+    public static function kontakBawaan(string $bagian, string $kode): string
+    {
+        return self::KONTAK_BAWAAN[$kode][$bagian] ?? self::KONTAK_BAWAAN['en'][$bagian] ?? self::KONTAK_BAWAAN['id'][$bagian];
+    }
+
+    /**
+     * Halaman Kontak (admin GBI Gatsu → Kontak; tabel `pengaturan`, kunci kontak_*).
+     * Telepon/email/alamat/WhatsApp/maps sama untuk semua bahasa; judul, paragraf, keterangan jam & kalimat Memberi per bahasa.
+     * Baris yang dikosongkan admin tidak ditampilkan. Link tel:, mailto:, wa.me & Google Maps dibuat otomatis.
+     */
+    public static function kontak(?string $kode = null): array
+    {
+        $kode ??= app()->getLocale();
+        $teks = fn (string $bagian) => Pengaturan::ambil('kontak_'.$bagian.'_'.$kode) ?: self::kontakBawaan($bagian, $kode);
+        // Sebelum admin pernah menyimpan: data bawaan. Sesudahnya: persis isian admin (kosong = baris disembunyikan).
+        $tersimpan = Pengaturan::ambil('kontak_tersimpan') === '1';
+        $umum = fn (string $bagian) => trim((string) ($tersimpan ? Pengaturan::ambil('kontak_'.$bagian) : (self::KONTAK_UMUM_BAWAAN[$bagian] ?? '')));
+
+        $telepon = $umum('telepon');
+        $email = $umum('email');
+        $alamat = $umum('alamat');
+        $wa = $umum('whatsapp');
+        $maps = $umum('maps');
+
+        $angka = preg_replace('/\D/', '', $telepon);
+        $waAngka = preg_replace('/\D/', '', preg_replace('/^\s*0/', '62', $wa));
+
+        return [
+            'judul' => $teks('judul'),
+            'intro' => $teks('intro'),
+            'memberi' => $teks('memberi'),
+            'telepon' => $telepon === '' ? null : [
+                // Keterangan jam boleh sengaja dikosongkan admin (sebelum pernah disimpan: teks bawaan).
+                'teks' => trim($telepon.' '.($tersimpan ? (string) Pengaturan::ambil('kontak_jam_'.$kode) : self::kontakBawaan('jam', $kode))),
+                'url' => 'tel:+'.(str_starts_with($angka, '0') ? '62'.substr($angka, 1) : $angka),
+            ],
+            'whatsapp' => $wa === '' ? null : [
+                'teks' => $wa,
+                'url' => preg_match('#^https?://#i', $wa) ? $wa : 'https://wa.me/'.$waAngka,
+            ],
+            'email' => $email === '' ? null : ['teks' => $email, 'url' => 'mailto:'.$email],
+            'alamat' => $alamat === '' ? null : [
+                'teks' => $alamat,
+                'url' => $maps !== '' ? $maps : 'https://maps.google.com/?q='.urlencode($alamat),
+            ],
+        ];
+    }
+
     public static function ambil(string $kunci): ?string
     {
         return Pengaturan::ambil($kunci);

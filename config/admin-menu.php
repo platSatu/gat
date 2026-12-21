@@ -30,6 +30,7 @@ return [
         ['label' => 'Tentang Kami', 'icon' => 'mdi-information-outline', 'route' => 'admin.about.index', 'active' => 'admin.about.*', 'menu' => 'Page-Tentang-Kami'],
         ['label' => 'Pelayanan', 'icon' => 'mdi-heart', 'route' => 'admin.ministries.index', 'active' => 'admin.ministries.*', 'menu' => 'Page-Pelayanan'],
         ['label' => 'Memberi', 'icon' => 'mdi-gift', 'route' => 'admin.giving.index', 'active' => 'admin.giving.*', 'menu' => 'Page-Memberi'],
+        ['label' => 'Kontak', 'icon' => 'mdi-phone', 'route' => 'admin.contact.index', 'active' => 'admin.contact.*', 'menu' => 'Page-Kontak'],
         ['label' => 'Mitra', 'icon' => 'mdi-account-multiple', 'route' => 'admin.partners.index', 'active' => 'admin.partners.*', 'menu' => 'Page-Mitra'],
     ],
 

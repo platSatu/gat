@@ -1,29 +1,35 @@
 @extends('layouts.frontend')
 
+@php($kontak = \App\Support\Situs::kontak())
+
 @section('title', __('Kontak'))
 @section('body_class', 'page-fit')
 
 @section('content')
-    {{-- Figma "Contact". Data kontak sementara di sini; nanti dari pengaturan admin. --}}
-    @php
-        $phone = '(021) 87950639';
-        $email = 'otp@hmministry.com';
-        $address = 'Sentul City, Jl. Akses Convention Center No.1, Kab. Bogor, Jawa Barat, Indonesia';
-    @endphp
+    {{-- Figma "Contact". Isi diatur di admin GBI Gatsu → Kontak (Situs::kontak()); baris yang dikosongkan admin tidak tampil. --}}
 
     {{-- Pas satu layar termasuk footer (body.page-fit), ukuran proporsional (.fit-page). --}}
     <section class="fit-page contact-page">
         <div class="contact-grid">
             <div>
-                <h1>{{ __('Mari Terhubung!') }}</h1>
-                <p>{{ __('Punya pertanyaan atau ingin terhubung dengan pelayanan kami? Klik ikon untuk langsung menghubungi kami, atau salin informasi kontak yang tersedia.') }}</p>
+                <h1>{{ $kontak['judul'] }}</h1>
+                <p>{{ $kontak['intro'] }}</p>
             </div>
 
             <div class="card-cream contact-card">
-                <a href="tel:+622187950639">@include('frontend.partials.icon', ['name' => 'phone']) <span>{{ $phone }} (09.00 - 16.00) No Call</span></a>
-                <a href="mailto:{{ $email }}">@include('frontend.partials.icon', ['name' => 'mail']) <span>{{ $email }}</span></a>
-                <a href="https://maps.google.com/?q={{ urlencode($address) }}" target="_blank" rel="noopener">@include('frontend.partials.icon', ['name' => 'pin']) <span>{{ $address }}</span></a>
-                <a href="{{ route('giving') }}">@include('frontend.partials.icon', ['name' => 'give']) <span>{{ __('Ambil bagian dalam mendukung pelayanan kami. Lihat Cara Memberi') }}</span></a>
+                @if ($kontak['telepon'])
+                    <a href="{{ $kontak['telepon']['url'] }}">@include('frontend.partials.icon', ['name' => 'phone']) <span>{{ $kontak['telepon']['teks'] }}</span></a>
+                @endif
+                @if ($kontak['whatsapp'])
+                    <a href="{{ $kontak['whatsapp']['url'] }}" target="_blank" rel="noopener">@include('frontend.partials.icon', ['name' => 'whatsapp']) <span>{{ $kontak['whatsapp']['teks'] }}</span></a>
+                @endif
+                @if ($kontak['email'])
+                    <a href="{{ $kontak['email']['url'] }}">@include('frontend.partials.icon', ['name' => 'mail']) <span>{{ $kontak['email']['teks'] }}</span></a>
+                @endif
+                @if ($kontak['alamat'])
+                    <a href="{{ $kontak['alamat']['url'] }}" target="_blank" rel="noopener">@include('frontend.partials.icon', ['name' => 'pin']) <span>{{ $kontak['alamat']['teks'] }}</span></a>
+                @endif
+                <a href="{{ route('giving') }}">@include('frontend.partials.icon', ['name' => 'give']) <span>{{ $kontak['memberi'] }}</span></a>
             </div>
         </div>
     </section>
