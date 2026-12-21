@@ -10,7 +10,7 @@
     <section class="page page--slate cats-page">
         <div class="container">
             <nav class="crumbs" aria-label="{{ __('Navigasi') }}">
-                <a href="{{ route('teaching.articles') }}">{{ __('Pengajaran') }}</a>
+                <a href="{{ route('teaching') }}">{{ __('Pengajaran') }}</a>
                 <span aria-hidden="true">&gt;</span>
                 <span aria-current="page">{{ __('Kategori') }}</span>
             </nav>

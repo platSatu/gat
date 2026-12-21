@@ -28,7 +28,6 @@ return [
         ['label' => 'Highlights', 'icon' => 'mdi-star-circle', 'route' => 'admin.highlights.index', 'active' => 'admin.highlights.*', 'menu' => 'Page-Highlights'],
         ['label' => 'Events', 'icon' => 'mdi-calendar-clock', 'route' => 'admin.events.index', 'active' => 'admin.events.*', 'menu' => 'Page-Events'],
         ['label' => 'Tentang Kami', 'icon' => 'mdi-information-outline', 'route' => 'admin.about.index', 'active' => 'admin.about.*', 'menu' => 'Page-Tentang-Kami'],
-        ['label' => 'Pengajaran', 'icon' => 'mdi-book-open-page-variant', 'route' => 'admin.teaching.index', 'active' => 'admin.teaching.*', 'menu' => 'Page-Pengajaran'],
         ['label' => 'Pelayanan', 'icon' => 'mdi-heart', 'route' => 'admin.ministries.index', 'active' => 'admin.ministries.*', 'menu' => 'Page-Pelayanan'],
         ['label' => 'Mitra', 'icon' => 'mdi-account-multiple', 'route' => 'admin.partners.index', 'active' => 'admin.partners.*', 'menu' => 'Page-Mitra'],
     ],
