@@ -27,7 +27,7 @@
                     <span class="bank-name">{{ $memberi['bank'] }}</span>
                 @endif
                 @foreach ($memberi['rekening'] as $baris)
-                    <span>{{ $baris }}</span>
+                    @include('frontend.partials.rekening-baris', ['baris' => $baris, 'kode' => app()->getLocale()])
                 @endforeach
             </div>
         </div>

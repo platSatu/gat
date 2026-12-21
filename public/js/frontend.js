@@ -763,6 +763,32 @@
         cek();
     });
 
+    /* Salin nomor rekening (Memberi / Give): [data-copy="angka"], label "Tersalin"/"Copied" muncul sebentar. */
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+        var ok = btn.querySelector('.give-copy__ok'), timer;
+        btn.addEventListener('click', function () {
+            var teks = btn.dataset.copy;
+            var berhasil = function () {
+                if (ok) ok.textContent = btn.dataset.copied || 'Copied';
+                btn.classList.add('is-copied');
+                clearTimeout(timer);
+                timer = setTimeout(function () { btn.classList.remove('is-copied'); }, 1800);
+            };
+            var cadangan = function () {
+                var t = document.createElement('textarea');
+                t.value = teks; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+                document.body.appendChild(t); t.select();
+                try { document.execCommand('copy'); berhasil(); } catch (e) {}
+                document.body.removeChild(t);
+            };
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(teks).then(berhasil, cadangan);
+            } else {
+                cadangan();
+            }
+        });
+    });
+
     /* Popup video: tombol [data-video-popup data-type="file|youtube|vimeo" data-src="..."] (mis. "Tonton Selengkapnya" di Tentang detail).
        Tutup lewat tombol X, klik di luar video, atau Esc; video berhenti saat ditutup. */
     document.querySelectorAll('[data-video-popup]').forEach(function (btn) {

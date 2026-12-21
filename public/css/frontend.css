@@ -1626,6 +1626,16 @@ body.page-fit > .site-footer { flex: none; }
 .contact-card a, .contact-card div { display: grid; grid-template-columns: 1.625rem 1fr; align-items: start; gap: 1rem; color: var(--ink); text-decoration: none; }
 .contact-card a:hover { text-decoration: underline; }
 .contact-card svg { width: 1.5rem; height: 1.5rem; }
+/* Tombol salin nomor rekening (Memberi / Give) */
+.give-line { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: inherit; gap: 0.5em; }
+.give-copy { position: relative; display: inline-grid; place-items: center; flex: none; width: 1.9em; height: 1.9em; padding: 0; border: 1px solid rgba(29, 29, 29, .25); border-radius: 0.45em; background: rgba(255, 255, 255, .55); color: var(--ink); cursor: pointer; transition: background .2s, border-color .2s, transform .15s; }
+.give-copy:hover { background: var(--white); border-color: rgba(29, 29, 29, .5); }
+.give-copy:active { transform: scale(.94); }
+.give-copy:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.give-copy svg { width: 1.05em; height: 1.05em; }
+.give-copy__ok { position: absolute; bottom: calc(100% + 0.4em); left: 50%; translate: -50% 0.25em; padding: 0.25em 0.6em; border-radius: 0.4em; background: var(--ink); color: var(--white); font-size: 0.75rem; line-height: 1.4; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s, translate .2s; }
+.give-copy.is-copied { background: var(--white); border-color: var(--slate); }
+.give-copy.is-copied .give-copy__ok { opacity: 1; translate: -50% 0; }
 .give-card { display: grid; justify-items: center; gap: 0.25rem; padding: clamp(1.75rem, 3vw, 2.5rem); text-align: center; font-size: clamp(0.9375rem, 1.3vw, 1.125rem); }
 .give-card--detail { justify-items: start; text-align: left; font-size: 0.8125rem; line-height: 2.1; min-height: 32.5rem; align-content: start; }
 .give-cards { display: grid; gap: 1rem; }
