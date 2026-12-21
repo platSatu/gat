@@ -38,6 +38,16 @@
             // Halaman baru (sebelum tampil): grup halaman ini sendiri (detail), atau grup yang tadi dibuka (kembali ke daftar).
             window.addEventListener('pagereveal', function (e) {
                 if (!e.viewTransition) return;
+                // Isi halaman baru muncul bergiliran (judul -> sub -> teks -> tombol) setelah gambar hampir sampai (CSS html.vt-in).
+                var akar = document.documentElement;
+                // Arah zoom: ke halaman detail = gambar mengecil (vt-kecil), ke daftar Tentang = gambar membesar (vt-besar).
+                // CSS memakai arah ini supaya yang terlihat selalu versi gambar yang lebih besar (tetap tajam, tidak buram).
+                var arah = document.querySelector('.about-detail') ? 'vt-kecil' : 'vt-besar';
+                akar.classList.add('vt-in', arah);
+                e.viewTransition.finished.finally(function () {
+                    akar.classList.remove(arah);
+                    setTimeout(function () { akar.classList.remove('vt-in'); }, 900);
+                });
                 var dari = window.navigation && navigation.activation && navigation.activation.from ? bersih(navigation.activation.from.url) : '';
                 tandai(function (u) { return u === sini() || (dari && u === dari); }, e.viewTransition);
             });
