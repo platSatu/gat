@@ -510,7 +510,7 @@ body.is-locked { overflow: hidden; }
 .highlight-player__play:hover, .highlight-player__play:focus-visible { background: rgba(0, 0, 0, .45); transform: translate(-50%, -50%) scale(1.06); }
 .highlight-player.is-playing .highlight-player__play { display: none; }
 .highlight-body { background: var(--cream); color: var(--ink); }
-.highlight-photos { max-width: 56.25rem; margin: 2.125rem auto 0; }
+.highlight-photos { max-width: none; margin: 2.125rem auto 0; } /* foto dokumentasi selebar halaman: 6 kolom x 2 baris */
 .highlight-photos h2 { font-size: 1.125rem; margin-bottom: 0.875rem; }
 .highlight-photos .gallery-grid { grid-template-columns: repeat(4, 1fr); }
 .highlight-photos__more { display: flex; justify-content: center; margin-top: 1.5rem; }

@@ -37,12 +37,12 @@
             </article>
 
             @if ($highlight->foto)
-                @php $semuaFoto = $highlight->foto; $tampil = array_slice($semuaFoto, 0, 8); @endphp
+                @php $semuaFoto = $highlight->foto; $tampil = array_slice($semuaFoto, 0, 12); @endphp
                 <div class="highlight-photos">
                     <h2>{{ __('Dokumentasi') }}</h2>
-                    {{-- 8 foto pertama; klik foto -> popup slider (frontend.js "Galeri popup"). Tanpa JS link tetap membuka foto di tab baru.
-                         Lebih dari 8 foto -> tombol ke halaman semua foto (/highlights/{slug}/foto). --}}
-                    <div class="gallery-grid" data-lightbox
+                    {{-- 12 foto pertama (6 kolom x 2 baris, sama seperti halaman semua foto); klik foto -> popup slider (frontend.js "Galeri popup"). Tanpa JS link tetap membuka foto di tab baru.
+                         Lebih dari 12 foto -> tombol ke halaman semua foto (/highlights/{slug}/foto). --}}
+                    <div class="photo-wall" data-lightbox
                         data-lb-close="{{ __('Tutup') }}" data-lb-prev="{{ __('Sebelumnya') }}" data-lb-next="{{ __('Berikutnya') }}">
                         @foreach ($tampil as $foto)
                             <a href="{{ $foto }}" target="_blank" rel="noopener" data-lightbox-item><img src="{{ $foto }}" alt="{{ $highlight->tr('title') }} ({{ $loop->iteration }})" loading="lazy"></a>
