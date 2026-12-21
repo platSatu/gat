@@ -102,34 +102,88 @@
         setHeader();
     }
 
-    /* Slider kartu (Highlights): geser 1 kartu per klik, berputar di ujung, jalan otomatis tiap 5 detik
-       (berhenti saat kursor/jari di atas slider atau tab tidak terlihat). */
+    /* Slider kartu (Highlights): geser 1 kartu per klik dan berputar terus (tak berujung) ke kanan maupun ke kiri,
+       jalan otomatis tiap 5 detik (berhenti saat kursor/jari di atas slider atau tab tidak terlihat).
+       Caranya: kartu digandakan di depan & belakang; setelah geseran selesai, posisi dilompatkan diam-diam ke salinan
+       tengah yang sama persis, jadi pengunjung tidak pernah melihat "kembali ke awal". */
     document.querySelectorAll('[data-scroller]').forEach(function (wrap) {
         var track = wrap.querySelector('[data-scroll-track]');
         if (!track) return;
         var prev = wrap.querySelector('[data-scroll-prev]');
         var next = wrap.querySelector('[data-scroll-next]');
         var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var asli = Array.prototype.slice.call(track.children);
+        var putar = false, lebarSet = 0;
+
+        function melimpah() { return track.scrollWidth - track.clientWidth > 2; }
+
+        function salin(el) {
+            var c = el.cloneNode(true);
+            c.setAttribute('aria-hidden', 'true');
+            c.setAttribute('tabindex', '-1');
+            c.setAttribute('data-clone', '');
+            c.querySelectorAll('a, button').forEach(function (x) { x.setAttribute('tabindex', '-1'); });
+            if (c.matches('a, button')) c.setAttribute('tabindex', '-1');
+            return c;
+        }
+
+        function lompat(left) {
+            var snap = track.style.scrollSnapType;
+            track.style.scrollSnapType = 'none';
+            track.scrollTo({ left: left, behavior: 'instant' });
+            track.style.scrollSnapType = snap;
+        }
+
+        function ukur() {
+            if (!putar) return;
+            lebarSet = asli[0] && track.children[asli.length * 2]
+                ? asli[0].offsetLeft - track.children[0].offsetLeft
+                : 0;
+        }
+
+        /* Jaga posisi selalu di salinan tengah: [lebarSet, 2*lebarSet). */
+        function rapikan() {
+            if (!putar || !lebarSet) return;
+            var x = track.scrollLeft;
+            if (x < lebarSet - 2) lompat(x + lebarSet);
+            else if (x >= lebarSet * 2 - 2) lompat(x - lebarSet);
+        }
+
+        if (melimpah() && asli.length > 1) {
+            putar = true;
+            var depan = document.createDocumentFragment(), belakang = document.createDocumentFragment();
+            asli.forEach(function (el) { depan.appendChild(salin(el)); belakang.appendChild(salin(el)); });
+            track.insertBefore(depan, track.firstChild);
+            track.appendChild(belakang);
+            ukur();
+            lompat(lebarSet);
+        }
+
+        var tunda = 0;
+        track.addEventListener('scroll', function () {
+            clearTimeout(tunda);
+            tunda = setTimeout(rapikan, 140); /* cadangan untuk browser tanpa event scrollend */
+        }, { passive: true });
+        track.addEventListener('scrollend', function () { clearTimeout(tunda); rapikan(); });
 
         function step(dir) {
             var card = track.firstElementChild;
-            var amount = card ? card.getBoundingClientRect().width + 24 : track.clientWidth;
-            var max = track.scrollWidth - track.clientWidth;
-            if (max <= 2) return;
-            if (dir > 0 && track.scrollLeft >= max - 2) {
-                track.scrollTo({ left: 0, behavior: reduce ? 'auto' : 'smooth' });
-            } else if (dir < 0 && track.scrollLeft <= 2) {
-                track.scrollTo({ left: max, behavior: reduce ? 'auto' : 'smooth' });
-            } else {
-                track.scrollBy({ left: dir * amount, behavior: reduce ? 'auto' : 'smooth' });
+            var amount = card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 24) : track.clientWidth;
+            if (!melimpah()) return;
+            if (!putar) { /* cadangan: slider tanpa salinan */
+                var max = track.scrollWidth - track.clientWidth;
+                if (dir > 0 && track.scrollLeft >= max - 2) return track.scrollTo({ left: 0, behavior: reduce ? 'auto' : 'smooth' });
+                if (dir < 0 && track.scrollLeft <= 2) return track.scrollTo({ left: max, behavior: reduce ? 'auto' : 'smooth' });
             }
+            rapikan();
+            track.scrollBy({ left: dir * amount, behavior: reduce ? 'auto' : 'smooth' });
         }
 
         var timer = 0;
         function stop() { clearInterval(timer); timer = 0; }
         function start() {
             stop();
-            if (!reduce && track.scrollWidth - track.clientWidth > 2) timer = setInterval(function () { step(1); }, 5000);
+            if (!reduce && melimpah()) timer = setInterval(function () { step(1); }, 5000);
         }
 
         if (prev) prev.addEventListener('click', function () { step(-1); start(); });
@@ -141,7 +195,14 @@
         wrap.addEventListener('focusin', stop);
         wrap.addEventListener('focusout', start);
         document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
-        window.addEventListener('resize', start);
+        window.addEventListener('resize', function () {
+            if (putar) {
+                var urut = lebarSet ? (track.scrollLeft - lebarSet) / lebarSet : 0;
+                ukur();
+                lompat(lebarSet + urut * lebarSet);
+            }
+            start();
+        });
         start();
     });
 
