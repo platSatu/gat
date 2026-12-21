@@ -435,35 +435,43 @@
         track.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
     });
 
-    /* Tentang panel (Figma "Desktop - 2" + efek seamless): panel tertahan, panel berikutnya naik menutupinya.
-       --out = panel ditutup (mengecil, membulat, menggelap ke hitam); --in = panel masuk (isi muncul, foto mengecil ke normal). */
+    /* Tentang panel (Figma "Desktop - 2" + efek seamless seperti Brume): foto tertahan di layar sementara digulir,
+       muncul dari hitam saat panel masuk dan memudar ke hitam saat panel keluar. Teks muncul setelah fotonya terlihat. */
     var aboutStack = document.querySelector('[data-about-stack]');
     if (aboutStack && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         var panels = Array.prototype.slice.call(aboutStack.querySelectorAll('[data-about-panel]'));
         var clampP = function (v) { return v < 0 ? 0 : (v > 1 ? 1 : v); };
+        var ease = function (t) { return t * t * (3 - 2 * t); }; // smoothstep: awal & akhir pelan
         document.documentElement.classList.add('has-about-stack');
-        var setPanelTop = function () {
-            // Panel lebih tinggi dari layar (HP, teks panjang) -> tertahan setelah bagian bawahnya terlihat, isinya tidak terpotong.
-            panels.forEach(function (p) { p.style.setProperty('--panel-top', Math.min(0, window.innerHeight - p.offsetHeight) + 'px'); });
-        };
         var stackFrame = 0;
         var runStack = function () {
             stackFrame = 0;
             var vh = window.innerHeight;
             panels.forEach(function (p, i) {
-                var next = panels[i + 1];
-                var out = next ? clampP(1 - next.getBoundingClientRect().top / vh) : 0;
-                var inn = i === 0 ? 1 : clampP((vh - p.getBoundingClientRect().top) / (vh * 0.7));
-                p.style.setProperty('--out', out.toFixed(3));
+                var r = p.getBoundingClientRect();
+                // Masuk: atas panel dari bawah layar ke atas layar. Keluar: bawah panel dari bawah layar ke 35% layar.
+                var inn = i === 0 ? 1 : ease(clampP((vh - r.top) / vh));
+                var out = ease(clampP((vh - r.bottom) / (vh * 0.65)));
+                var txt = (i === 0 ? 1 : ease(clampP((vh * 0.55 - r.top) / (vh * 0.45)))) * (1 - ease(clampP((vh * 0.9 - r.bottom) / (vh * 0.4))));
                 p.style.setProperty('--in', inn.toFixed(3));
+                p.style.setProperty('--out', out.toFixed(3));
+                p.style.setProperty('--vis', (inn * (1 - out)).toFixed(3));
+                p.style.setProperty('--txt', clampP(txt).toFixed(3));
             });
         };
         var onStack = function () { if (!stackFrame) stackFrame = requestAnimationFrame(runStack); };
-        setPanelTop();
+        // Isi panel lebih tinggi dari layar (HP, teks panjang) -> tertahan setelah bagian bawahnya terlihat, tidak terpotong.
+        var setStickyTop = function () {
+            panels.forEach(function (p) {
+                var st = p.querySelector('.about-panel__sticky');
+                if (st) st.style.setProperty('--sticky-top', Math.min(0, window.innerHeight - st.offsetHeight) + 'px');
+            });
+        };
+        setStickyTop();
         runStack();
         window.addEventListener('scroll', onStack, { passive: true });
-        window.addEventListener('resize', function () { setPanelTop(); onStack(); });
-        window.addEventListener('load', function () { setPanelTop(); onStack(); });
+        window.addEventListener('resize', function () { setStickyTop(); onStack(); });
+        window.addEventListener('load', function () { setStickyTop(); onStack(); });
     }
 
     /* Tentang: teks & foto muncul halus saat digulir, foto bergeser pelan (parallax). Tanpa library. */

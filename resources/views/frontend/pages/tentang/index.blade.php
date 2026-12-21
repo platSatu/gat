@@ -57,22 +57,23 @@
     @endphp
 
     {{--
-        Layout Figma "Desktop - 2": tiap blok = panel layar penuh dengan foto sebagai latar, judul kapital, sub-judul, teks, tombol di kiri bawah.
-        Efek seamless (ala Brume): panel tertahan di layar, panel berikutnya naik menutupinya; panel lama mengecil, sudutnya membulat,
-        dan menggelap ke latar hitam. Isi panel yang baru masuk muncul pelan. Gerakan di frontend.js bagian "Tentang panel".
-        Tanpa JS / "kurangi animasi": panel tersusun biasa tanpa efek.
+        Layout Figma "Desktop - 2": tiap blok = foto layar penuh sebagai latar, judul kapital, sub-judul, teks, tombol di kiri bawah.
+        Efek seamless (seperti template Brume): latar halaman hitam; foto tertahan di layar sementara isinya bergulir,
+        tepi foto melebur ke hitam, dan saat pindah blok foto lama memudar ke hitam lalu foto baru muncul dari hitam.
+        Gerakan di frontend.js bagian "Tentang panel". Tanpa JS / "kurangi animasi": panel tersusun biasa tanpa efek.
     --}}
     <div class="about-stack" data-about-stack>
         @foreach ($blocks as $block)
             @php $gambar = $gambarDari($block); @endphp
             <section @class(['about-panel', 'about-panel--tinted' => $block['tinted'] ?? false]) id="tentang-{{ $loop->iteration }}"
                 data-about-panel data-vt-url="{{ $block['url'] }}">
-                <div class="about-panel__frame">
-                    @if ($gambar)
-                        <img class="about-panel__bg" src="{{ $gambar }}" alt="" @unless ($loop->first) loading="lazy" @endunless data-vt="img">
-                    @endif
-                    <span class="about-panel__shade" aria-hidden="true"></span>
-                    <span class="about-panel__dim" aria-hidden="true"></span>
+                <div class="about-panel__sticky">
+                    <div class="about-panel__media" aria-hidden="true">
+                        @if ($gambar)
+                            <img class="about-panel__bg" src="{{ $gambar }}" alt="" @unless ($loop->first) loading="lazy" @endunless data-vt="img">
+                        @endif
+                        <span class="about-panel__shade"></span>
+                    </div>
 
                     <div class="about-panel__content">
                         @if ($loop->first)
