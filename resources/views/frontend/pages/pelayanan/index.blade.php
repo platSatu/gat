@@ -40,7 +40,6 @@
                     role="tabpanel" data-showcase-slide @unless ($loop->first) hidden @endunless>
                     <div class="ministry-showcase__lead">
                         <p class="ministry-showcase__slogan">{{ $item['slogan'] }}</p>
-                        <p class="ministry-showcase__label"><span>{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span> {{ $item['nama'] }}</p>
                     </div>
 
                     <figure class="ministry-showcase__media">
@@ -61,7 +60,6 @@
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
                             </button>
                         </div>
-                        <p class="ministry-showcase__count">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }} / {{ str_pad($loop->count, 2, '0', STR_PAD_LEFT) }}</p>
                     </div>
                 </article>
             @endforeach
