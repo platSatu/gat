@@ -9,4 +9,10 @@
 <link href="{{ asset('be/assets/css/icons.css') }}" rel="stylesheet">
 <link href="{{ asset('be/assets/css/style.css') }}" rel="stylesheet">
 <link href="{{ asset('be/assets/plugins/alertify/css/alertify.css') }}" rel="stylesheet">
+{{-- Footer template aslinya melayang (position: absolute) sehingga menutupi bagian bawah form yang panjang.
+     Di sini footer dibuat ikut alur halaman: selalu di bawah isi, tidak pernah menutupi tombol Simpan. --}}
+<style>
+    .content-page > .content { margin-bottom: 0; padding-bottom: 24px; }
+    .content-page > .footer { position: relative; left: auto; right: auto; bottom: auto; }
+</style>
 @stack('styles')
