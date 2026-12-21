@@ -975,7 +975,11 @@ html.vt-in .about-detail .history-foot, html.vt-in .about-detail__others, html.v
 .dna-card__back { align-content: safe center; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .35) transparent; }
 .dna-card__back.is-more { -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 3.5rem), transparent); mask-image: linear-gradient(180deg, #000 calc(100% - 3.5rem), transparent); }
 @media (min-width: 768px) and (min-height: 480px) {
-    .page--dna { height: 100vh; height: 100svh; min-height: 0; display: flex; flex-direction: column; padding-bottom: clamp(1.5rem, 3vw, 2.75rem); }
+    /* header + kartu + footer pas setinggi layar, tanpa gulir halaman (pola sama dengan detail pelayanan) */
+    body.dna-fit { display: flex; flex-direction: column; height: 100vh; height: 100svh; overflow: hidden; }
+    body.dna-fit > main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+    body.dna-fit > .site-footer { flex: none; }
+    .page--dna { flex: 1 1 auto; height: auto; min-height: 0; display: flex; flex-direction: column; padding-top: clamp(5.5rem, 7.5vw, 6.75rem); padding-bottom: clamp(1rem, 2.2vh, 1.75rem); }
     .page--dna .dna-grid { flex: 1; min-height: 0; width: 100%; align-items: stretch; }
     .page--dna .dna-card { aspect-ratio: auto; max-width: none; height: 100%; }
 }

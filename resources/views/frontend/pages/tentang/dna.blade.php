@@ -2,6 +2,7 @@
 
 @section('title', __('DNA Kami'))
 @section('header_theme', 'dark')
+@section('body_class', 'dna-fit')
 
 @section('content')
     {{--
