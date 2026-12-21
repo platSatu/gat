@@ -38,6 +38,23 @@ class Gambar
         return trim($folder, '/').'/'.$namaFile;
     }
 
+    /** memory_limit PHP saat ini dalam byte (-1 = tak terbatas). */
+    private static function batasMemori(): int
+    {
+        $v = trim((string) ini_get('memory_limit'));
+        if ($v === '' || $v === '-1') {
+            return PHP_INT_MAX;
+        }
+        $n = (int) $v;
+
+        return match (strtolower(substr($v, -1))) {
+            'g' => $n * 1024 ** 3,
+            'm' => $n * 1024 ** 2,
+            'k' => $n * 1024,
+            default => $n,
+        };
+    }
+
     /** true kalau berhasil menulis hasil kompres ke $tujuan. */
     private static function kompres(string $asal, string $tujuan, string $ext): bool
     {
@@ -46,6 +63,19 @@ class Gambar
         }
 
         try {
+            // Foto besar (mis. 12 MB / 24 megapiksel) butuh memori lebih saat diolah; naikkan batas memori sementara.
+            $info = @getimagesize($asal);
+            if ($info) {
+                $piksel = $info[0] * $info[1];
+                if ($piksel > 80_000_000) {
+                    return false; // terlalu besar untuk diolah dengan aman: simpan file asli
+                }
+                $butuh = (int) ($piksel * 5 * 2) + 64 * 1024 * 1024; // gambar asli + hasil perkecil + cadangan
+                if ($butuh > self::batasMemori()) {
+                    @ini_set('memory_limit', (string) $butuh);
+                }
+            }
+
             $img = match ($ext) {
                 'jpg' => @imagecreatefromjpeg($asal),
                 'png' => @imagecreatefrompng($asal),

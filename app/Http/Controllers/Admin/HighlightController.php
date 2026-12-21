@@ -96,7 +96,7 @@ class HighlightController extends Controller
 
     private function validasi(Request $request, bool $baru): array
     {
-        $gambar = ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'];
+        $gambar = ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:25600']; // 25 MB, lalu dikompres otomatis
 
         $aturan = [
             'title' => ['required', 'string', 'max:255'],
@@ -108,7 +108,7 @@ class HighlightController extends Controller
             ...Highlight::aturanTerjemahan(['title' => 255]),
             // Foto dokumentasi tambahan: banyak sekaligus (maks 60 per simpan), dikompres otomatis saat disimpan.
             'foto_baru' => ['nullable', 'array', 'max:60'],
-            'foto_baru.*' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:15360'],
+            'foto_baru.*' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:25600'],
             'hapus_foto' => ['nullable', 'array'],
             'hapus_foto.*' => ['integer'],
             'hapus' => ['nullable', 'array'],

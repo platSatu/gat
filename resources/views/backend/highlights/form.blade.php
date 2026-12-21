@@ -62,7 +62,7 @@
 
                 <hr>
                 <h5 class="mb-1">Foto Sampul &amp; Background</h5>
-                <p class="text-muted mb-3">JPG, PNG atau WEBP, maks 15 MB (otomatis dikompres tanpa mengurangi kualitas). <strong>Foto sampul</strong> dipakai sebagai gambar kartu di beranda dan foto pertama dokumentasi.@unless ($baru) Kosongkan kalau tidak diganti.@endunless</p>
+                <p class="text-muted mb-3">JPG, PNG atau WEBP, maks 25 MB (otomatis dikompres tanpa mengurangi kualitas). <strong>Foto sampul</strong> dipakai sebagai gambar kartu di beranda dan foto pertama dokumentasi.@unless ($baru) Kosongkan kalau tidak diganti.@endunless</p>
                 <div class="row">
                     @foreach (['image1' => 'Foto sampul', 'bghighlights' => 'Background'] as $kolom => $label)
                         <div class="col-md-6 col-xl-4 form-group">
@@ -134,7 +134,7 @@
                     @error('foto_baru')<div class="text-danger small">{{ $message }}</div>@enderror
                     @error('foto_baru.*')<div class="text-danger small">{{ $message }}</div>@enderror
                     <small class="form-text text-muted mb-3">Pilih foto di baris terakhir, baris baru muncul otomatis. Bisa juga memilih banyak foto sekaligus (Ctrl/Shift + klik).
-                        JPG, PNG atau WEBP, maks 15 MB per foto, maks 60 foto sekali simpan. Foto otomatis dikompres tanpa mengurangi kualitas.</small>
+                        JPG, PNG atau WEBP, maks 25 MB per foto, maks 60 foto sekali simpan. Foto otomatis dikompres tanpa mengurangi kualitas.</small>
                 @endif
 
                 <button type="submit" class="btn btn-primary">{{ $baru ? 'Create Highlight' : 'Update Highlight' }}</button>
