@@ -22,11 +22,11 @@
 
     <div class="home-events__nav">
         <button type="button" class="round-btn" data-scroll-prev aria-label="{{ __('Sebelumnya') }}">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            <svg viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M34 12H3M11 4l-8 8 8 8"/></svg>
         </button>
-        <a href="{{ route('events') }}" class="btn-pill btn-sm">{{ __('Lihat Semua Kegiatan') }}</a>
+        <a href="{{ route('events') }}" class="btn-pill home-events__all">{{ __('Lihat Semua Kegiatan') }}</a>
         <button type="button" class="round-btn" data-scroll-next aria-label="{{ __('Berikutnya') }}">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <svg viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h31M25 4l8 8-8 8"/></svg>
         </button>
     </div>
 </section>

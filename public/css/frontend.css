@@ -490,7 +490,10 @@ body.is-locked { overflow: hidden; }
 }
 .home-events__title { display: none; margin-bottom: 1.5rem; color: var(--white); font-size: 1.125rem; font-weight: 800; text-align: center; }
 .home-events__nav { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1.75rem; }
-.home-events__nav .round-btn { border: 0; width: 2rem; height: 2rem; }
+.home-events__nav .round-btn { border: 0; width: 2.75rem; height: 2.75rem; background: none; color: #d2c1b4; } /* Figma: panah tipis panjang warna krem */
+.home-events__nav .round-btn:hover { background: none; color: var(--cream); }
+.home-events__nav .round-btn svg { width: 2.25rem; height: 1.5rem; }
+.home-events__nav .home-events__all { min-width: min(16.5rem, 60vw); min-height: 3.125rem; padding: 0.75rem 2.5rem; font-size: 1rem; font-weight: 500; color: #6f9fd3; } /* Figma: pil krem lebar, teks biru */
 
 /* Detail highlight (/media/{id}) */
 .highlight-video { display: block; width: 100%; max-height: 70vh; border-radius: var(--radius); background: #000; object-fit: contain; }
