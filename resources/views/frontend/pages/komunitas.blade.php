@@ -20,7 +20,11 @@
                     <a href="#" class="cool-page__link"><span>{{ __('Apa itu COOL?') }}</span> @include('frontend.partials.icon', ['name' => 'arrow-circle'])</a>
                 </div>
             </div>
-            <figure class="cool-page__photo">
+            @php
+                // Bingkai foto mengikuti perbandingan asli fotonya (proporsional, tidak terpotong).
+                [$fw, $fh] = @getimagesize(public_path('images/pages/cool.jpg')) ?: [1071, 840];
+            @endphp
+            <figure class="cool-page__photo" style="--ar: {{ round($fw / max(1, $fh), 4) }}">
                 <img src="{{ asset('images/pages/cool.jpg') }}" alt="Community of Love (COOL) GBI Gatsu">
             </figure>
         </div>

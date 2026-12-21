@@ -1458,12 +1458,18 @@ body.page-fit > .site-footer { flex: none; }
 .cool-page__link span { display: block; max-width: 9em; font-size: calc(var(--u) * 1.75); font-weight: 700; line-height: 1.25; } /* sama besar dengan judul */
 .cool-page__link svg { position: absolute; right: calc(var(--u) * 1.25); bottom: calc(var(--u) * 1.25); width: calc(var(--u) * 2.25); height: calc(var(--u) * 2.25); }
 .cool-page__photo { margin: 0; min-height: 0; overflow: hidden; border-radius: calc(var(--u) * 1.25); background: var(--slate); }
+/* Layar lebar: foto proporsional (lebar bingkai mengikuti perbandingan asli foto, setinggi kolom), kolom teks mengisi sisanya.
+   Lebar foto maks 62% supaya teks tetap lega; kalau foto lebih lebar dari itu (baru di situ sedikit terpotong). */
+.cool-page__grid { display: flex; container-type: size; }
+.cool-page__left { flex: 1 1 0; min-width: 0; }
+.cool-page__grid > .cool-page__photo { flex: none; height: 100%; width: min(calc(100cqh * var(--ar, 1.333)), 62cqw); }
 .cool-page__photo img { width: 100%; height: 100%; object-fit: cover; }
 /* Tablet & HP (tegak): tersusun ke bawah (foto, teks, tautan), satuan dihitung dari layar desain HP 390x844. */
 @media (max-width: 991px) and (orientation: portrait) {
     .cool-page { --u: min(calc(100vw / 24.375), calc(100svh / 52.75)); padding: calc(var(--u) * 5) calc(var(--u) * 1) calc(var(--u) * 1); }
-    .cool-page__grid { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: calc(var(--u) * 0.875); }
-    .cool-page__photo { order: -1; }
+    .cool-page__grid { display: grid; grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: calc(var(--u) * 0.875); }
+    .cool-page__grid { container-type: normal; }
+    .cool-page__grid > .cool-page__photo { order: -1; height: auto; width: auto; }
     .cool-page__left { grid-template-rows: auto auto; gap: calc(var(--u) * 0.75); }
     .cool-page__intro { padding: calc(var(--u) * 1.125) calc(var(--u) * 1.125); }
     .cool-page__intro h1 { margin-bottom: calc(var(--u) * 0.625); font-size: calc(var(--u) * 1.125); }
