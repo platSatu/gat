@@ -11,7 +11,7 @@
             <div class="cool-page__left">
                 <div class="cool-page__intro">
                     <h1>{{ __('Butuh komunitas untuk bertumbuh?') }}</h1>
-                    <p>{{ __('Community of Love (COOL) jawabannya!') }}</p>
+                    <p class="cool-page__tagline">{{ __('Community of Love (COOL) jawabannya!') }}</p>
                     <p>{{ __('Kita semua membutuhkan orang lain untuk berbagi cerita dan saling menguatkan. COOL adalah komunitas rohani GBI Jl. Jend. Gatot Subroto. Di sini, kita bisa saling mendengarkan, memberi dan menerima dukungan, serta bertumbuh bersama dalam kasih Tuhan.') }}</p>
                     <p>{{ __('Mari hidup dalam Kesatuan hati, Tumbuh bersama, dan Memenangkan jiwa (KTM).') }}</p>
                 </div>
