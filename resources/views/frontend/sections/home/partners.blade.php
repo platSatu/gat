@@ -1,6 +1,6 @@
 {{--
     Pelayanan dan mitra (logo). Isi dari tabel `partners` (admin: Mitra), hanya yang Active.
-    Di beranda hanya logo yang tampil. Website diisi = logo bisa diklik dan pindah ke website mitra (tab yang sama).
+    Di beranda hanya logo yang tampil. Website diisi = logo bisa diklik dan membuka website mitra di tab baru.
     Kalau tabel belum dibuat, dipakai daftar lama di bawah ini (file di public/images/partners).
 --}}
 @php
@@ -26,7 +26,7 @@
                 @foreach ($partners as $partner)
                     <li>
                         @if ($partner['website'])
-                            <a href="{{ $partner['website'] }}"><img src="{{ $partner['logo'] }}" alt="{{ $partner['name'] }}" loading="lazy"></a>
+                            <a href="{{ $partner['website'] }}" target="_blank" rel="noopener noreferrer" title="{{ $partner['name'] }}"><img src="{{ $partner['logo'] }}" alt="{{ $partner['name'] }}" loading="lazy"></a>
                         @else
                             <img src="{{ $partner['logo'] }}" alt="{{ $partner['name'] }}" loading="lazy">
                         @endif
