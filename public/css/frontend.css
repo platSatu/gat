@@ -208,7 +208,7 @@ body.is-locked { overflow: hidden; }
     padding: 0.25rem; border: 0; background: none; color: var(--white);
     font-size: 0.8125rem; font-weight: 600; cursor: pointer;
 }
-.site-menu__close svg { width: 0.875rem; height: 0.875rem; }
+.site-menu__close svg { width: 1.125rem; height: 1.125rem; }
 .site-menu__social { display: grid; gap: 0.25rem; }
 .site-menu__social span { display: block; overflow: hidden; }
 .site-menu__social a {
@@ -216,6 +216,13 @@ body.is-locked { overflow: hidden; }
     text-decoration: none; opacity: .9;
     transform: translateY(105%); transition: transform .4s var(--ease);
 }
+/* Judul kecil di atas daftar sosmed ("Temukan Kami di Media Sosial"), ikut animasi naik */
+.site-menu__social-title { margin-bottom: 0.5rem; }
+.site-menu__social-title b {
+    display: inline-block; font-size: clamp(0.875rem, 1.1vw, 1rem); font-weight: 600; letter-spacing: .02em; opacity: .75;
+    transform: translateY(105%); transition: transform .4s var(--ease);
+}
+.site-menu.is-open .site-menu__social-title b { transform: translateY(0); transition: transform 1.3s var(--ease) .4s; }
 .site-menu.is-open .site-menu__social a { transform: translateY(0); transition: transform 1.3s var(--ease) calc(var(--i, 0) * 70ms + .45s); }
 .site-menu__social a:hover { opacity: 1; text-decoration: underline; }
 .site-menu__close, .site-menu__social { opacity: 0; transition: opacity .3s; }
@@ -1450,6 +1457,9 @@ body.page-fit > .site-footer { flex: none; }
         padding: 0.375rem 0.875rem; gap: 0.5rem; border-radius: 62.4375rem;
         background: var(--white); color: var(--ink); font-size: 0.8125rem; font-weight: 700;
     }
+    .site-menu__close svg { width: 1rem; height: 1rem; }
+    .site-menu__social-title { margin-bottom: 0.375rem; }
+    .site-menu__social-title b { font-size: 0.8125rem; }
     .site-menu__nav { align-self: start; padding: 4.25rem 2.375rem 1.5rem; }
     .site-menu__nav a { font-size: 2.25rem; line-height: 1.33; }
     /* Titik menu aktif: sebaris di depan teks (bukan menggantung di kiri) */

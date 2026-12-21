@@ -35,10 +35,11 @@
     <div class="site-menu__side">
         <button type="button" class="site-menu__close" data-menu-close>
             {{ __('Close') }}
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
 
         <div class="site-menu__social">
+            <span class="site-menu__social-title"><b>{{ __('Temukan Kami di Media Sosial') }}</b></span>
             @foreach ($socials as $name => $link)
                 <span><a href="{{ $link }}" target="_blank" rel="noopener" style="--i: {{ $loop->index }}">{{ $name }}</a></span>
             @endforeach
