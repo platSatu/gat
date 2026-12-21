@@ -21,10 +21,14 @@
                 </div>
             </div>
             @php
-                // Bingkai foto mengikuti perbandingan asli fotonya (proporsional, tidak terpotong).
+                // Foto tidak digepengkan (proporsional). Titik fokus = papan tulisan "COOL" (66% dari kiri foto):
+                // bingkai dibuat selebar yang dibutuhkan supaya tulisan COOL pas di tengah, sisa kiri foto terpotong.
                 [$fw, $fh] = @getimagesize(public_path('images/pages/cool.jpg')) ?: [1071, 840];
+                $fokus = 0.658;
+                $rasio = round(2 * min($fokus, 1 - $fokus) * $fw / max(1, $fh), 4);
+                $posisi = $fokus >= 0.5 ? '100% 50%' : '0% 50%';
             @endphp
-            <figure class="cool-page__photo" style="--ar: {{ round($fw / max(1, $fh), 4) }}">
+            <figure class="cool-page__photo" style="--ar: {{ $rasio }}; --pos: {{ $posisi }}">
                 <img src="{{ asset('images/pages/cool.jpg') }}" alt="Community of Love (COOL) GBI Gatsu">
             </figure>
         </div>
