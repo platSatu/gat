@@ -280,9 +280,9 @@ body.is-locked { overflow: hidden; }
     position: absolute; inset: 0; z-index: -2;
     width: 100%; height: 100%; object-fit: cover; /* video/foto tampil berwarna asli (tanpa filter abu-abu & lapisan putih) */
 }
-.home-hero::after { /* bayangan tipis di atas saja, supaya logo & tombol header tetap terbaca di video berwarna */
-    content: ''; position: absolute; inset: 0 0 auto; height: 12rem; z-index: -1;
-    background: linear-gradient(180deg, rgba(0, 0, 0, .35), transparent);
+.home-hero::after { /* lapisan putih tipis (20%) di atas video berwarna; pointer-events none = klik kanan tembus ke videonya */
+    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: rgba(255, 255, 255, .2);
 }
 /* Efek scroll (seperti contoh soul-kabarza): saat halaman digulir, kartu turun & sedikit menyempit
    sehingga "masuk" ke dalam hero, dan latar sedikit menggelap. --p (0..1) diisi oleh frontend.js. */
