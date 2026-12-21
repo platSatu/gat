@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Highlight;
+use App\Models\HighlightPhoto;
+use App\Support\Gambar;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
@@ -12,7 +14,8 @@ use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 /**
- * CRUD Highlights di admin (tabel `highlights`): judul, deskripsi, video, 8 foto, gambar latar, tanggal, status.
+ * CRUD Highlights di admin (tabel `highlights`): judul, deskripsi, video, foto sampul, gambar latar, tanggal, status,
+ * plus foto dokumentasi tanpa batas (tabel `highlight_photos`, banyak foto sekaligus). Foto dikompres otomatis (App\Support\Gambar).
  * Judul & isi English (tab English di form) disimpan di `highlight_translations`.
  * File baru disimpan di public/uploads/highlights/ (path relatif di kolom, sama seperti data lama "uploads/...").
  * Yang dihapus otomatis hanya file di folder itu; file lama di uploads/ tidak disentuh.
@@ -47,8 +50,9 @@ class HighlightController extends Controller
 
         $highlight = Highlight::create($data);
         $highlight->simpanSemuaTerjemahan((array) $request->input('tr', []));
+        $jumlah = $this->prosesFotoTambahan($request, $highlight);
 
-        return redirect()->route('admin.highlights.index')->with('success', 'Highlight berhasil dibuat.');
+        return redirect()->route('admin.highlights.index')->with('success', 'Highlight berhasil dibuat'.($jumlah ? " ($jumlah foto ditambahkan)" : '').'.');
     }
 
     public function edit(Highlight $highlight): View
@@ -63,14 +67,21 @@ class HighlightController extends Controller
 
         $highlight->update($data);
         $highlight->simpanSemuaTerjemahan((array) $request->input('tr', []));
+        $jumlah = $this->prosesFotoTambahan($request, $highlight);
 
-        return redirect()->route('admin.highlights.index')->with('success', 'Highlight berhasil diperbarui.');
+        return redirect()->route('admin.highlights.edit', $highlight)->with('success', 'Highlight berhasil diperbarui'.($jumlah ? " ($jumlah foto ditambahkan)" : '').'.');
     }
 
     public function destroy(Highlight $highlight): RedirectResponse
     {
         foreach ($this->kolomFile() as $kolom) {
             $this->hapusFileLokal($highlight->{$kolom});
+        }
+        if (Highlight::fotoTambahanSiap()) {
+            foreach ($highlight->photos as $foto) {
+                $this->hapusFileLokal($foto->path);
+            }
+            $highlight->photos()->delete(); // tanpa foreign key, jadi dihapus manual
         }
         $highlight->delete();
 
@@ -92,9 +103,14 @@ class HighlightController extends Controller
             'description' => ['nullable', 'string'],
             'date_post' => ['required', 'date'],
             'status' => ['required', 'in:0,1'],
-            'video' => ['nullable', 'file', 'mimetypes:video/mp4,video/webm,video/quicktime', 'max:102400'],
+            'video' => ['nullable', 'file', 'mimetypes:video/mp4,video/webm,video/quicktime', 'max:1048576'], // 1 GB (batas server: php.ini & nginx)
             'bghighlights' => $gambar,
             ...Highlight::aturanTerjemahan(['title' => 255]),
+            // Foto dokumentasi tambahan: banyak sekaligus (maks 60 per simpan), dikompres otomatis saat disimpan.
+            'foto_baru' => ['nullable', 'array', 'max:60'],
+            'foto_baru.*' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:15360'],
+            'hapus_foto' => ['nullable', 'array'],
+            'hapus_foto.*' => ['integer'],
             'hapus' => ['nullable', 'array'],
             'hapus.*' => ['in:'.implode(',', $this->kolomFile())],
         ];
@@ -106,9 +122,10 @@ class HighlightController extends Controller
             $aturan['image1'] = ['required', ...array_slice($gambar, 1)];
         }
 
-        $label = ['tr.*.title' => 'Title (terjemahan)', 'title' => 'Title', 'date_post' => 'Date Post', 'video' => 'Video', 'bghighlights' => 'Background'];
+        $label = ['tr.*.title' => 'Title (terjemahan)', 'title' => 'Title', 'date_post' => 'Date Post', 'video' => 'Video', 'bghighlights' => 'Background',
+            'foto_baru' => 'Tambah foto', 'foto_baru.*' => 'Foto tambahan'];
         foreach (Highlight::KOLOM_FOTO as $i => $kolom) {
-            $label[$kolom] = 'Foto '.($i + 1);
+            $label[$kolom] = $i === 0 ? 'Foto sampul' : 'Foto '.($i + 1);
         }
 
         $data = $request->validate($aturan, [], $label);
@@ -124,7 +141,9 @@ class HighlightController extends Controller
 
         foreach ($this->kolomFile() as $kolom) {
             if ($request->hasFile($kolom)) {
-                $data[$kolom] = $this->simpanFile($request->file($kolom), $dasar.'-'.$kolom);
+                $data[$kolom] = $kolom === 'video'
+                    ? $this->simpanFile($request->file($kolom), $dasar.'-'.$kolom)
+                    : Gambar::simpan($request->file($kolom), self::FOLDER, $dasar.'-'.$kolom); // foto dikompres
                 $this->hapusFileLokal($highlight->{$kolom});
             } elseif (in_array($kolom, $hapus, true) && $kolom !== 'image1') {
                 $this->hapusFileLokal($highlight->{$kolom});
@@ -133,6 +152,38 @@ class HighlightController extends Controller
         }
 
         return $data;
+    }
+
+    /** Hapus foto tambahan yang dicentang, lalu simpan foto baru (dikompres). Mengembalikan jumlah foto baru. */
+    private function prosesFotoTambahan(Request $request, Highlight $highlight): int
+    {
+        if (! Highlight::fotoTambahanSiap()) {
+            return 0;
+        }
+
+        $hapus = array_map('intval', (array) $request->input('hapus_foto', []));
+        if ($hapus) {
+            $highlight->photos()->whereIn('id', $hapus)->get()->each(function (HighlightPhoto $foto) {
+                $this->hapusFileLokal($foto->path);
+                $foto->delete();
+            });
+        }
+
+        $files = array_filter((array) $request->file('foto_baru', []));
+        if (! $files) {
+            return 0;
+        }
+
+        $urutan = (int) $highlight->photos()->max('sort_order');
+        $dasar = (Str::slug($highlight->title) ?: 'highlight').'-foto';
+        foreach (array_values($files) as $file) {
+            $highlight->photos()->create([
+                'path' => Gambar::simpan($file, self::FOLDER, $dasar),
+                'sort_order' => ++$urutan,
+            ]);
+        }
+
+        return count($files);
     }
 
     private function simpanFile(UploadedFile $file, string $nama): string

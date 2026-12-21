@@ -513,6 +513,29 @@ body.is-locked { overflow: hidden; }
 .highlight-photos { max-width: 56.25rem; margin: 2.125rem auto 0; }
 .highlight-photos h2 { font-size: 1.125rem; margin-bottom: 0.875rem; }
 .highlight-photos .gallery-grid { grid-template-columns: repeat(4, 1fr); }
+.highlight-photos__more { display: flex; justify-content: center; margin-top: 1.5rem; }
+.highlight-photos__more span { opacity: .75; font-weight: 400; }
+
+/* Halaman semua foto highlight (Figma: 6 kolom, bawah memudar + tombol "Tampilkan Lebih Banyak") */
+.photo-wall-page { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+.photo-wall-page .container { max-width: 96rem; } /* grid lebih lebar, mendekati Figma */
+.crumbs--ink { color: var(--ink); }
+.photo-wall-page__title { margin: 0.5rem 0 1.25rem; font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 700; color: var(--ink); }
+.photo-wall-page__title span { margin-left: 0.5rem; font-size: 0.45em; font-weight: 500; opacity: .6; }
+.photo-wall { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(0.5rem, 0.9vw, 0.875rem); }
+.photo-wall > a { display: block; overflow: hidden; aspect-ratio: 233 / 219; border-radius: clamp(0.625rem, 1vw, 1rem); background: rgba(70, 104, 131, .15); }
+.photo-wall > a[hidden] { display: none; }
+.photo-wall > a.is-new { animation: fade-in .5s ease both; }
+.photo-wall img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.photo-wall > a:hover img, .photo-wall > a:focus-visible img { transform: scale(1.05); }
+.photo-wall.has-more { -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 9rem), transparent); mask-image: linear-gradient(180deg, #000 calc(100% - 9rem), transparent); }
+.photo-wall__more { position: relative; display: flex; justify-content: center; margin-top: -3.5rem; }
+.photo-wall__more[hidden] { display: none; }
+.photo-wall__more .btn-pill { min-width: min(17rem, 80vw); }
+.photo-wall__back { display: flex; justify-content: center; margin-top: 2rem; }
+@media (max-width: 1199px) { .photo-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 767px) { .photo-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 479px) { .photo-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 767px) {
     .highlight-photos .gallery-grid { grid-template-columns: repeat(2, 1fr); }
 }

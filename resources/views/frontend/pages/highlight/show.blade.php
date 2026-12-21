@@ -37,15 +37,22 @@
             </article>
 
             @if ($highlight->foto)
+                @php $semuaFoto = $highlight->foto; $tampil = array_slice($semuaFoto, 0, 8); @endphp
                 <div class="highlight-photos">
                     <h2>{{ __('Dokumentasi') }}</h2>
-                    {{-- Klik foto -> popup slider (frontend.js "Galeri popup"). Tanpa JS link tetap membuka foto di tab baru. --}}
+                    {{-- 8 foto pertama; klik foto -> popup slider (frontend.js "Galeri popup"). Tanpa JS link tetap membuka foto di tab baru.
+                         Lebih dari 8 foto -> tombol ke halaman semua foto (/highlights/{slug}/foto). --}}
                     <div class="gallery-grid" data-lightbox
                         data-lb-close="{{ __('Tutup') }}" data-lb-prev="{{ __('Sebelumnya') }}" data-lb-next="{{ __('Berikutnya') }}">
-                        @foreach ($highlight->foto as $foto)
+                        @foreach ($tampil as $foto)
                             <a href="{{ $foto }}" target="_blank" rel="noopener" data-lightbox-item><img src="{{ $foto }}" alt="{{ $highlight->tr('title') }} ({{ $loop->iteration }})" loading="lazy"></a>
                         @endforeach
                     </div>
+                    @if (count($semuaFoto) > count($tampil))
+                        <div class="highlight-photos__more">
+                            <a href="{{ route('highlights.photos', $highlight) }}" class="btn-pill btn-blue btn-sm">{{ __('Tampilkan Lebih Banyak') }} <span>({{ count($semuaFoto) }})</span></a>
+                        </div>
+                    @endif
                 </div>
             @endif
         </div>

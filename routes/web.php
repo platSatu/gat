@@ -31,6 +31,8 @@ Route::get('/', [HighlightController::class, 'home'])->name('home');
 
 // Detail highlight: /highlights/{slug-judul}, mis. /highlights/everyone-asia-2024.
 Route::get('highlights/{highlight}', [HighlightController::class, 'show'])->name('highlights.show');
+// Semua foto dokumentasi highlight (tombol "Tampilkan Lebih Banyak" di halaman detail).
+Route::get('highlights/{highlight}/foto', [HighlightController::class, 'photos'])->name('highlights.photos');
 // Link lama /media/{id} (website lama) dialihkan permanen ke /highlights/{slug}.
 Route::get('media/{id}', [HighlightController::class, 'legacy'])->whereNumber('id')->name('highlights.legacy');
 

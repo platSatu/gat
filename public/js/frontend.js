@@ -547,6 +547,20 @@
         }
     }
 
+    /* Foto lainnya (halaman semua foto highlight): tombol "Tampilkan Lebih Banyak" menambah baris foto berikutnya. */
+    document.querySelectorAll('[data-photo-wall]').forEach(function (wall) {
+        var more = wall.parentElement.querySelector('[data-photo-more]');
+        if (!more) return;
+        var step = parseInt(wall.dataset.step, 10) || 24;
+        var sisa = function () { return wall.querySelectorAll('[data-lightbox-item][hidden]'); };
+        var atur = function () { var ada = sisa().length > 0; wall.classList.toggle('has-more', ada); more.hidden = !ada; };
+        more.querySelector('button').addEventListener('click', function () {
+            Array.prototype.slice.call(sisa(), 0, step).forEach(function (a) { a.hidden = false; a.classList.add('is-new'); });
+            atur();
+        });
+        atur();
+    });
+
     /* Galeri popup: klik foto di [data-lightbox] -> popup slider. Panah/tombol/geser jari untuk pindah foto,
        berputar terus (setelah foto terakhir kembali ke foto pertama). Esc atau tombol X untuk menutup. */
     document.querySelectorAll('[data-lightbox]').forEach(function (gallery) {

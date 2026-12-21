@@ -45,12 +45,30 @@ class HighlightController extends Controller
 
     public function show(Highlight $highlight): View
     {
+        return view('frontend.pages.highlight.show', ['highlight' => $this->siapkan($highlight)]);
+    }
+
+    /** Semua foto dokumentasi satu highlight (/highlights/{slug}/foto): grid panjang, "Tampilkan Lebih Banyak", popup slider. */
+    public function photos(Highlight $highlight): View
+    {
+        $highlight = $this->siapkan($highlight);
+        abort_if(empty($highlight->foto), 404);
+
+        return view('frontend.pages.highlight.foto', compact('highlight'));
+    }
+
+    /** Hanya highlight aktif; muat terjemahan & foto tambahan sekaligus. */
+    private function siapkan(Highlight $highlight): Highlight
+    {
         abort_unless((int) $highlight->status === 1, 404);
         if (! Highlight::bahasaUtama() && Highlight::terjemahanSiap()) {
             $highlight->load('terjemahanAktif');
         }
+        if (Highlight::fotoTambahanSiap()) {
+            $highlight->load('photos');
+        }
 
-        return view('frontend.pages.highlight.show', compact('highlight'));
+        return $highlight;
     }
 
     /** /media/{id} dari website lama -> 301 ke /highlights/{slug}. */
