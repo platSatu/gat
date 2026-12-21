@@ -2,6 +2,8 @@
 
 @section('title', $ministry->tr('name'))
 @section('meta_description', \App\Models\Article::teksPolos($ministry->tr('excerpt') ?: $ministry->tr('description'), 155))
+{{-- Desktop & tablet lebar: halaman pas satu layar (header + kartu + footer), teks panjang digulir di dalam kotaknya. --}}
+@section('body_class', 'ministry-detail-fit')
 
 @section('content')
     {{--
