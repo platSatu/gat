@@ -26,24 +26,5 @@
             {{-- Tombol di bawah isi sengaja tidak ditampilkan: halaman ini sudah halaman detail. --}}
         </div>
 
-        {{-- Tentang lainnya: pindah ke blok lain juga mulus (gambar & judul meluncur). Hanya blok yang punya halaman detail. --}}
-        @php
-            $lain = ($lainnya ?? collect())->filter(fn ($s) => filled(trim(strip_tags((string) $s->tr('description')))));
-        @endphp
-        @if ($lain->isNotEmpty())
-            <div class="container">
-                <nav class="about-detail__others" aria-label="{{ __('Tentang lainnya') }}">
-                    <h2>{{ __('Tentang lainnya') }}</h2>
-                    <div class="about-detail__grid">
-                        @foreach ($lain as $item)
-                            <a href="{{ route('about.show', $item) }}" @class(['about-mini', 'about-mini--tinted' => ! $item->tint]) data-vt-url="{{ route('about.show', $item) }}">
-                                @if ($item->background_url)<img src="{{ $item->background_url }}" alt="" loading="lazy" data-vt="img">@endif
-                                <span data-vt="title">{{ $item->tr('name') }}</span>
-                            </a>
-                        @endforeach
-                    </div>
-                </nav>
-            </div>
-        @endif
     </section>
 @endsection

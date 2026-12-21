@@ -89,7 +89,6 @@
                     </div>
 
                     @if ($jumlah > 1)
-                        <span class="about-panel__count" aria-hidden="true">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }} / {{ str_pad($jumlah, 2, '0', STR_PAD_LEFT) }}</span>
                     @endif
                 </div>
             </section>
