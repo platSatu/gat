@@ -898,8 +898,8 @@ body.is-locked { overflow: hidden; }
 /* =========================================================================
    9. Pelayanan
    ========================================================================= */
-.ministry-hero { /* Figma revisi: hero lebih pendek supaya daftar pelayanan langsung terlihat */
-    position: relative; isolation: isolate; min-height: clamp(32.5rem, 72svh, 47.5rem);
+.ministry-hero { /* Header layar penuh (sama seperti halaman Kegiatan), judul & kotak teks di tengah */
+    position: relative; isolation: isolate; min-height: 100vh; min-height: 100svh;
     display: grid; place-items: center; padding: 7.5rem var(--gutter) clamp(2.25rem, 4vw, 3.5rem);
     color: var(--white); text-align: center;
 }

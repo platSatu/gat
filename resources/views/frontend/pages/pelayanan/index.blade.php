@@ -3,7 +3,7 @@
 @section('title', __('Pelayanan'))
 
 @section('content')
-    {{-- Figma "Pelayanan & Ministry" (revisi): hero lebih pendek, teks & tombol di tengah. Gambar latar tetap yang sudah ada. --}}
+    {{-- Figma "Pelayanan & Ministry": header layar penuh (seperti Kegiatan), teks & tombol di tengah. Gambar latar tetap yang sudah ada. --}}
     <section class="ministry-hero">
         <img src="{{ asset('images/pages/pelayanan.jpg') }}" alt="">
         <div>
