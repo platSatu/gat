@@ -1,8 +1,12 @@
 {{-- Teks berjalan (diatur di admin GBI Gatsu → Panggilan Kami, kolom Running Text) + Gereja Terdekat (peta). --}}
-@php $words = preg_replace('/[\s–—\-]+$/u', '', trim(\App\Support\Situs::panggilan()['running'])) . ' – '; /* pemisah antar-ulangan */ @endphp
+@php $words = preg_replace('/[\s–—\-]+$/u', '', trim(\App\Support\Situs::panggilan()['running'])) . ' – '; /* pemisah antar-ulangan */
+    // Kecepatan tetap sama walau teks diganti: durasi mengikuti panjang teks
+    // (teks awal "DOA – PUJIAN – PENYEMBAHAN – " = 30 detik per putaran; 6 ulangan per putaran).
+    $durasi = max(10, round(mb_strlen($words) * 6 * 30 / 174, 1));
+@endphp
 
 <div class="home-marquee" aria-hidden="true">
-    <div class="home-marquee__track">
+    <div class="home-marquee__track" style="--marquee-dur: {{ $durasi }}s">
         {{-- Isi diulang dua kali supaya animasinya menyambung tanpa jeda. --}}
         @for ($i = 0; $i < 12; $i++)
             <span>{{ $words }}</span>

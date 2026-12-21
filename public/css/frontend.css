@@ -335,7 +335,7 @@ body.is-locked { overflow: hidden; }
 .home-marquee__track {
     display: flex; width: max-content; gap: 0;
     font-size: clamp(0.875rem, 1.4vw, 1.25rem); font-weight: 700; letter-spacing: .04em; white-space: nowrap;
-    animation: marquee 30s linear infinite;
+    animation: marquee var(--marquee-dur, 30s) linear infinite; /* durasi dihitung dari panjang teks di nearest.blade.php */
 }
 .home-marquee__track span { padding-right: .35em; }
 @keyframes marquee { to { transform: translateX(-50%); } }
