@@ -763,6 +763,55 @@
         cek();
     });
 
+    /* Popup video: tombol [data-video-popup data-type="file|youtube|vimeo" data-src="..."] (mis. "Tonton Selengkapnya" di Tentang detail).
+       Tutup lewat tombol X, klik di luar video, atau Esc; video berhenti saat ditutup. */
+    document.querySelectorAll('[data-video-popup]').forEach(function (btn) {
+        var pop, frame, close;
+        function tutup() {
+            if (!pop || pop.hidden) return;
+            pop.hidden = true;
+            frame.innerHTML = '';
+            document.documentElement.classList.remove('vpop-open');
+            btn.focus();
+        }
+        btn.addEventListener('click', function () {
+            var src = btn.dataset.src, el;
+            if (!src) return;
+            if (!pop) {
+                pop = document.createElement('div');
+                pop.className = 'vpop';
+                pop.hidden = true;
+                pop.setAttribute('role', 'dialog');
+                pop.setAttribute('aria-modal', 'true');
+                pop.setAttribute('aria-label', btn.dataset.title || 'Video');
+                pop.innerHTML = '<button type="button" class="lb__btn vpop__close" aria-label="' + (btn.dataset.close || 'Close') + '">' +
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+                    '<div class="vpop__frame"></div>';
+                document.body.appendChild(pop);
+                frame = pop.querySelector('.vpop__frame');
+                close = pop.querySelector('.vpop__close');
+                close.addEventListener('click', tutup);
+                pop.addEventListener('click', function (e) { if (e.target === pop) tutup(); });
+                document.addEventListener('keydown', function (e) { if (e.key === 'Escape') tutup(); });
+            }
+            if (btn.dataset.type === 'file') {
+                el = document.createElement('video');
+                el.src = src; el.controls = true; el.autoplay = true; el.playsInline = true;
+            } else {
+                el = document.createElement('iframe');
+                el.src = src; el.title = btn.dataset.title || 'Video';
+                el.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+                el.allowFullscreen = true;
+            }
+            frame.innerHTML = '';
+            frame.appendChild(el);
+            pop.hidden = false;
+            document.documentElement.classList.add('vpop-open');
+            if (el.play) { var p = el.play(); if (p && p.catch) p.catch(function () {}); }
+            close.focus();
+        });
+    });
+
     /* Pelayanan detail: putar video di dalam kotak, tombol bagikan, dan daftar pelayanan lain (panah di samping judul). */
     document.querySelectorAll('[data-ministry-player]').forEach(function (player) {
         var play = player.querySelector('[data-ministry-play]');

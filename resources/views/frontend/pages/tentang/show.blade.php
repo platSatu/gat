@@ -23,7 +23,15 @@
 
             <div class="history-text about-detail__text">{!! $section->isi !!}</div>
 
-            {{-- Tombol di bawah isi sengaja tidak ditampilkan: halaman ini sudah halaman detail. --}}
+            {{-- Video opsional (admin Tentang Kami → Video): tombol hanya tampil kalau ada video; diklik -> popup video. --}}
+            @php $video = $section->videoPutar(); @endphp
+            @if ($video)
+                <div class="history-foot">
+                    <button type="button" class="btn-pill about-video-btn" data-video-popup
+                        data-type="{{ $video['type'] }}" data-src="{{ $video['src'] }}"
+                        data-title="{{ $section->tr('name') }}" data-close="{{ __('Tutup') }}">{{ __('Tonton Selengkapnya') }}</button>
+                </div>
+            @endif
         </div>
 
     </section>

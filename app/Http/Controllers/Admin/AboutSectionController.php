@@ -14,7 +14,7 @@ use Illuminate\View\View;
 
 /**
  * CRUD blok "Tentang Kami" (tabel `about_sections`) + terjemahan English (`about_section_translations`).
- * Background baru disimpan di public/uploads/about/; yang dihapus otomatis hanya file di folder itu
+ * Background & video baru disimpan di public/uploads/about/; yang dihapus otomatis hanya file di folder itu
  * (gambar bawaan di public/images/about tidak disentuh).
  */
 class AboutSectionController extends Controller
@@ -77,6 +77,7 @@ class AboutSectionController extends Controller
     public function destroy(AboutSection $about): RedirectResponse
     {
         $this->hapusFileLokal($about->background);
+        $this->hapusFileLokal($about->video);
         $about->delete();
 
         return redirect()->route('admin.about.index')->with('success', 'Blok Tentang Kami berhasil dihapus.');
@@ -117,6 +118,9 @@ class AboutSectionController extends Controller
             'excerpt' => ['nullable', 'string', 'max:2000'],
             'description' => ['nullable', 'string'],
             'background' => [$section->exists ? 'nullable' : 'required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'video' => ['nullable', 'file', 'mimetypes:video/mp4,video/webm,video/quicktime', 'max:1048576'], // 1 GB (batas server: php.ini & nginx)
+            'video_url' => ['nullable', 'string', 'max:255'],
+            'hapus_video' => ['nullable', 'boolean'],
             'tint' => ['nullable', 'boolean'],
             'button_text' => ['nullable', 'string', 'max:255'],
             'link' => ['nullable', 'string', 'max:255'],
@@ -127,11 +131,15 @@ class AboutSectionController extends Controller
             'slug.not_in' => 'Slug ini sudah dipakai halaman lain (/tentang/sejarah, /tentang/dna-kami).',
         ], [
             'name' => 'Name', 'excerpt' => 'Teks singkat', 'background' => 'Background', 'sort_order' => 'Urutan',
+            'video' => 'File video', 'video_url' => 'Link video',
             'tr.*.name' => 'Name (terjemahan)',
         ]);
 
         $data['tint'] = $request->boolean('tint');
-        unset($data['tr'], $data['background']);
+        unset($data['tr'], $data['background'], $data['video'], $data['hapus_video']);
+        if (! $this->videoSiap()) {
+            unset($data['video_url']); // migration video belum dijalankan
+        }
 
         return $data;
     }
@@ -148,7 +156,29 @@ class AboutSectionController extends Controller
             $data['background'] = self::FOLDER.'/'.$nama;
         }
 
+        // Video opsional untuk popup "Tonton Selengkapnya".
+        if ($this->videoSiap()) {
+            if ($request->hasFile('video')) {
+                $file = $request->file('video');
+                $nama = Str::limit($data['slug'], 100, '').'-video-'.now()->format('YmdHis').'-'.Str::lower(Str::random(4))
+                    .'.'.strtolower($file->getClientOriginalExtension() ?: 'mp4');
+                $file->move(public_path(self::FOLDER), $nama);
+
+                $this->hapusFileLokal($section->video);
+                $data['video'] = self::FOLDER.'/'.$nama;
+            } elseif ($request->boolean('hapus_video')) {
+                $this->hapusFileLokal($section->video);
+                $data['video'] = null;
+            }
+        }
+
         return $data;
+    }
+
+    /** Kolom video sudah ada? (migration 2026_12_21_200000_add_video_to_about_sections) */
+    private function videoSiap(): bool
+    {
+        return Schema::hasColumn('about_sections', 'video') && Schema::hasColumn('about_sections', 'video_url');
     }
 
     /** Hapus file hanya kalau ada di public/uploads/about. */

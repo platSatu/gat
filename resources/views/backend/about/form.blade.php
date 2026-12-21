@@ -89,6 +89,38 @@
                     </div>
                 </div>
 
+                {{-- Video opsional: kalau diisi, halaman detail menampilkan tombol "Tonton Selengkapnya" yang membuka popup video. --}}
+                @php $videoSiap = \Illuminate\Support\Facades\Schema::hasColumn('about_sections', 'video'); @endphp
+                <h5 class="mt-2 mb-1">Video <small class="text-muted">(opsional)</small></h5>
+                <p class="text-muted small mb-3">Kalau diisi, di bawah isi halaman detail muncul tombol <strong>Tonton Selengkapnya</strong> yang membuka video dalam popup.
+                    Kosongkan keduanya = tombol tidak ditampilkan. File diutamakan daripada link.</p>
+                @unless ($videoSiap)
+                    <div class="alert alert-warning">Kolom video belum ada. Jalankan migration <code>2026_12_21_200000_add_video_to_about_sections.php</code> dulu.</div>
+                @endunless
+                <div class="row">
+                    <div class="col-md-6 form-group">
+                        <label for="video">File video</label>
+                        <input id="video" type="file" name="video" accept="video/mp4,video/webm,video/quicktime" @disabled(! $videoSiap)
+                            @class(['form-control', 'is-invalid' => $errors->has('video')])>
+                        @error('video')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        <small class="form-text text-muted">MP4, WEBM atau MOV, maks 1 GB.@unless ($baru) Kosongkan kalau tidak diganti.@endunless</small>
+                        @if ($section->video_file_url)
+                            <video src="{{ $section->video_file_url }}" controls preload="metadata" class="admin-photo mt-2"></video>
+                            <div class="custom-control custom-checkbox mt-2">
+                                <input type="checkbox" class="custom-control-input" id="hapus_video" name="hapus_video" value="1">
+                                <label class="custom-control-label" for="hapus_video">Hapus file video</label>
+                            </div>
+                        @endif
+                    </div>
+                    <div class="col-md-6 form-group">
+                        <label for="video_url">Link video</label>
+                        <input id="video_url" type="text" name="video_url" value="{{ old('video_url', $section->video_url) }}" maxlength="255" @disabled(! $videoSiap)
+                            @class(['form-control', 'is-invalid' => $errors->has('video_url')]) placeholder="mis. https://www.youtube.com/watch?v=...">
+                        @error('video_url')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        <small class="form-text text-muted">YouTube, Vimeo, atau link file .mp4. Dipakai kalau tidak ada file video.</small>
+                    </div>
+                </div>
+
                 <button type="submit" class="btn btn-primary">{{ $baru ? 'Simpan' : 'Update' }}</button>
                 <a href="{{ route('admin.about.index') }}" class="btn btn-light">Batal</a>
                 @if (! $baru && $section->status)

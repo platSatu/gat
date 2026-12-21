@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Model;
  * Teks di tabel ini = Bahasa Indonesia; versi Inggris di `about_section_translations` (pakai $blok->tr('name') dst.).
  * background = path di folder public (mis. images/about/x.jpg atau uploads/about/x.jpg).
  * tint = 1 -> gambar diwarnai biru oleh website; 0 -> gambar dipakai apa adanya (sudah biru dari desain).
+ * video / video_url (opsional) = video di popup tombol "Tonton Selengkapnya" halaman detail.
  */
 class AboutSection extends Model
 {
@@ -19,7 +20,7 @@ class AboutSection extends Model
     public const TERJEMAHAN = AboutSectionTranslation::class;
 
     protected $fillable = [
-        'name', 'slug', 'subtitle', 'excerpt', 'description', 'background',
+        'name', 'slug', 'subtitle', 'excerpt', 'description', 'background', 'video', 'video_url',
         'tint', 'button_text', 'link', 'sort_order', 'status',
     ];
 
@@ -52,6 +53,38 @@ class AboutSection extends Model
     public function getBackgroundUrlAttribute(): ?string
     {
         return Article::urlPublik($this->background);
+    }
+
+    /** File video yang diunggah lewat admin. */
+    public function getVideoFileUrlAttribute(): ?string
+    {
+        return Article::urlPublik($this->video);
+    }
+
+    /**
+     * Video untuk popup: ['type' => 'file'|'youtube'|'vimeo', 'src' => url] atau null (tombol tidak ditampilkan).
+     * File yang diunggah lebih diutamakan daripada link.
+     */
+    public function videoPutar(): ?array
+    {
+        if ($this->video_file_url) {
+            return ['type' => 'file', 'src' => $this->video_file_url];
+        }
+
+        $link = trim((string) $this->video_url);
+        if ($link === '') {
+            return null;
+        }
+
+        if (preg_match('~(?:youtube\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/|live/)|youtu\.be/)([\w-]{11})~i', $link, $m)) {
+            return ['type' => 'youtube', 'src' => 'https://www.youtube-nocookie.com/embed/'.$m[1].'?autoplay=1&rel=0&playsinline=1'];
+        }
+
+        if (preg_match('~vimeo\.com/(?:video/)?(\d+)~i', $link, $m)) {
+            return ['type' => 'vimeo', 'src' => 'https://player.vimeo.com/video/'.$m[1].'?autoplay=1'];
+        }
+
+        return ['type' => 'file', 'src' => Article::urlPublik($link)];
     }
 
     /** Tujuan tombol: kolom link kalau diisi, kalau tidak halaman detail /tentang/{slug}. */
