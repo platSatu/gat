@@ -2,6 +2,8 @@
 
 @section('title', __('Tentang Gatsu'))
 
+@include('frontend.pages.tentang._seamless')
+
 @section('content')
     {{--
         Isi tiap blok: judul, subjudul, teks, gambar, tombol (warna & gambar seperti Figma "Desktop - 2").
@@ -86,13 +88,13 @@
             @endphp
 
             @if ($loop->first)
-                <section @class(['about-hero', 'about-hero--tinted' => $block['tinted'] ?? false]) id="tentang-1">
+                <section @class(['about-hero', 'about-hero--tinted' => $block['tinted'] ?? false]) id="tentang-1" data-vt-url="{{ $block['url'] }}">
                     @if ($gambar)
-                        <img class="about-hero__img" src="{{ $gambar }}" alt="" data-about-parallax>
+                        <img class="about-hero__img" src="{{ $gambar }}" alt="" data-about-parallax data-vt="img">
                     @endif
                     <div class="about-hero__inner">
                         <p class="about-label">{{ $block['title'] }}</p>
-                        <h1 class="about-hero__title">{{ filled($block['subtitle'] ?? null) ? $block['subtitle'] : $block['title'] }}</h1>
+                        <h1 class="about-hero__title" data-vt="title">{{ filled($block['subtitle'] ?? null) ? $block['subtitle'] : $block['title'] }}</h1>
                         @if (filled($block['text'] ?? null))<p class="about-hero__text">{{ $block['text'] }}</p>@endif
                         <div class="about-hero__actions">
                             <a href="{{ $block['url'] }}" class="about-btn">{{ $block['button'] }}</a>
@@ -114,13 +116,13 @@
                 </section>
             @else
                 @php [$baris1, $baris2] = $duaBaris($block['title']); @endphp
-                <section @class(['about-row', 'about-row--flip' => $loop->iteration % 2 === 1, 'about-row--tinted' => $block['tinted'] ?? false]) id="tentang-{{ $loop->iteration }}">
+                <section @class(['about-row', 'about-row--flip' => $loop->iteration % 2 === 1, 'about-row--tinted' => $block['tinted'] ?? false]) id="tentang-{{ $loop->iteration }}" data-vt-url="{{ $block['url'] }}">
                     <div class="about-row__inner">
                         <p class="about-rail" aria-hidden="true">{{ $block['title'] }}</p>
 
                         <div class="about-row__text" data-about-reveal>
                             <span class="about-row__num">{{ $nomor }} <span>/ {{ $total }}</span></span>
-                            <h2 class="about-row__title">
+                            <h2 class="about-row__title" data-vt="title">
                                 <span>{{ $baris1 }}</span>
                                 @if ($baris2)<span class="about-row__indent">{{ $baris2 }}</span>@endif
                             </h2>
@@ -131,7 +133,7 @@
 
                         @if ($gambar)
                             <figure class="about-row__media" data-about-reveal>
-                                <img src="{{ $gambar }}" alt="" loading="lazy" data-about-parallax>
+                                <img src="{{ $gambar }}" alt="" loading="lazy" data-about-parallax data-vt="img">
                             </figure>
                         @endif
                     </div>
