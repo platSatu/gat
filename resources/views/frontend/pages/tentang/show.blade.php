@@ -23,13 +23,7 @@
 
             <div class="history-text about-detail__text">{!! $section->isi !!}</div>
 
-            <div class="history-foot">
-                @if (filled($section->link))
-                    <a href="{{ $section->url }}" class="btn-pill btn-sm text-ink fw-semibold">{{ $section->tombol() }}</a>
-                @else
-                    <a href="{{ route('about') }}" class="btn-pill btn-sm text-ink fw-semibold">{{ __('Kembali ke Tentang') }}</a>
-                @endif
-            </div>
+            {{-- Tombol di bawah isi sengaja tidak ditampilkan: halaman ini sudah halaman detail. --}}
         </div>
 
         {{-- Tentang lainnya: pindah ke blok lain juga mulus (gambar & judul meluncur). Hanya blok yang punya halaman detail. --}}
