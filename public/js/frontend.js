@@ -447,7 +447,7 @@
         var ease = function (t) { return t * t * (3 - 2 * t); }; // smoothstep: awal & akhir pelan
         document.documentElement.classList.add('has-about-stack');
 
-        var nilai = panels.map(function () { return { inn: 1, out: 0, txt: 1, siap: false }; });
+        var nilai = panels.map(function () { return { inn: 1, out: 0, txt: 1, par: 0, siap: false }; });
         var hitungTarget = function () {
             var vh = window.innerHeight;
             return panels.map(function (p, i) {
@@ -456,7 +456,9 @@
                 var inn = i === 0 ? 1 : ease(clampP((vh - r.top) / vh));
                 var out = ease(clampP((vh - r.bottom) / (vh * 0.65)));
                 var txt = (i === 0 ? 1 : ease(clampP((vh * 0.55 - r.top) / (vh * 0.45)))) * (1 - ease(clampP((vh * 0.9 - r.bottom) / (vh * 0.4))));
-                return { inn: inn, out: out, txt: clampP(txt) };
+                // Parallax: posisi panel sepanjang perjalanannya di layar (-1 = baru masuk dari bawah, 1 = sudah lewat ke atas).
+                var par = clampP((vh - r.top) / (r.height + vh)) * 2 - 1;
+                return { inn: inn, out: out, txt: clampP(txt), par: par };
             });
         };
         var stackFrame = 0;
@@ -465,7 +467,7 @@
             var target = hitungTarget(), masihJalan = false;
             panels.forEach(function (p, i) {
                 var n = nilai[i], t = target[i];
-                ['inn', 'out', 'txt'].forEach(function (k) {
+                ['inn', 'out', 'txt', 'par'].forEach(function (k) {
                     if (!n.siap) { n[k] = t[k]; return; } // pertama kali: langsung pas
                     n[k] += (t[k] - n[k]) * 0.16;          // kejar pelan-pelan
                     if (Math.abs(t[k] - n[k]) < 0.0015) { n[k] = t[k]; } else { masihJalan = true; }
@@ -475,6 +477,7 @@
                 p.style.setProperty('--out', n.out.toFixed(4));
                 p.style.setProperty('--vis', (n.inn * (1 - n.out)).toFixed(4));
                 p.style.setProperty('--txt', n.txt.toFixed(4));
+                p.style.setProperty('--par', n.par.toFixed(4));
             });
             if (masihJalan) stackFrame = requestAnimationFrame(runStack);
         };
