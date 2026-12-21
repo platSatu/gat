@@ -68,7 +68,7 @@
                         <input id="video" type="file" name="video" accept="video/mp4,video/webm,video/quicktime"
                             @class(['form-control', 'is-invalid' => $errors->has('video')])>
                         @error('video')<div class="invalid-feedback">{{ $message }}</div>@enderror
-                        <small class="form-text text-muted">MP4/WEBM/MOV, maks 100 MB. Bisa diunduh pengunjung lewat ikon unduh.</small>
+                        <small class="form-text text-muted">MP4/WEBM/MOV, maks 1 GB. Bisa diunduh pengunjung lewat ikon unduh. Video besar lebih ringan diputar lewat link YouTube di bawah.</small>
                         @if ($item->video_file_url)
                             <video src="{{ $item->video_file_url }}" class="admin-photo mt-2" controls preload="metadata"></video>
                             <div class="custom-control custom-checkbox mt-1">

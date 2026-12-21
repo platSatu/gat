@@ -118,7 +118,7 @@ class MinistryController extends Controller
             'description' => ['nullable', 'string'],
             'image' => [$item->exists ? 'nullable' : 'required', ...array_slice($gambar, 1)],
             'background' => $gambar,
-            'video' => ['nullable', 'file', 'mimetypes:video/mp4,video/webm,video/quicktime', 'max:102400'],
+            'video' => ['nullable', 'file', 'mimetypes:video/mp4,video/webm,video/quicktime', 'max:1048576'], // 1 GB (batas server: lihat php.ini & nginx)
             'video_url' => ['nullable', 'string', 'max:255'],
             'button_text' => ['nullable', 'string', 'max:255'],
             'link' => ['nullable', 'string', 'max:255'],
