@@ -29,6 +29,7 @@ return [
         ['label' => 'Events', 'icon' => 'mdi-calendar-clock', 'route' => 'admin.events.index', 'active' => 'admin.events.*', 'menu' => 'Page-Events'],
         ['label' => 'Tentang Kami', 'icon' => 'mdi-information-outline', 'route' => 'admin.about.index', 'active' => 'admin.about.*', 'menu' => 'Page-Tentang-Kami'],
         ['label' => 'Pelayanan', 'icon' => 'mdi-heart', 'route' => 'admin.ministries.index', 'active' => 'admin.ministries.*', 'menu' => 'Page-Pelayanan'],
+        ['label' => 'Memberi', 'icon' => 'mdi-gift', 'route' => 'admin.giving.index', 'active' => 'admin.giving.*', 'menu' => 'Page-Memberi'],
         ['label' => 'Mitra', 'icon' => 'mdi-account-multiple', 'route' => 'admin.partners.index', 'active' => 'admin.partners.*', 'menu' => 'Page-Mitra'],
     ],
 

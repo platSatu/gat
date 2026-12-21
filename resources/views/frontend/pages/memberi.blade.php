@@ -1,33 +1,34 @@
 @extends('layouts.frontend')
 
-@section('title', __('Memberi'))
+@php $memberi = \App\Support\Situs::memberi(); @endphp
+
+@section('title', $memberi['judul'])
 @section('body_class', 'page-giving page-fit')
 
 @section('content')
-    {{-- Figma "Giving" (Indonesia). Versi Inggris: route('giving.en'). --}}
-    {{-- Pas satu layar termasuk footer (body.page-fit), ukuran proporsional (.fit-page). --}}
+    {{-- Figma "Giving": halaman Memberi, ikut bahasa pengunjung (versi Inggris lengkap: /give).
+         Judul, ayat, kalimat penutup, keterangan rekening, logo & nama bank diatur di admin GBI Gatsu → Memberi (Situs::memberi()).
+         Pas satu layar termasuk footer (body.page-fit), ukuran proporsional (.fit-page). --}}
     <section class="fit-page contact-page giving-page">
         <div class="contact-grid">
             <div>
-                <h1>{{ __('Memberi') }}</h1>
-                <p class="verse">Hendaklah masing-masing memberikan menurut kerelaan hatinya, jangan dengan sedih hati atau karena paksaan, sebab Allah mengasihi orang yang memberi dengan sukacita.<br>2 Kor 9:7</p>
-                <p class="verse">Terima kasih telah memberi dengan sukacita kepada Tuhan!</p>
+                <h1>{{ $memberi['judul'] }}</h1>
+                <p class="verse">{!! nl2br(e($memberi['ayat'])) !!}</p>
+                @if (filled($memberi['penutup']))<p class="verse">{!! nl2br(e($memberi['penutup'])) !!}</p>@endif
             </div>
 
-            {{-- Rekening: BCA (desktop & mobile Figma) dan Permata (hanya di frame mobile Figma). --}}
-            <div class="give-cards">
-                <div class="card-cream give-card">
-                    <span class="bank-name">BCA</span>
-                    <span>BCA cabang Menara Ancol</span>
-                    <span>Ac. 6350070778</span>
-                    <span>A/n GBI JL GATOT SUBROTO</span>
-                </div>
-                <div class="card-cream give-card">
-                    <span class="bank-pill">PERMATA</span>
-                    <span>Bank Permata cabang Kelapa Gading</span>
-                    <span>Ac. 0701129504</span>
-                    <span>A/n GBI JL GATOT SUBROTO</span>
-                </div>
+            @php $rekeningPanjang = count($memberi['rekening']) > 4; @endphp
+            <div @class(['card-cream', 'give-card', 'give-card--detail' => $rekeningPanjang])>
+                @if ($memberi['logo'])
+                    <img class="give-logo" src="{{ $memberi['logo'] }}" alt="{{ $memberi['bank'] }}">
+                @elseif ($rekeningPanjang)
+                    <span class="bank-pill">{{ $memberi['bank'] }}</span>
+                @else
+                    <span class="bank-name">{{ $memberi['bank'] }}</span>
+                @endif
+                @foreach ($memberi['rekening'] as $baris)
+                    <span>{{ $baris }}</span>
+                @endforeach
             </div>
         </div>
     </section>

@@ -1452,6 +1452,8 @@ body.page-fit > .site-footer { flex: none; }
 .giving-page .give-cards { gap: calc(var(--u) * 1); }
 .giving-page .give-card { gap: calc(var(--u) * .25); padding: calc(var(--u) * 2.25); border-radius: calc(var(--u) * 1.5); font-size: calc(var(--u) * 1.25); }
 .giving-page .bank-name { margin-bottom: calc(var(--u) * .75); font-size: calc(var(--u) * 5.25); line-height: 1; }
+.giving-page .give-logo { display: block; width: auto; max-width: 100%; height: calc(var(--u) * 5.625); margin: 0 auto calc(var(--u) * 1.5); object-fit: contain; } /* logo bank dari admin (Figma 288x90) */
+.giving-page .give-card--detail .give-logo { height: calc(var(--u) * 3); margin-bottom: calc(var(--u) * 1); }
 .giving-page .bank-pill { margin-bottom: calc(var(--u) * 1); padding: calc(var(--u) * .375) calc(var(--u) * 2.125); font-size: calc(var(--u) * 1.875); }
 .giving-page .give-card--detail { min-height: 0; padding: calc(var(--u) * 1.75) calc(var(--u) * 2); font-size: calc(var(--u) * .875); line-height: 1.75; }
 @media (max-width: 991px) and (orientation: portrait) {
@@ -1462,6 +1464,7 @@ body.page-fit > .site-footer { flex: none; }
     .giving-page .give-cards { gap: calc(var(--u) * .75); }
     .giving-page .give-card { padding: calc(var(--u) * 1.125); border-radius: calc(var(--u) * 1.25); font-size: calc(var(--u) * .875); }
     .giving-page .bank-name { margin-bottom: calc(var(--u) * .375); font-size: calc(var(--u) * 3); }
+    .giving-page .give-logo { height: calc(var(--u) * 3.5); margin-bottom: calc(var(--u) * .75); }
     .giving-page .bank-pill { margin-bottom: calc(var(--u) * .5); padding: calc(var(--u) * .25) calc(var(--u) * 1.5); font-size: calc(var(--u) * 1.25); }
     .giving-page .give-card--detail { padding: calc(var(--u) * 1.125); font-size: calc(var(--u) * .6875); line-height: 1.5; }
 }

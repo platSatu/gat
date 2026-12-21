@@ -169,6 +169,49 @@ class Situs
         return $hasil;
     }
 
+    /** Teks bawaan halaman Memberi per bahasa (dipakai selama isian admin kosong). */
+    public const MEMBERI_BAWAAN = [
+        'id' => [
+            'judul' => 'Memberi',
+            'ayat' => "Hendaklah masing-masing memberikan menurut kerelaan hatinya, jangan dengan sedih hati atau karena paksaan, sebab Allah mengasihi orang yang memberi dengan sukacita.\n2 Kor 9:7",
+            'penutup' => 'Terima kasih telah memberi dengan sukacita kepada Tuhan!',
+            'rekening' => "BCA cabang Menara Ancol\nAc. 6350070778\nA/n GBI JL GATOT SUBROTO",
+        ],
+        'en' => [
+            'judul' => 'GIVE',
+            'ayat' => "Each of you should give what you have decided in your heart to give, not reluctantly or under compulsion, for God loves a cheerful giver.\n2 Corinthians 9:7 NIV",
+            'penutup' => 'Thank you for giving cheerfully unto the Lord!',
+            'rekening' => "Beneficiary Name GBI JL GATOT SUBROTO\nBeneficiary Account Number 6350070778\nBeneficiary Bank PT Bank Central Asia Tbk (BCA)\nSWIFT/BIC Code CENAIDJA\nBank Country Indonesia\nBranch BCA KCP Menara Ancol\nBranch Address Jl. Pasir Putih Raya, North Jakarta 14430\nPurpose of Transfer Church Offering / Donation\nBeneficiary Address Sentul City, Jl. Akses Convention Center No.1, Cipambuan, Kec. Babakan Madang, Kabupaten Bogor, Jawa Barat 16810\nBeneficiary Email otp@hmministry.com",
+        ],
+    ];
+
+    /** Teks bawaan satu bagian halaman Memberi untuk satu bahasa (bahasa tanpa bawaan -> versi Inggris, lalu Indonesia). */
+    public static function memberiBawaan(string $bagian, string $kode): string
+    {
+        return self::MEMBERI_BAWAAN[$kode][$bagian] ?? self::MEMBERI_BAWAAN['en'][$bagian] ?? self::MEMBERI_BAWAAN['id'][$bagian];
+    }
+
+    /**
+     * Halaman Memberi / Give (diatur di admin GBI Gatsu → Memberi, tabel `pengaturan`, kunci memberi_{bagian}_{kode}).
+     * Teks per bahasa: isian bahasa itu, kalau kosong -> teks bawaan bahasa itu. Logo & nama bank sama untuk semua bahasa.
+     *
+     * @return array{judul: string, ayat: string, penutup: string, rekening: string[], logo: ?string, bank: string}
+     */
+    public static function memberi(?string $kode = null): array
+    {
+        $kode ??= app()->getLocale();
+        $hasil = [];
+        foreach (['judul', 'ayat', 'penutup', 'rekening'] as $bagian) {
+            $hasil[$bagian] = Pengaturan::ambil('memberi_'.$bagian.'_'.$kode) ?: self::memberiBawaan($bagian, $kode);
+        }
+        $hasil['rekening'] = array_values(array_filter(array_map('trim', preg_split('/\R/u', $hasil['rekening']))));
+        $logo = Pengaturan::ambil('memberi_logo');
+        $hasil['logo'] = $logo ? asset($logo) : null;
+        $hasil['bank'] = Pengaturan::ambil('memberi_bank') ?: 'BCA';
+
+        return $hasil;
+    }
+
     public static function ambil(string $kunci): ?string
     {
         return Pengaturan::ambil($kunci);

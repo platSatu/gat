@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\AboutSectionController as AdminAboutSectionContro
 use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\CallingController as AdminCallingController;
+use App\Http\Controllers\Admin\GivingController as AdminGivingController;
 use App\Http\Controllers\Admin\HeroController as AdminHeroController;
 use App\Http\Controllers\Admin\EventController as AdminEventController;
 use App\Http\Controllers\Admin\HighlightController as AdminHighlightController;
@@ -121,6 +122,9 @@ Route::prefix('dashboard/admin')->name('admin.')->middleware(['auth', 'akses.men
     // Panggilan Kami: teks bagian Panggilan Kami di beranda (per bahasa), disimpan di tabel pengaturan.
     Route::get('calling', [AdminCallingController::class, 'index'])->name('calling.index');
     Route::post('calling', [AdminCallingController::class, 'update'])->name('calling.update');
+    // Memberi: teks (per bahasa), keterangan rekening, logo & nama bank di halaman /memberi dan /give.
+    Route::get('giving', [AdminGivingController::class, 'index'])->name('giving.index');
+    Route::post('giving', [AdminGivingController::class, 'update'])->name('giving.update');
     // Pelayanan: halaman /pelayanan & /pelayanan/{slug} (ID di URL admin), plus tombol naik/turun urutan.
     Route::post('ministries/{ministry:id}/move/{arah}', [AdminMinistryController::class, 'move'])->whereIn('arah', ['up', 'down'])->name('ministries.move');
     Route::resource('ministries', AdminMinistryController::class)->except('show')->scoped(['ministry' => 'id']);
