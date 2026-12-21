@@ -436,28 +436,47 @@
     });
 
     /* Tentang panel (Figma "Desktop - 2" + efek seamless seperti Brume): foto tertahan di layar sementara digulir,
-       muncul dari hitam saat panel masuk dan memudar ke hitam saat panel keluar. Teks muncul setelah fotonya terlihat. */
+       muncul dari hitam saat panel masuk dan memudar ke hitam saat panel keluar. Teks muncul setelah fotonya terlihat.
+       Supaya mulus (tidak patah-patah mengikuti lompatan roda mouse):
+       1. nilai efek (--in, --out, --vis, --txt) mengejar target pelan-pelan tiap frame (lerp), bukan langsung melompat;
+       2. di desktop dengan mouse, scroll di halaman ini dibuat halus berinersia (roda meluncur lalu melambat). */
     var aboutStack = document.querySelector('[data-about-stack]');
     if (aboutStack && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         var panels = Array.prototype.slice.call(aboutStack.querySelectorAll('[data-about-panel]'));
         var clampP = function (v) { return v < 0 ? 0 : (v > 1 ? 1 : v); };
         var ease = function (t) { return t * t * (3 - 2 * t); }; // smoothstep: awal & akhir pelan
         document.documentElement.classList.add('has-about-stack');
-        var stackFrame = 0;
-        var runStack = function () {
-            stackFrame = 0;
+
+        var nilai = panels.map(function () { return { inn: 1, out: 0, txt: 1, siap: false }; });
+        var hitungTarget = function () {
             var vh = window.innerHeight;
-            panels.forEach(function (p, i) {
+            return panels.map(function (p, i) {
                 var r = p.getBoundingClientRect();
                 // Masuk: atas panel dari bawah layar ke atas layar. Keluar: bawah panel dari bawah layar ke 35% layar.
                 var inn = i === 0 ? 1 : ease(clampP((vh - r.top) / vh));
                 var out = ease(clampP((vh - r.bottom) / (vh * 0.65)));
                 var txt = (i === 0 ? 1 : ease(clampP((vh * 0.55 - r.top) / (vh * 0.45)))) * (1 - ease(clampP((vh * 0.9 - r.bottom) / (vh * 0.4))));
-                p.style.setProperty('--in', inn.toFixed(3));
-                p.style.setProperty('--out', out.toFixed(3));
-                p.style.setProperty('--vis', (inn * (1 - out)).toFixed(3));
-                p.style.setProperty('--txt', clampP(txt).toFixed(3));
+                return { inn: inn, out: out, txt: clampP(txt) };
             });
+        };
+        var stackFrame = 0;
+        var runStack = function () {
+            stackFrame = 0;
+            var target = hitungTarget(), masihJalan = false;
+            panels.forEach(function (p, i) {
+                var n = nilai[i], t = target[i];
+                ['inn', 'out', 'txt'].forEach(function (k) {
+                    if (!n.siap) { n[k] = t[k]; return; } // pertama kali: langsung pas
+                    n[k] += (t[k] - n[k]) * 0.16;          // kejar pelan-pelan
+                    if (Math.abs(t[k] - n[k]) < 0.0015) { n[k] = t[k]; } else { masihJalan = true; }
+                });
+                n.siap = true;
+                p.style.setProperty('--in', n.inn.toFixed(4));
+                p.style.setProperty('--out', n.out.toFixed(4));
+                p.style.setProperty('--vis', (n.inn * (1 - n.out)).toFixed(4));
+                p.style.setProperty('--txt', n.txt.toFixed(4));
+            });
+            if (masihJalan) stackFrame = requestAnimationFrame(runStack);
         };
         var onStack = function () { if (!stackFrame) stackFrame = requestAnimationFrame(runStack); };
         // Isi panel lebih tinggi dari layar (HP, teks panjang) -> tertahan setelah bagian bawahnya terlihat, tidak terpotong.
@@ -472,6 +491,29 @@
         window.addEventListener('scroll', onStack, { passive: true });
         window.addEventListener('resize', function () { setStickyTop(); onStack(); });
         window.addEventListener('load', function () { setStickyTop(); onStack(); });
+
+        // Scroll halus berinersia (desktop + mouse). Tidak aktif di HP/tablet sentuh; keyboard & scrollbar tetap normal.
+        if (window.matchMedia('(pointer: fine)').matches) {
+            var akar = document.documentElement;
+            var tujuan = window.scrollY, posisi = window.scrollY, meluncur = false;
+            var maksScroll = function () { return akar.scrollHeight - window.innerHeight; };
+            var langkah = function () {
+                posisi += (tujuan - posisi) * 0.085;
+                if (Math.abs(tujuan - posisi) < 0.5) posisi = tujuan;
+                window.scrollTo(0, posisi);
+                if (posisi !== tujuan) { requestAnimationFrame(langkah); } else { meluncur = false; akar.style.scrollBehavior = ''; }
+            };
+            window.addEventListener('wheel', function (e) {
+                if (e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+                if (document.body.classList.contains('is-locked') || (e.target.closest && e.target.closest('.site-menu, [data-native-scroll]'))) return;
+                e.preventDefault();
+                var d = e.deltaY * (e.deltaMode === 1 ? 16 : (e.deltaMode === 2 ? window.innerHeight : 1));
+                if (!meluncur) { posisi = window.scrollY; tujuan = posisi; }
+                tujuan = Math.max(0, Math.min(maksScroll(), tujuan + d));
+                if (!meluncur) { meluncur = true; akar.style.scrollBehavior = 'auto'; requestAnimationFrame(langkah); }
+            }, { passive: false });
+            window.addEventListener('scroll', function () { if (!meluncur) { tujuan = posisi = window.scrollY; } }, { passive: true });
+        }
     }
 
     /* Tentang: teks & foto muncul halus saat digulir, foto bergeser pelan (parallax). Tanpa library. */

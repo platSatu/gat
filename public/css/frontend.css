@@ -828,7 +828,8 @@ body.is-locked { overflow: hidden; }
 .has-about-stack .about-panel__sticky { position: sticky; top: var(--sticky-top, 0px); height: 100vh; height: 100svh; min-height: 0; }
 .has-about-stack .about-panel__media { opacity: var(--vis, 1); }
 .has-about-stack .about-panel__bg { scale: calc(1.1 - var(--in, 1) * .1); translate: 0 calc(var(--out, 0) * -4%); will-change: transform, opacity; }
-.has-about-stack .about-panel__content { opacity: var(--txt, 1); translate: 0 calc((1 - var(--txt, 1)) * 2.5rem); }
+.has-about-stack .about-panel__content { opacity: var(--txt, 1); translate: 0 calc((1 - var(--txt, 1)) * 2.5rem); will-change: transform, opacity; }
+.has-about-stack .about-panel__media { will-change: opacity; }
 .has-about-stack .about-panel__count { opacity: var(--txt, 1); }
 
 @media (max-width: 767px) {
