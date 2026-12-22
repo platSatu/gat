@@ -1720,7 +1720,7 @@ html.vpop-open, html.vpop-open body { overflow: hidden; }
 
     /* Pelayanan (HP): kotak biru tetap ada di bawah layar, ukuran proporsional dengan layar kecil */
     .ministry-hero { padding: 6rem 1rem 1rem; }
-    .ministry-hero h1 { font-size: clamp(2rem, 10vw, 2.75rem); line-height: 1.1; }
+    .ministry-hero h1 { font-size: clamp(1.25rem, 6.2vw, 1.75rem); line-height: 1.2; text-transform: uppercase; white-space: nowrap; } /* Figma mobile: satu baris, huruf besar */
     .ministry-hero h1 { margin-block: auto 0; padding-block: 0 0.875rem; } /* HP: judul tepat di atas kotak biru (Figma mobile) */
     .ministry-hero__card { padding: 1.125rem 1.125rem 1.25rem; border-radius: 1rem; font-size: 0.875rem; line-height: 1.55; }
     .ministry-hero__card p { text-align: justify; hyphens: auto; }
