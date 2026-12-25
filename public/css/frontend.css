@@ -1332,7 +1332,9 @@ html.vt-in .about-detail .history-foot, html.vt-in .about-detail__others, html.v
 .teach-popular__slide { display: block; color: var(--ink); text-decoration: none; }
 .teach-popular__slide[hidden] { display: none; }
 .teach-popular__slide.is-active { animation: fade-in .4s ease; }
-.teach-popular__slide img { display: block; width: 100%; height: clamp(10rem, 20vw, 18.125rem); object-fit: cover; }
+.teach-popular__media { position: relative; overflow: hidden; height: clamp(12rem, 26vw, 23rem); padding-bottom: 1.5rem; background: var(--slate); } /* +1.5rem: area yang tertutup kotak krem */
+.teach-popular__media::before { content: ''; position: absolute; inset: -1.5rem; background: var(--bg) center / cover no-repeat; filter: blur(1.5rem) brightness(.85); transform: scale(1.1); }
+.teach-popular__slide .teach-popular__media img { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; }
 .teach-popular__body { position: relative; margin-top: -1.5rem; min-height: clamp(12.5rem, 20vw, 17.8125rem); padding: clamp(1.375rem, 2.6vw, 2.25rem) clamp(1.375rem, 3vw, 2.75rem); border-radius: 1.875rem; background: var(--cream); }
 .teach-popular__cat { display: inline-block; margin-bottom: 0.625rem; padding: 0.1875rem 0.75rem; border-radius: 62.4375rem; background: var(--slate); color: var(--white); font-size: 0.75rem; font-weight: 600; }
 .teach-popular__body h3 { margin-bottom: 0.625rem; font-size: clamp(1.125rem, 1.8vw, 1.625rem); font-weight: 700; line-height: 1.2; }

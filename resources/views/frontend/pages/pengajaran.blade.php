@@ -57,7 +57,11 @@
                     @endif
                     @foreach ($terpopuler as $item)
                         <a href="{{ route('articles.show', $item) }}" class="teach-popular__slide @if ($loop->first) is-active @endif" data-dot-slide @unless ($loop->first) hidden @endunless>
-                            <img src="{{ $item->image_url ?? asset('images/pages/sejarah.jpg') }}" alt="" @unless ($loop->first) loading="lazy" @endunless>
+                            @php $gbr = $item->image_url ?? asset('images/pages/sejarah.jpg'); @endphp
+                            {{-- Gambar tampil utuh (tidak terpotong); sisi kosong diisi versi buram dari gambar yang sama. --}}
+                            <div class="teach-popular__media" style="--bg: url('{{ $gbr }}')">
+                                <img src="{{ $gbr }}" alt="" @unless ($loop->first) loading="lazy" @endunless>
+                            </div>
                             <div class="teach-popular__body">
                                 @if ($item->category)<span class="teach-popular__cat">{{ $item->category->name }}</span>@endif
                                 <h3>{{ $item->tr('title') }}</h3>
