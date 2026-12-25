@@ -17,7 +17,7 @@
             <h1>{{ __('Pelayanan GBI Gatsu') }}</h1>
             <div class="ministry-hero__card">
                 <p>{{ __('Melalui berbagai pelayanan, GBI Jl. Jend. Gatot Subroto hadir untuk melayani, membangun kehidupan, dan menghadirkan kasih Tuhan bagi jemaat serta masyarakat. Temukan pelayanan kami dan lihat bagaimana Anda dapat terhubung, terlibat, atau memperoleh dukungan yang dibutuhkan.') }}</p>
-                <a href="#daftar-pelayanan" class="btn-pill btn-sm">{{ __('Lihat selengkapnya') }}</a>
+                <a href="#daftar-pelayanan" class="btn-pill btn-sm">{{ __('Jelajahi Pelayanan Kami') }}</a>
             </div>
         </div>
     </section>
