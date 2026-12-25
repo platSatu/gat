@@ -38,7 +38,7 @@ class HighlightController extends Controller
 
         return view('frontend.pages.kegiatan.index', [
             'mendatang' => Schema::hasTable('upcoming_events') ? Event::aktif()->mendatang()->denganTerjemahan()->first() : null,
-            'highlight' => Highlight::tampil()->denganTerjemahan()->terbaru()->first(self::KOLOM_KARTU),
+            'highlight' => Highlight::tampil()->denganTerjemahan()->terbaru()->first([...self::KOLOM_KARTU, 'video']), // + video untuk popup putar
             'tampilNews' => $tampilNews,
             'kategoriNews' => $kategoriNews,
             'gatsuNews' => $kategoriNews
