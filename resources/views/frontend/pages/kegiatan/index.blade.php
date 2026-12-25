@@ -48,6 +48,9 @@
             'image' => 'images/pages/kegiatan-2.jpg',
             // Langsung ke galeri foto. Halaman detail tetap ada; untuk kembali: route('highlights.show', $highlight)
             'url' => route('highlights.photos', $highlight),
+            // Tombol putar -> popup video highlight; tanpa video = tanpa tombol putar.
+            'video' => $highlight->video_url ? ['type' => 'file', 'src' => $highlight->video_url] : null,
+            'play' => $highlight->video_url ? null : false,
         ] : null;
 
         $kategoriNews ??= null;

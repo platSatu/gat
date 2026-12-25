@@ -1,7 +1,7 @@
 {{--
     Satu kartu kegiatan: gambar, label, tombol putar, judul, tanggal, teks, tombol.
     $event: tag, (button = kosong -> tanpa tombol), (title), (date), (text), image_url (URL penuh) atau image (path di public, boleh null),
-            (url), (play = link tombol putar; false = tanpa tombol putar), (class = kelas tambahan).
+            (url), (video = ['type','src'] -> tombol putar membuka popup video), (play = link tombol putar; false = tanpa tombol putar), (class = kelas tambahan).
 --}}
 @php
     $gambar = $event['image_url'] ?? (! empty($event['image']) ? asset($event['image']) : null);
@@ -11,7 +11,12 @@
         <img src="{{ $gambar }}" alt="{{ $event['title'] ?? '' }}" loading="lazy">
     @endif
     <span class="tag-pill">{{ $event['tag'] }}</span>
-    @if (($event['play'] ?? null) !== false)
+    @if (! empty($event['video']))
+        {{-- Video diputar di popup (frontend.js "Popup video"). --}}
+        <button type="button" class="play-btn" aria-label="{{ __('Putar video') }}" data-video-popup
+            data-type="{{ $event['video']['type'] }}" data-src="{{ $event['video']['src'] }}"
+            data-title="{{ $event['title'] ?? '' }}" data-close="{{ __('Tutup') }}">@include('frontend.partials.icon', ['name' => 'play'])</button>
+    @elseif (($event['play'] ?? null) !== false)
         <a href="{{ $event['play'] ?? $event['url'] ?? '#' }}" class="play-btn" aria-label="{{ __('Putar video') }}">@include('frontend.partials.icon', ['name' => 'play'])</a>
     @endif
     <div class="event-tile__body">
