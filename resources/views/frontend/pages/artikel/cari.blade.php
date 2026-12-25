@@ -20,30 +20,32 @@
             @include('frontend.pages.artikel._search', ['withCategories' => false])
 
             <div class="card-cream search-empty">
-                @if ($kosong)
-                    <div class="search-empty__head">
-                        <img src="{{ asset('images/pages/cari-kosong.png') }}" alt="" width="180" height="130">
-                        <div>
+                {{-- Susunan Figma selalu dipakai: ikon + pesan, saran, topik relevan, lalu daftar artikel. --}}
+                <div class="search-empty__head">
+                    <img src="{{ asset('images/pages/cari-kosong.png') }}" alt="" width="180" height="130">
+                    <div>
+                        @if ($kosong)
                             <h2>{{ __('Kami belum menemukan artikel mengenai') }} “{{ $q }}”</h2>
                             <p>{{ __('Coba gunakan kata yang lebih umum atau jelajahi topik berikut') }}</p>
-                        </div>
+                        @else
+                            <h2>{{ __('Hasil pencarian') }} “{{ $q }}”</h2>
+                            <p>{{ __('Berikut artikel terkait, atau jelajahi topik berikut') }}</p>
+                        @endif
                     </div>
+                </div>
 
-                    @if ($saran)
-                        <h3>{{ __('Mungkin yang anda maksud:') }}</h3>
-                        <div class="chips">@foreach ($saran as $kata)<a href="{{ route('articles.search', ['q' => $kata]) }}">{{ $kata }}</a>@endforeach</div>
-                    @endif
-
-                    @if ($topik->isNotEmpty())
-                        <h3>{{ __('Topik Relevan') }}</h3>
-                        <div class="chips">@foreach ($topik as $kat)<a href="{{ route('articles.category', $kat) }}">{{ $kat->nama }}</a>@endforeach</div>
-                    @endif
-
-                    <h3>{{ __('Artikel Terpopuler') }}</h3>
-                @else
-                    <h3 class="search-empty__first">{{ __('Hasil pencarian') }} “{{ $q }}”</h3>
-                    <small>{{ __('Ditemukan :count artikel terkait', ['count' => $hasil->total()]) }}</small>
+                @if ($saran)
+                    <h3>{{ __('Mungkin yang anda maksud:') }}</h3>
+                    <div class="chips">@foreach ($saran as $kata)<a href="{{ route('articles.search', ['q' => $kata]) }}">{{ $kata }}</a>@endforeach</div>
                 @endif
+
+                @if ($topik->isNotEmpty())
+                    <h3>{{ __('Topik Relevan') }}</h3>
+                    <div class="chips">@foreach ($topik as $kat)<a href="{{ route('articles.category', $kat) }}">{{ $kat->nama }}</a>@endforeach</div>
+                @endif
+
+                <h3>{{ __('Artikel Terpopuler') }}</h3>
+                @unless ($kosong)<small>{{ __('Ditemukan :count artikel terkait', ['count' => $hasil->total()]) }}</small>@endunless
 
                 <div class="results">
                 @foreach ($daftar as $item)

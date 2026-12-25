@@ -69,20 +69,27 @@ class ArticleController extends Controller
         }
 
         $like = '%'.addcslashes($q, '\\%_').'%';
-        $hasil = Article::terbit()->denganTerjemahan()->with('category:id,name')
-            ->where(fn ($w) => $w->where('title', 'like', $like)->orWhere('description', 'like', $like))
-            ->terbaru()
+        $cocok = fn () => Article::terbit()->where(fn ($w) => $w->where('title', 'like', $like)->orWhere('description', 'like', $like));
+
+        // Hasil diurutkan dari yang paling banyak dibaca (bagian "Artikel Terpopuler" di Figma).
+        $hasil = $cocok()->denganTerjemahan()->with('category:id,name')->terpopuler()
             ->paginate(self::PER_HALAMAN, self::KOLOM_KARTU)->withQueryString();
 
-        $data = ['q' => $q, 'hasil' => $hasil];
+        // Topik relevan: kategori yang paling banyak muncul di hasil; tidak ada hasil -> kategori dengan artikel terbanyak.
+        $kategori = Category::untukArtikel();
+        $idTopik = $hasil->total() > 0
+            ? $cocok()->whereNotNull('category_id')->selectRaw('category_id, COUNT(*) AS n')->groupBy('category_id')->orderByDesc('n')->limit(3)->pluck('category_id')->all()
+            : $kategori->sortByDesc('artikel_count')->take(3)->pluck('id')->all();
 
-        if ($hasil->total() === 0) {
-            $data['saran'] = $this->saranKata($q);
-            $data['topik'] = Category::untukArtikel()->sortByDesc('artikel_count')->take(3)->values();
-            $data['terpopuler'] = Article::terbit()->denganTerjemahan()->terpopuler()->with('category:id,name')->limit(2)->get(self::KOLOM_KARTU);
-        }
-
-        return view('frontend.pages.artikel.cari', $data);
+        return view('frontend.pages.artikel.cari', [
+            'q' => $q,
+            'hasil' => $hasil,
+            'saran' => $this->saranKata($q),
+            'topik' => collect($idTopik)->map(fn ($id) => $kategori->firstWhere('id', $id))->filter()->values(),
+            'terpopuler' => $hasil->total() === 0
+                ? Article::terbit()->denganTerjemahan()->terpopuler()->with('category:id,name')->limit(2)->get(self::KOLOM_KARTU)
+                : collect(),
+        ]);
     }
 
     /** "Mungkin yang anda maksud": kata di judul artikel yang ejaannya mirip kata yang dicari (salah ketik 1-2 huruf). */
