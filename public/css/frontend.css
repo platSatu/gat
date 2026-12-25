@@ -979,7 +979,10 @@ html.vt-in .about-detail .history-foot, html.vt-in .about-detail__others, html.v
     body.dna-fit > .site-footer { flex: none; }
     .page--dna { flex: 1 1 auto; height: auto; min-height: 0; display: flex; flex-direction: column; padding-top: clamp(5.5rem, 7.5vw, 6.75rem); padding-bottom: clamp(1rem, 2.2vh, 1.75rem); }
     .page--dna .dna-grid { flex: 1; min-height: 0; width: 100%; align-items: stretch; }
-    .page--dna .dna-card { aspect-ratio: auto; max-width: none; height: 100%; }
+    .page--dna .dna-card { aspect-ratio: auto; max-width: none; height: 100%; container-type: size; }
+    /* Isi kartu rata atas; ukuran huruf mengikuti ukuran kartu supaya teks mengisi kartu (cq = ukuran kartu) */
+    .page--dna .dna-card__back { align-content: start; padding: clamp(1.5rem, 6cqw, 4rem) clamp(1.5rem, 7cqw, 4.5rem); font-size: clamp(0.875rem, min(2.6cqw, 3.3cqh), 1.625rem); line-height: 1.5; gap: 0.9em; }
+    .page--dna .dna-card__title { font-size: clamp(1.375rem, min(4.4cqw, 5.6cqh), 3rem); margin-bottom: 0.3em; }
 }
 @media (max-width: 767px) {
     .page--dna .dna-card { aspect-ratio: auto; max-width: none; height: calc(100svh - 9rem); min-height: 22rem; }
