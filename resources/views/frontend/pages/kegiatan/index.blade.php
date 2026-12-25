@@ -31,9 +31,9 @@
         $kosong = [
             'tag' => __('Kegiatan Mendatang'),
             'title' => __('Nantikan kegiatan berikutnya!'),
-            'text' => __('Saat ini belum ada kegiatan mendatang yang diumumkan, sambil menunggu, lihat kembali'),
-            'button' => __('Lihat Selengkapnya'),
-            'url' => $highlight ? route('highlights.show', $highlight) : route('home'),
+            'text' => __('Saat ini belum ada kegiatan mendatang yang diumumkan.'),
+            'button' => null, // belum ada acara -> tanpa tombol
+            'url' => null,
             'image' => file_exists(public_path('images/pages/kegiatan-kosong.jpg')) ? 'images/pages/kegiatan-kosong.jpg' : null,
             'play' => false,
             'class' => 'event-tile--empty',
