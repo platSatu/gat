@@ -7,7 +7,7 @@
     <section class="page page--slate">
         <div class="container">
             <div class="page-narrow">
-                @include('frontend.pages.artikel._search')
+                @include('frontend.pages.artikel._search', ['withCategories' => false]) {{-- tanpa bar kategori: langsung judul kategori --}}
             </div>
 
             <h1 class="page-title list-title">{{ $judul }}</h1>
