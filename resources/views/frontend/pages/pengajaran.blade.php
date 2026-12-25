@@ -35,7 +35,8 @@
                                 <img src="{{ $item->gambar ?? asset('images/about/berakar.jpg') }}" alt="" loading="lazy">
                                 <h3>{{ $item->nama }}</h3>
                             </div>
-                            <p class="teach-cat__body">{{ $item->deskripsi ?? $item->artikel_count.' '.__('artikel') }}</p>
+                            {{-- Keterangan kategori dari admin (opsional); kosong = kotak tetap ada tanpa teks. --}}
+                            <p class="teach-cat__body">{{ $item->deskripsi }}</p>
                         </a>
                     @endforeach
                 </div>
