@@ -1,13 +1,17 @@
 @extends('layouts.frontend')
 
-@section('title', __('Cari Artikel'))
+@section('title', __('Cari Artikel').' – '.$q)
 
 @section('content')
-    {{-- Figma "Artikel Pengajran": hasil pencarian kosong + saran. Kata dicari disorot di hasil. --}}
+    {{--
+        Figma "Artikel Pengajran": cari artikel. Data dari database (ArticleController@search).
+        Ketemu -> daftar hasil. Tidak ketemu -> saran ejaan, topik relevan (kategori), artikel terpopuler.
+        Kata yang dicari disorot di judul & ringkasan.
+    --}}
     @php
-        $q = request('q', 'doa');
-        $highlight = fn (string $text) => preg_replace('/('.preg_quote(e($q), '/').')/iu', '<mark>$1</mark>', e($text));
-        $sample = 'Ketika doa belum dijawab, apakah artinya doa kita salah? Apakah Tuhan tidak melihat kita atau kita punya kesalahan sehingga Tuhan tidak menjawab? Mengapa hal ini terjadi.';
+        $sorot = fn (string $teks) => preg_replace('/('.preg_quote(e($q), '/').')/iu', '<mark>$1</mark>', e($teks));
+        $kosong = $hasil->total() === 0;
+        $daftar = $kosong ? $terpopuler : $hasil;
     @endphp
 
     <section class="page page--slate">
@@ -16,35 +20,54 @@
             @include('frontend.pages.artikel._search', ['withCategories' => false])
 
             <div class="card-cream search-empty">
-                <div class="search-empty__head">
-                    <svg viewBox="0 0 140 110" aria-hidden="true"><circle cx="58" cy="26" r="16"/><path d="M20 110c0-30 14-58 38-58 14 0 24 8 30 18l-14 12c-4-6-9-10-16-10-14 0-20 20-20 38z"/><circle cx="100" cy="38" r="20" fill="none" stroke="#000" stroke-width="7"/><path d="M86 52L70 72" stroke="#000" stroke-width="9" stroke-linecap="round"/></svg>
-                    <div>
-                        <h2>{{ __('Kami belum menemukan artikel mengenai') }} “{{ $q }}”</h2>
-                        <p>{{ __('Coba gunakan kata yang lebih umum atau jelajahi topik berikut') }}</p>
+                @if ($kosong)
+                    <div class="search-empty__head">
+                        <img src="{{ asset('images/pages/cari-kosong.png') }}" alt="" width="180" height="130">
+                        <div>
+                            <h2>{{ __('Kami belum menemukan artikel mengenai') }} “{{ $q }}”</h2>
+                            <p>{{ __('Coba gunakan kata yang lebih umum atau jelajahi topik berikut') }}</p>
+                        </div>
                     </div>
-                </div>
 
-                <h3>{{ __('Mungkin yang anda maksud:') }}</h3>
-                <div class="chips">@foreach (['Doa', 'Doa puasa', 'Menara doa', 'Pujian'] as $chip)<a href="{{ route('articles.search', ['q' => $chip]) }}">{{ $chip }}</a>@endforeach</div>
+                    @if ($saran)
+                        <h3>{{ __('Mungkin yang anda maksud:') }}</h3>
+                        <div class="chips">@foreach ($saran as $kata)<a href="{{ route('articles.search', ['q' => $kata]) }}">{{ $kata }}</a>@endforeach</div>
+                    @endif
 
-                <h3>{{ __('Topik Relevan') }}</h3>
-                <div class="chips">@foreach (['Renungan', 'Pengajaran', 'Kehidupan Kristen'] as $chip)<a href="{{ route('articles.category') }}">{{ $chip }}</a>@endforeach</div>
+                    @if ($topik->isNotEmpty())
+                        <h3>{{ __('Topik Relevan') }}</h3>
+                        <div class="chips">@foreach ($topik as $kat)<a href="{{ route('articles.category', $kat) }}">{{ $kat->nama }}</a>@endforeach</div>
+                    @endif
 
-                <h3>{{ __('Artikel Terpopuler') }}</h3>
-                <small>{{ __('Ditemukan :count artikel terkait', ['count' => 24]) }}</small>
+                    <h3>{{ __('Artikel Terpopuler') }}</h3>
+                @else
+                    <h3 class="search-empty__first">{{ __('Hasil pencarian') }} “{{ $q }}”</h3>
+                    <small>{{ __('Ditemukan :count artikel terkait', ['count' => $hasil->total()]) }}</small>
+                @endif
 
                 <div class="results">
-                @foreach (['images/about/berakar.jpg', 'images/pages/sejarah.jpg'] as $image)
-                    <a href="{{ route('articles.show') }}" class="result">
-                        <img src="{{ asset($image) }}" alt="" loading="lazy">
+                @foreach ($daftar as $item)
+                    <a href="{{ route('articles.show', $item) }}" class="result">
+                        <img src="{{ $item->image_url ?? asset('images/pages/sejarah.jpg') }}" alt="" loading="lazy">
                         <div>
-                            <h4>Mengapa Tuhan belum menjawab doa...</h4>
-                            <p>{!! $highlight($sample) !!}</p>
-                            <small class="result__meta">Kehidupan Kristen - 31 Juli 2026</small>
+                            <h4>{!! $sorot($item->tr('title')) !!}</h4>
+                            <p>{!! $sorot($item->ringkasan(200)) !!}</p>
+                            <small class="result__meta">{{ $item->category?->name }}@if ($item->category && $item->date_post) - @endif{{ $item->date_post?->translatedFormat('j F Y') }}</small>
                         </div>
                     </a>
                 @endforeach
                 </div>
+
+                @if (! $kosong && $hasil->hasPages())
+                    <nav class="pager" aria-label="{{ __('Halaman') }}">
+                        @if ($hasil->previousPageUrl())
+                            <a href="{{ $hasil->previousPageUrl() }}" class="btn-pill btn-blue btn-sm">{{ __('Sebelumnya') }}</a>
+                        @endif
+                        @if ($hasil->nextPageUrl())
+                            <a href="{{ $hasil->nextPageUrl() }}" class="btn-pill btn-blue btn-sm">{{ __('Berikutnya') }}</a>
+                        @endif
+                    </nav>
+                @endif
             </div>
         </div>
     </section>

@@ -74,7 +74,7 @@ Route::permanentRedirect('pengajaran/artikel', '/pengajaran')->name('teaching.ar
 
 Route::prefix('artikel')->name('articles')->group(function () {
     Route::get('/', [ArticleController::class, 'index']);                // data dari database
-    Route::view('cari', 'frontend.pages.artikel.cari')->name('.search');
+    Route::get('cari', [ArticleController::class, 'search'])->middleware('throttle:60,1')->name('.search'); // data dari database
     Route::get('semua', [ArticleController::class, 'all'])->name('.all');                 // ?urut=populer
     Route::get('kategori', [ArticleController::class, 'categories'])->name('.categories');
     // /artikel/kategori/{id}: artikel dikelompokkan per kategori. Tanpa id = halaman semua kategori.

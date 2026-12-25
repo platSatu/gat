@@ -8,6 +8,7 @@ use App\Models\VisitorHistory;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 /**
@@ -53,6 +54,64 @@ class ArticleController extends Controller
             'artikel' => ($populer ? $query->terpopuler() : $query->terbaru())
                 ->simplePaginate(self::PER_HALAMAN, self::KOLOM_KARTU)->withQueryString(),
         ]);
+    }
+
+    /**
+     * Cari artikel (/artikel/cari?q=...) di judul & isi artikel terbit.
+     * Ketemu -> daftar hasil (10 per halaman). Tidak ketemu -> saran ejaan dari kata di judul artikel,
+     * kategori dengan artikel terbanyak, dan artikel terpopuler.
+     */
+    public function search(Request $request): View|RedirectResponse
+    {
+        $q = Str::limit(trim(preg_replace('/\s+/u', ' ', (string) $request->query('q'))), 100, '');
+        if ($q === '') {
+            return redirect()->route('teaching');
+        }
+
+        $like = '%'.addcslashes($q, '\\%_').'%';
+        $hasil = Article::terbit()->denganTerjemahan()->with('category:id,name')
+            ->where(fn ($w) => $w->where('title', 'like', $like)->orWhere('description', 'like', $like))
+            ->terbaru()
+            ->paginate(self::PER_HALAMAN, self::KOLOM_KARTU)->withQueryString();
+
+        $data = ['q' => $q, 'hasil' => $hasil];
+
+        if ($hasil->total() === 0) {
+            $data['saran'] = $this->saranKata($q);
+            $data['topik'] = Category::untukArtikel()->sortByDesc('artikel_count')->take(3)->values();
+            $data['terpopuler'] = Article::terbit()->denganTerjemahan()->terpopuler()->with('category:id,name')->limit(2)->get(self::KOLOM_KARTU);
+        }
+
+        return view('frontend.pages.artikel.cari', $data);
+    }
+
+    /** "Mungkin yang anda maksud": kata di judul artikel yang ejaannya mirip kata yang dicari (salah ketik 1-2 huruf). */
+    private function saranKata(string $q): array
+    {
+        $dicari = array_filter(preg_split('/\s+/u', mb_strtolower($q)), fn ($k) => mb_strlen($k) >= 3);
+        if (! $dicari) {
+            return [];
+        }
+
+        $kata = Article::terbit()->latest('id')->limit(1500)->pluck('title')
+            ->flatMap(fn ($t) => preg_split('/[^\p{L}\p{N}]+/u', mb_strtolower(strip_tags((string) $t)), -1, PREG_SPLIT_NO_EMPTY))
+            ->filter(fn ($k) => mb_strlen($k) >= 3 && ! in_array($k, ['dan', 'yang', 'dari', 'untuk', 'dengan', 'ini', 'itu', 'atau', 'the', 'and'], true))
+            ->countBy();
+
+        $huruf = function (string $k) { $a = mb_str_split($k); sort($a); return implode('', $a); };
+        $saran = [];
+        foreach ($dicari as $k) {
+            foreach ($kata as $calon => $jumlah) {
+                // huruf tertukar (mis. "dao" -> "doa") dihitung 1 kesalahan
+                $jarak = $huruf($k) === $huruf((string) $calon) ? 1 : levenshtein($k, (string) $calon);
+                if ($calon !== $k && $jarak <= (mb_strlen($k) > 5 ? 2 : 1)) {
+                    $saran[$calon] = [$jarak, -$jumlah];
+                }
+            }
+        }
+        asort($saran);
+
+        return array_map(fn ($k) => Str::ucfirst($k), array_slice(array_keys($saran), 0, 4));
     }
 
     /** Halaman "Semua Kategori" (Figma "Kategori"): kartu 2 kolom, dibuka dari tombol di bawah slider Kategori. */
