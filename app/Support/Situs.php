@@ -269,7 +269,8 @@ class Situs
             'memberi_bagian' => self::pecahTautan($teks('memberi')),
             'telepon' => $telepon === '' ? null : [
                 // Keterangan jam boleh sengaja dikosongkan admin (sebelum pernah disimpan: teks bawaan).
-                'teks' => trim($telepon.' '.($tersimpan ? (string) Pengaturan::ambil('kontak_jam_'.$kode) : self::kontakBawaan('jam', $kode))),
+                'nomor' => $telepon, // hanya nomor yang jadi link
+                'jam' => trim($tersimpan ? (string) Pengaturan::ambil('kontak_jam_'.$kode) : self::kontakBawaan('jam', $kode)), // baris di bawah nomor
                 'url' => 'tel:+'.(str_starts_with($angka, '0') ? '62'.substr($angka, 1) : $angka),
             ],
             'whatsapp' => $wa === '' ? null : [

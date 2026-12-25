@@ -1516,6 +1516,10 @@ body.page-fit > .site-footer { flex: none; }
 /* Link di dalam kalimat (mis. "klik disini"): hanya teks itu yang bisa diklik */
 .contact-card .contact-card__link { display: inline; color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: .15em; }
 .contact-card .contact-card__link:hover { text-decoration-thickness: 2px; }
+/* Nomor / email / alamat: hanya teksnya yang bisa diklik; garis bawah muncul saat disorot */
+.contact-card .contact-card__value { display: inline; color: inherit; text-decoration: none; }
+.contact-card .contact-card__value:hover, .contact-card .contact-card__value:focus-visible { text-decoration: underline; text-underline-offset: .15em; }
+.contact-card .contact-card__note { display: block; }
 .contact-page .contact-card svg { width: calc(var(--u) * 1.5); height: calc(var(--u) * 1.5); }
 @media (max-width: 991px) and (orientation: portrait) {
     .contact-page .contact-grid { grid-template-columns: 1fr; gap: calc(var(--u) * 2); }

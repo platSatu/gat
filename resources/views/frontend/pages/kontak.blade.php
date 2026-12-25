@@ -17,23 +17,24 @@
             </div>
 
             <div class="card-cream contact-card">
+                {{-- Tiap baris: hanya teks utamanya (nomor, email, alamat, "klik disini") yang bisa diklik. --}}
                 @if ($kontak['telepon'])
-                    <a href="{{ $kontak['telepon']['url'] }}">@include('frontend.partials.icon', ['name' => 'phone']) <span>{{ $kontak['telepon']['teks'] }}</span></a>
+                    <div class="contact-card__row">@include('frontend.partials.icon', ['name' => 'phone']) <span><a href="{{ $kontak['telepon']['url'] }}" class="contact-card__value">{{ $kontak['telepon']['nomor'] }}</a>@if ($kontak['telepon']['jam'] !== '')<span class="contact-card__note">{{ $kontak['telepon']['jam'] }}</span>@endif</span></div>
                 @endif
                 @if ($kontak['whatsapp'])
-                    <a href="{{ $kontak['whatsapp']['url'] }}" target="_blank" rel="noopener">@include('frontend.partials.icon', ['name' => 'whatsapp']) <span>{{ $kontak['whatsapp']['teks'] }}</span></a>
+                    <div class="contact-card__row">@include('frontend.partials.icon', ['name' => 'whatsapp']) <span><a href="{{ $kontak['whatsapp']['url'] }}" target="_blank" rel="noopener" class="contact-card__value">{{ $kontak['whatsapp']['teks'] }}</a></span></div>
                 @endif
                 @if ($kontak['email'])
-                    <a href="{{ $kontak['email']['url'] }}">@include('frontend.partials.icon', ['name' => 'mail']) <span>{{ $kontak['email']['teks'] }}</span></a>
+                    <div class="contact-card__row">@include('frontend.partials.icon', ['name' => 'mail']) <span><a href="{{ $kontak['email']['url'] }}" class="contact-card__value">{{ $kontak['email']['teks'] }}</a></span></div>
                 @endif
                 @if ($kontak['alamat'])
-                    <a href="{{ $kontak['alamat']['url'] }}" target="_blank" rel="noopener">@include('frontend.partials.icon', ['name' => 'pin']) <span>{{ $kontak['alamat']['teks'] }}</span></a>
+                    <div class="contact-card__row">@include('frontend.partials.icon', ['name' => 'pin']) <span><a href="{{ $kontak['alamat']['url'] }}" target="_blank" rel="noopener" class="contact-card__value">{{ $kontak['alamat']['teks'] }}</a></span></div>
                 @endif
                 @if ($bagian = $kontak['memberi_bagian'])
                     {{-- Hanya teks link (mis. "klik disini") yang bisa diklik; diatur di admin Kontak dengan [kurung siku]. --}}
                     <div class="contact-card__row">@include('frontend.partials.icon', ['name' => 'give']) <span>{{ $bagian[0] }}<a href="{{ route('giving') }}" class="contact-card__link">{{ $bagian[1] }}</a>{{ $bagian[2] }}</span></div>
                 @else
-                    <a href="{{ route('giving') }}">@include('frontend.partials.icon', ['name' => 'give']) <span>{{ $kontak['memberi'] }}</span></a>
+                    <div class="contact-card__row">@include('frontend.partials.icon', ['name' => 'give']) <span><a href="{{ route('giving') }}" class="contact-card__value">{{ $kontak['memberi'] }}</a></span></div>
                 @endif
             </div>
         </div>
