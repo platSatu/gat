@@ -1688,6 +1688,7 @@ body.page-fit > .site-footer { flex: none; }
 .mt-0 { margin-top: 0; }
 .history-foot { padding-block: 1.75rem 2.5rem; text-align: center; }
 /* Tentang detail: tombol "Tonton Selengkapnya" + popup video */
+.about-detail .history-pill { object-position: 50% 0%; } /* Tentang detail: gambar dinaikkan supaya bagian atas (gedung & papan nama) terlihat */
 .about-detail .history-foot--atas { padding-block: clamp(1.25rem, 2.5vw, 1.75rem) 0; } /* tombol video di antara foto dan teks */
 .about-video-btn { min-width: min(16.5rem, 100%); min-height: 3.125rem; color: var(--ink); font-size: 0.9375rem; font-weight: 700; }
 .vpop { position: fixed; inset: 0; z-index: 210; display: grid; place-items: center; padding: clamp(3.75rem, 8vh, 5rem) clamp(1rem, 4vw, 3rem) clamp(1rem, 4vh, 2.5rem); background: rgba(14, 20, 27, .94); animation: fade-in .25s ease; }
