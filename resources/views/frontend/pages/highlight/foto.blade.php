@@ -16,12 +16,8 @@
     @php $semua = $highlight->foto; $per = 24; @endphp
     <section class="page page--cream photo-wall-page">
         <div class="container">
-            <nav class="crumbs crumbs--ink" aria-label="{{ __('Navigasi') }}">
-                <a href="{{ route('highlights.show', $highlight) }}">{{ $highlight->tr('title') }}</a>
-                <span aria-hidden="true">&gt;</span>
-                <span aria-current="page">{{ __('Dokumentasi') }}</span>
-            </nav>
-            <h1 class="photo-wall-page__title">{{ __('Dokumentasi') }} <span>{{ count($semua) }} {{ __('foto') }}</span></h1>
+            {{-- Breadcrumb & judul "Dokumentasi" sengaja tidak ditampilkan (judul tetap ada untuk pembaca layar). --}}
+            <h1 class="sr-only">{{ $highlight->tr('title') }} – {{ __('Dokumentasi') }}</h1>
 
             <div class="photo-wall" data-photo-wall data-step="{{ $per }}" data-lightbox
                 data-lb-close="{{ __('Tutup') }}" data-lb-prev="{{ __('Sebelumnya') }}" data-lb-next="{{ __('Berikutnya') }}">
