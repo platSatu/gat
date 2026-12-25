@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\MinistryPage;
+use App\Models\Pengaturan;
+use App\Support\Situs;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
@@ -33,7 +35,39 @@ class MinistryController extends Controller
                 ->get()
             : collect();
 
-        return view('backend.ministries.index', compact('items', 'siap'));
+        $latar = Situs::latarPelayanan();
+
+        return view('backend.ministries.index', compact('items', 'siap', 'latar'));
+    }
+
+    /** Latar header halaman /pelayanan: pilih video atau gambar, file kosong = bawaan. */
+    public function latar(Request $request): RedirectResponse
+    {
+        $request->validate([
+            'jenis' => ['required', 'in:video,gambar'],
+            'video' => ['nullable', 'file', 'mimetypes:video/mp4,video/webm', 'max:51200'],
+            'gambar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'hapus_video' => ['nullable', 'boolean'],
+            'hapus_gambar' => ['nullable', 'boolean'],
+        ], [
+            'video.max' => 'Video maksimal 50 MB. Perkecil dulu (mis. 1080p, ±30 detik, tanpa suara).',
+        ], ['video' => 'Video', 'gambar' => 'Gambar']);
+
+        foreach (['video', 'gambar'] as $input) {
+            $kunci = 'pelayanan_latar_'.$input;
+            $lama = Pengaturan::ambil($kunci);
+
+            if ($request->hasFile($input)) {
+                Pengaturan::simpan($kunci, $this->simpanFile($request->file($input), 'latar-'.$input));
+                $this->hapusFileLokal($lama);
+            } elseif ($request->boolean('hapus_'.$input)) {
+                Pengaturan::simpan($kunci, null);
+                $this->hapusFileLokal($lama);
+            }
+        }
+        Pengaturan::simpan('pelayanan_latar_jenis', $request->input('jenis') === 'gambar' ? 'gambar' : null);
+
+        return redirect()->route('admin.ministries.index')->with('success', 'Latar halaman Pelayanan berhasil disimpan.');
     }
 
     public function create(): View

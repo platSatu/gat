@@ -133,6 +133,7 @@ Route::prefix('dashboard/admin')->name('admin.')->middleware(['auth', 'akses.men
     Route::get('contact', [AdminContactController::class, 'index'])->name('contact.index');
     Route::post('contact', [AdminContactController::class, 'update'])->name('contact.update');
     // Pelayanan: halaman /pelayanan & /pelayanan/{slug} (ID di URL admin), plus tombol naik/turun urutan.
+    Route::post('ministries/latar', [AdminMinistryController::class, 'latar'])->name('ministries.latar'); // latar header /pelayanan (video/gambar)
     Route::post('ministries/{ministry:id}/move/{arah}', [AdminMinistryController::class, 'move'])->whereIn('arah', ['up', 'down'])->name('ministries.move');
     Route::resource('ministries', AdminMinistryController::class)->except('show')->scoped(['ministry' => 'id']);
     // Pelayanan & Mitra: logo di beranda (ID di URL admin).

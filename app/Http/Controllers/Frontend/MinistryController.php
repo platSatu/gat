@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Models\MinistryPage;
+use App\Support\Situs;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
 
@@ -16,7 +17,7 @@ class MinistryController extends Controller
     public function index(): View
     {
         if (! Schema::hasTable('ministry_pages')) {
-            return view('frontend.pages.pelayanan.index', ['pelayanan' => $this->isiLama()]);
+            return view('frontend.pages.pelayanan.index', ['pelayanan' => $this->isiLama(), 'latar' => Situs::latarPelayanan()]);
         }
 
         $pelayanan = MinistryPage::aktif()->urut()->denganTerjemahan()->get()->map(fn (MinistryPage $m) => [
@@ -27,7 +28,9 @@ class MinistryController extends Controller
             'url' => route('ministry.show', $m),
         ])->all();
 
-        return view('frontend.pages.pelayanan.index', compact('pelayanan'));
+        $latar = Situs::latarPelayanan();
+
+        return view('frontend.pages.pelayanan.index', compact('pelayanan', 'latar'));
     }
 
     public function show(string $slug): View

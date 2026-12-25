@@ -307,6 +307,28 @@ class Situs
         return Pengaturan::ambil('kegiatan_gatsu_news') !== '0';
     }
 
+    /**
+     * Latar header halaman Pelayanan (admin Pelayanan → Latar Halaman): jenis "video" (bawaan) atau "gambar".
+     * File kosong = file bawaan public/videos/pelayanan.mp4 & public/images/pages/pelayanan.jpg.
+     *
+     * @return array{jenis: string, video: ?string, gambar: string, poster: ?string, video_upload: ?string, gambar_upload: ?string}
+     */
+    public static function latarPelayanan(): array
+    {
+        $video = Pengaturan::ambil('pelayanan_latar_video');
+        $gambar = Pengaturan::ambil('pelayanan_latar_gambar');
+        $videoUrl = $video ? asset($video) : (is_file(public_path('videos/pelayanan.mp4')) ? asset('videos/pelayanan.mp4') : null);
+
+        return [
+            'jenis' => $videoUrl && Pengaturan::ambil('pelayanan_latar_jenis') !== 'gambar' ? 'video' : 'gambar',
+            'video' => $videoUrl,
+            'gambar' => asset($gambar ?: 'images/pages/pelayanan.jpg'),
+            'poster' => ! $video && is_file(public_path('videos/pelayanan.jpg')) ? asset('videos/pelayanan.jpg') : null,
+            'video_upload' => $video,
+            'gambar_upload' => $gambar,
+        ];
+    }
+
     public static function ambil(string $kunci): ?string
     {
         return Pengaturan::ambil($kunci);

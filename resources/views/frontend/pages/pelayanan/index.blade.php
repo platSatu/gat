@@ -3,9 +3,16 @@
 @section('title', __('Pelayanan'))
 
 @section('content')
-    {{-- Figma "Pelayanan & Ministry": header layar penuh (seperti Kegiatan), teks & tombol di tengah. Gambar latar tetap yang sudah ada. --}}
+    {{-- Figma "Pelayanan & Ministry": header layar penuh (seperti Kegiatan), teks & tombol di tengah.
+         Latar video atau gambar diatur di admin Pelayanan → Latar Halaman ($latar dari Situs::latarPelayanan()). --}}
     <section class="ministry-hero">
-        <img src="{{ asset('images/pages/pelayanan.jpg') }}" alt="">
+        @if ($latar['jenis'] === 'video')
+            <video class="ministry-hero__bg" autoplay muted loop playsinline preload="auto" aria-hidden="true" @if ($latar['poster']) poster="{{ $latar['poster'] }}" @endif>
+                <source src="{{ $latar['video'] }}" type="video/mp4">
+            </video>
+        @else
+            <img class="ministry-hero__bg" src="{{ $latar['gambar'] }}" alt="">
+        @endif
         <div>
             <h1>{{ __('Pelayanan GBI Gatsu') }}</h1>
             <div class="ministry-hero__card">
