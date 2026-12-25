@@ -854,10 +854,17 @@
        Tutup lewat tombol X, klik di luar video, atau Esc; video berhenti saat ditutup. */
     document.querySelectorAll('[data-video-popup]').forEach(function (btn) {
         var pop, frame, close;
+        /* Hentikan unduhan video lama: tanpa ini koneksinya tetap jalan di belakang,
+           dan setelah beberapa kali buka-tutup video baru macet berputar terus. */
+        function lepas() {
+            var lama = frame && frame.querySelector('video');
+            if (lama) { lama.pause(); lama.removeAttribute('src'); lama.load(); }
+            if (frame) frame.innerHTML = '';
+        }
         function tutup() {
             if (!pop || pop.hidden) return;
             pop.hidden = true;
-            frame.innerHTML = '';
+            lepas();
             document.documentElement.classList.remove('vpop-open');
             btn.focus();
         }
@@ -891,7 +898,7 @@
                 el.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
                 el.allowFullscreen = true;
             }
-            frame.innerHTML = '';
+            lepas();
             frame.appendChild(el);
             pop.hidden = false;
             document.documentElement.classList.add('vpop-open');
