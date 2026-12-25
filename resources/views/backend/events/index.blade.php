@@ -13,6 +13,17 @@
             <h1 class="admin-heading">Events</h1>
             <p class="text-muted">Tampil di halaman Kegiatan sebagai <strong>Kegiatan Mendatang</strong>: event yang <em>Active</em> dengan tanggal paling dekat (hari ini atau setelahnya). Event yang tanggalnya sudah lewat otomatis tidak tampil.</p>
 
+            {{-- Switch kotak Gatsu News di halaman /kegiatan: mati = halaman jadi 2 kolom (Kegiatan Mendatang | Kegiatan Sebelumnya). --}}
+            <form method="POST" action="{{ route('admin.events.gatsu-news') }}" class="border rounded p-3 mb-3">
+                @csrf
+                <input type="hidden" name="tampil" value="0">
+                <div class="custom-control custom-switch">
+                    <input type="checkbox" class="custom-control-input" id="tampil-gatsu-news" name="tampil" value="1" @checked($gatsuNews) onchange="this.form.submit()">
+                    <label class="custom-control-label" for="tampil-gatsu-news"><strong>Tampilkan Gatsu News</strong> di halaman Kegiatan</label>
+                </div>
+                <small class="text-muted d-block mt-1">Aktif = 3 kotak (Kegiatan Mendatang, Kegiatan Sebelumnya, Gatsu News). Nonaktif = 2 kolom kiri-kanan.</small>
+            </form>
+
             @if (! $siap)
                 <div class="alert alert-warning mb-0">
                     Tabel upcoming_events belum ada di database. Jalankan:

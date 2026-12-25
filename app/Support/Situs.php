@@ -301,6 +301,12 @@ class Situs
         return null;
     }
 
+    /** Kotak Gatsu News di halaman /kegiatan (admin Events → switch). Belum pernah diatur = tampil. */
+    public static function gatsuNewsTampil(): bool
+    {
+        return Pengaturan::ambil('kegiatan_gatsu_news') !== '0';
+    }
+
     public static function ambil(string $kunci): ?string
     {
         return Pengaturan::ambil($kunci);

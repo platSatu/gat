@@ -112,6 +112,7 @@ Route::prefix('dashboard/admin')->name('admin.')->middleware(['auth', 'akses.men
     // Highlights: memakai ID di URL admin (slug publik dibuat dari judul).
     Route::resource('highlights', AdminHighlightController::class)->except('show')->scoped(['highlight' => 'id']);
     // Events (Kegiatan Mendatang di halaman /kegiatan), plus switch Active/Inactive dari daftar.
+    Route::post('events/gatsu-news', [AdminEventController::class, 'gatsuNews'])->name('events.gatsu-news'); // switch tampil/sembunyi Gatsu News
     Route::post('events/{event}/toggle', [AdminEventController::class, 'toggle'])->name('events.toggle');
     Route::resource('events', AdminEventController::class)->except('show');
     // Tentang Kami: blok halaman /tentang (ID di URL admin), plus tombol naik/turun urutan.

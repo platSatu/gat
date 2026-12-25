@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Event;
+use App\Models\Pengaturan;
+use App\Support\Situs;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
@@ -32,7 +34,9 @@ class EventController extends Controller
                 ->withQueryString()
             : null;
 
-        return view('backend.events.index', compact('events', 'siap'));
+        $gatsuNews = Situs::gatsuNewsTampil();
+
+        return view('backend.events.index', compact('events', 'siap', 'gatsuNews'));
     }
 
     public function create(): View
@@ -72,6 +76,15 @@ class EventController extends Controller
         $event->simpanSemuaTerjemahan((array) $request->input('tr', []));
 
         return redirect()->route('admin.events.index')->with('success', 'Event berhasil diperbarui.');
+    }
+
+    /** Switch "Tampilkan Gatsu News" di halaman Kegiatan (pengaturan kegiatan_gatsu_news). */
+    public function gatsuNews(Request $request): RedirectResponse
+    {
+        $tampil = $request->boolean('tampil');
+        Pengaturan::simpanBanyak(['kegiatan_gatsu_news' => $tampil ? '1' : '0']);
+
+        return back()->with('success', 'Gatsu News di halaman Kegiatan '.($tampil ? 'ditampilkan' : 'disembunyikan').'.');
     }
 
     /** Tombol switch Active/Inactive di daftar event. */

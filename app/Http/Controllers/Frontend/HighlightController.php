@@ -7,6 +7,7 @@ use App\Models\Article;
 use App\Models\Category;
 use App\Models\Event;
 use App\Models\Highlight;
+use App\Support\Situs;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
@@ -30,12 +31,15 @@ class HighlightController extends Controller
      */
     public function events(): View
     {
+        // Gatsu News bisa disembunyikan admin (Events → switch); tersembunyi = halaman 2 kolom kiri-kanan.
+        $tampilNews = Situs::gatsuNewsTampil();
         // Nama kategori dicocokkan tanpa beda huruf besar/kecil ("Gatsu News" = "gatsu news").
-        $kategoriNews = Category::query()->whereRaw('LOWER(TRIM(name)) = ?', ['gatsu news'])->first();
+        $kategoriNews = $tampilNews ? Category::query()->whereRaw('LOWER(TRIM(name)) = ?', ['gatsu news'])->first() : null;
 
         return view('frontend.pages.kegiatan.index', [
             'mendatang' => Schema::hasTable('upcoming_events') ? Event::aktif()->mendatang()->denganTerjemahan()->first() : null,
             'highlight' => Highlight::tampil()->denganTerjemahan()->terbaru()->first(self::KOLOM_KARTU),
+            'tampilNews' => $tampilNews,
             'kategoriNews' => $kategoriNews,
             'gatsuNews' => $kategoriNews
                 ? $kategoriNews->articles()->terbit()->denganTerjemahan()->terbaru()->first(['id', 'category_id', 'slug', 'title', 'image', 'date_post'])

@@ -71,13 +71,15 @@
     {{-- Pas satu layar termasuk footer (body.page-fit), ukuran proporsional (.fit-page). --}}
     <section class="fit-page events-page">
         <h1 class="sr-only">{{ __('Kegiatan') }}</h1>
-        <div class="events-grid">
+        <div @class(['events-grid', 'events-grid--dua' => ! ($tampilNews ?? true)])>
                 @include('frontend.pages.kegiatan._tile', ['event' => $acara ?? $kosong])
                 <div class="events-grid__side">
                     @if ($sebelumnya)
                         @include('frontend.pages.kegiatan._tile', ['event' => $sebelumnya])
                     @endif
-                    @include('frontend.pages.kegiatan._tile', ['event' => $news])
+                    @if ($tampilNews ?? true)
+                        @include('frontend.pages.kegiatan._tile', ['event' => $news])
+                    @endif
                 </div>
         </div>
     </section>
