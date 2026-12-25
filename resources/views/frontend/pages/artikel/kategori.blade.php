@@ -24,7 +24,7 @@
                                 <img src="{{ $item->gambar ?? asset($cadangan[$loop->index % 4]) }}" alt="" loading="lazy">
                                 <h2>{{ $item->nama }}</h2>
                             </div>
-                            <p class="cat-card__body">{{ $item->deskripsi ?? $item->artikel_count.' '.__('artikel') }}</p>
+                            <p class="cat-card__body">{{ $item->deskripsi }}</p>{{-- hanya keterangan dari admin (jumlah artikel tidak ditampilkan) --}}
                         </a>
                     @endforeach
                 </div>
