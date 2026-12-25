@@ -14,7 +14,7 @@
     @if (! empty($event['video']))
         {{-- Video diputar di popup (frontend.js "Popup video"). --}}
         <button type="button" class="play-btn" aria-label="{{ __('Putar video') }}" data-video-popup
-            data-type="{{ $event['video']['type'] }}" data-src="{{ $event['video']['src'] }}"
+            data-type="{{ $event['video']['type'] }}" data-src="{{ $event['video']['src'] }}" data-poster="{{ $event['video']['poster'] ?? '' }}"
             data-title="{{ $event['title'] ?? '' }}" data-close="{{ __('Tutup') }}">@include('frontend.partials.icon', ['name' => 'play'])</button>
     @elseif (($event['play'] ?? null) !== false)
         <a href="{{ $event['play'] ?? $event['url'] ?? '#' }}" class="play-btn" aria-label="{{ __('Putar video') }}">@include('frontend.partials.icon', ['name' => 'play'])</a>

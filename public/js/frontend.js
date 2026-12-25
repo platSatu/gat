@@ -883,7 +883,8 @@
             }
             if (btn.dataset.type === 'file') {
                 el = document.createElement('video');
-                el.src = src; el.controls = true; el.autoplay = true; el.playsInline = true;
+                el.src = src; el.controls = true; el.autoplay = true; el.playsInline = true; el.preload = 'auto';
+                if (btn.dataset.poster) el.poster = btn.dataset.poster; /* gambar sampul, bukan layar hitam saat memuat */
             } else {
                 el = document.createElement('iframe');
                 el.src = src; el.title = btn.dataset.title || 'Video';
@@ -894,7 +895,11 @@
             frame.appendChild(el);
             pop.hidden = false;
             document.documentElement.classList.add('vpop-open');
-            if (el.play) { var p = el.play(); if (p && p.catch) p.catch(function () {}); }
+            if (el.play) {
+                /* Kalau browser menolak putar otomatis bersuara, putar tanpa suara (tombol suara tetap bisa dinyalakan). */
+                var p = el.play();
+                if (p && p.catch) p.catch(function () { el.muted = true; var q = el.play(); if (q && q.catch) q.catch(function () {}); });
+            }
             close.focus();
         });
     });
