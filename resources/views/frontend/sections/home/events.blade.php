@@ -13,7 +13,8 @@
 
     <div class="home-events__track" data-scroll-track>
         @foreach ($highlights as $highlight)
-            <a href="{{ route('highlights.show', $highlight) }}" class="event-card">
+            {{-- Langsung ke galeri foto. Halaman detail tetap ada; untuk kembali: route('highlights.show', $highlight) --}}
+            <a href="{{ route('highlights.photos', $highlight) }}" class="event-card">
                 <img src="{{ $highlight->image_url ?? asset('images/home/event-1.jpg') }}" alt="{{ $highlight->tr('title') }}" loading="lazy">
                 <h3>{{ $highlight->tr('title') }}</h3>
             </a>

@@ -46,7 +46,8 @@
             'button' => __('Lihat Dokumentasi'),
             'image_url' => $highlight->image_url,
             'image' => 'images/pages/kegiatan-2.jpg',
-            'url' => route('highlights.show', $highlight),
+            // Langsung ke galeri foto. Halaman detail tetap ada; untuk kembali: route('highlights.show', $highlight)
+            'url' => route('highlights.photos', $highlight),
         ] : null;
 
         $kategoriNews ??= null;
