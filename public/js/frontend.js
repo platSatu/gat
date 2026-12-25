@@ -890,7 +890,7 @@
             }
             if (btn.dataset.type === 'file') {
                 el = document.createElement('video');
-                el.src = src; el.controls = true; el.autoplay = true; el.playsInline = true; el.preload = 'auto';
+                el.src = src; el.controls = true; el.playsInline = true; el.preload = 'metadata'; /* sama dengan halaman detail highlight: tidak menimbun unduhan, langsung diputar lewat play() */
                 if (btn.dataset.poster) el.poster = btn.dataset.poster; /* gambar sampul, bukan layar hitam saat memuat */
                 /* Koneksi putus di tengah (file besar / jaringan lemah): sambung lagi dari detik terakhir, maks 5x. */
                 (function (v) {
