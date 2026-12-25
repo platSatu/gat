@@ -16,7 +16,7 @@
                     <img src="{{ asset('images/pengajaran/kom-everyone.jpg') }}" alt="">
                     <div class="teach-kom__text">
                         <h2>KOM EVERYONE</h2>
-                        <p>{!! __('<strong>Kelas Online</strong> dengan materi firman Tuhan yang tersusun secara bertahap untuk membangun dasar iman dan mendukung pertumbuhan rohani Anda.') !!}</p>
+                        <p>{!! __('<strong>Kelas online</strong> untuk mengenal doktrin dan dasar iman GBI Gatsu, disusun secara bertahap untuk menolong Anda memahami pengajaran dan bertumbuh dalam iman.') !!}</p>
                         <a href="https://komeveryone.gbigatsu.id" target="_blank" rel="noopener" class="btn-pill btn-blue btn-sm">{{ __('Mulai Belajar') }} ↗</a>
                     </div>
                 </div>
