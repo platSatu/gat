@@ -892,6 +892,19 @@
                 el = document.createElement('video');
                 el.src = src; el.controls = true; el.autoplay = true; el.playsInline = true; el.preload = 'auto';
                 if (btn.dataset.poster) el.poster = btn.dataset.poster; /* gambar sampul, bukan layar hitam saat memuat */
+                /* Koneksi putus di tengah (file besar / jaringan lemah): sambung lagi dari detik terakhir, maks 5x. */
+                (function (v) {
+                    var coba = 0;
+                    v.addEventListener('error', function () {
+                        if (coba++ >= 5 || !v.isConnected) return;
+                        var t = v.currentTime;
+                        setTimeout(function () {
+                            if (!v.isConnected) return;
+                            v.src = src; v.load();
+                            v.addEventListener('loadedmetadata', function () { v.currentTime = t; var q = v.play(); if (q && q.catch) q.catch(function () {}); }, { once: true });
+                        }, 1000);
+                    });
+                })(el);
             } else {
                 el = document.createElement('iframe');
                 el.src = src; el.title = btn.dataset.title || 'Video';
